@@ -48,7 +48,7 @@
 
 /* USER CODE END Variables */
 osThreadId defaultTaskHandle;
-osThreadId buzzerTaskHandle;
+osThreadId BUZZERTaskHandle;
 
 /* Private function prototypes -----------------------------------------------*/
 /* USER CODE BEGIN FunctionPrototypes */
@@ -56,7 +56,7 @@ osThreadId buzzerTaskHandle;
 /* USER CODE END FunctionPrototypes */
 
 void StartDefaultTask(void const * argument);
-extern void StartTask02(void const * argument);
+extern void buzzerTask(void const * argument);
 
 void MX_FREERTOS_Init(void); /* (MISRA C 2004 rule 8.1) */
 
@@ -91,9 +91,9 @@ void MX_FREERTOS_Init(void) {
   osThreadDef(defaultTask, StartDefaultTask, osPriorityNormal, 0, 128);
   defaultTaskHandle = osThreadCreate(osThread(defaultTask), NULL);
 
-  /* definition and creation of buzzerTask */
-  osThreadDef(buzzerTask, buzzerTask , osPriorityNormal, 0, 128);
-  buzzerTaskHandle = osThreadCreate(osThread(buzzerTask), NULL);
+  /* definition and creation of BUZZERTask */
+  osThreadDef(BUZZERTask, buzzerTask, osPriorityNormal, 0, 128);
+  BUZZERTaskHandle = osThreadCreate(osThread(BUZZERTask), NULL);
 
   /* USER CODE BEGIN RTOS_THREADS */
   /* add threads, ... */
