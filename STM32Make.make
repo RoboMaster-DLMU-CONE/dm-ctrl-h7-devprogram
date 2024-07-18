@@ -82,7 +82,8 @@ Middlewares/Third_Party/FreeRTOS/Source/queue.c \
 Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c \
 Middlewares/Third_Party/FreeRTOS/Source/tasks.c \
 Middlewares/Third_Party/FreeRTOS/Source/timers.c \
-Tasks/buzzerTask.c
+Tasks/buzzerTask.c \
+Tasks/remoteTask.c
 
 
 CPP_SOURCES = \
