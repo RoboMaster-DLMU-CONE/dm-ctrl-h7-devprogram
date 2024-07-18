@@ -138,6 +138,7 @@ extern void detect_hook(uint8_t toe);
   * @param[in]      none
   * @retval         the point of error_list
   */
+
 /**
   * @brief          得到错误列表
   * @param[in]      none
