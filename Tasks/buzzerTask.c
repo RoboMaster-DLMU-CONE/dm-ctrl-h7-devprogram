@@ -8,9 +8,9 @@ void buzzerTask(void const * argument)
 	{
 		HAL_TIM_PWM_Start(&htim12, TIM_CHANNEL_2);
 		// 设置 TIM12 预分频器和计数器的值
-		__HAL_TIM_SET_PRESCALER(&htim12, 350);   // 预分频器设置为 107，时钟周期为 108MHz / (107+1) = 1MHz
+		__HAL_TIM_SET_PRESCALER(&htim12, 200);   // 预分频器设置为 107，时钟周期为 108MHz / (107+1) = 1MHz
 		__HAL_TIM_SET_AUTORELOAD(&htim12, 999);  // 计数器自动重装值设置为 999，定时周期为 1ms
-		TIM12->CCR2 = 200;// 设置 PWM 占空比
+		TIM12->CCR2 = 50;// 设置 PWM 占空比
 	}
 }
 
