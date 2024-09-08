@@ -1,4 +1,3 @@
-
 #include "buzzerTask.h"
 #include "cmsis_os.h"
 #include "tim.h"
