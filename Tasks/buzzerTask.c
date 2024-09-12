@@ -8,9 +8,9 @@
 uint8_t buzzer_state = PLAYING_INIT_MUSIC; //当前蜂鸣器播放状态
 
 //低音
-//1 - do - 262Hz - 53
-//2 - re - 294Hz - 57
-//3 - mi - 330Hz - 
+//1 - do - 262Hz
+//2 - re - 294Hz
+//3 - mi - 330Hz
 //4 - fa - 349Hz
 //5 - so - 392Hz
 //6 - la - 440Hz
@@ -18,13 +18,13 @@ uint8_t buzzer_state = PLAYING_INIT_MUSIC; //当前蜂鸣器播放状态
 //中音
 //1 - do - 523Hz
 //2 - re - 587Hz
-//3 - mi - 659Hz
-//4 - fa - 698Hz
-//5 - so - 784Hz
-//6 - la - 880Hz
-//7 - si - 988Hz
+//3 - mi - 659Hz - 50
+//4 - fa - 698Hz - 53
+//5 - so - 784Hz - 60
+//6 - la - 880Hz - 63
+//7 - si - 988Hz - 66
 //高音
-//1 - do - 1046Hz
+//1 - do - 1046Hz - 70
 //2 - re - 1175Hz
 //3 - mi - 1318Hz
 //4 - fa - 1397Hz
@@ -136,6 +136,7 @@ void SetBuzzerFrequence(uint16_t freq)
 	
 	__HAL_TIM_SET_AUTORELOAD(&htim12, period);
 	__HAL_TIM_SET_COMPARE(&htim12, TIM_CHANNEL_2, period/2);
+
 }
 
 /***********************************************************************
@@ -219,14 +220,107 @@ void PlayingSong(const uint16_t *song, uint16_t len)
 	}
 }
 
+/***********************************************************************
+** 函 数 名： buzzer_on()
+** 函数说明： 播放歌曲(播放完自动停止,需要放在50Hz的定时器中断执行)
+**---------------------------------------------------------------------
+** 输入参数： psc,pwm
+** 返回参数： 无
+***********************************************************************/
+void buzzer_on(uint16_t psc, uint16_t pwm)
+{
+    __HAL_TIM_PRESCALER(&htim12, psc);
+    __HAL_TIM_SetCompare(&htim12, TIM_CHANNEL_2, pwm);
+}
+
+/***********************************************************************
+** 函 数 名： buzzer_off()
+** 函数说明： 设置蜂鸣器为关闭状态
+**---------------------------------------------------------------------
+** 输入参数： 无
+** 返回参数： 无
+***********************************************************************/
+void buzzer_off(void)
+{
+    __HAL_TIM_SetCompare(&htim12, TIM_CHANNEL_2, 0);
+}
+
+/**
+ * @brief 用蜂鸣器发出音符
+ * @param note note
+ * @param volume 音量，范围[0.0\\~1.0],用百分比表示
+ */
+void buzzer_note(uint16_t note,float volume)
+{
+    if(volume > 1.0f)
+    {
+        volume = 1.0f;
+    }else if(volume < 0.0f)
+    {
+        volume = 0.0f;
+    }
+    // 禁用定时器
+    __HAL_TIM_DISABLE(&htim12);
+    // 重置定时器计数器
+    htim12.Instance->CNT = 0;
+    // 设置自动重装载寄存器（ARR），以控制PWM信号的频率
+    htim12.Instance->ARR = (1000000 / note - 1) * 1u;
+    // 设置比较寄存器（CCR3），以控制PWM信号的占空比
+    htim12.Instance->CCR3 = (8*10500 / note - 1) * volume * 1u;
+    // 重新启用定时器
+    __HAL_TIM_ENABLE(&htim12);
+    // 启动PWM信号
+    HAL_TIM_PWM_Start(&htim12, TIM_CHANNEL_2);
+}
+
+
 
 
 void buzzerTask(void const * argument)
 {
-	HAL_TIM_PWM_Start(&htim12, TIM_CHANNEL_2); // 启动 PWM 输出
-	while(1)
-	{
+		while (1)
+		{
+			// buzzer_note(80,0.5);
+			// osDelay(10);
+			buzzer_note(50,0.5);
+			HAL_Delay(450);
 
+			buzzer_note(53,0.5);
+			HAL_Delay(450);
+
+			buzzer_note(60,0.5);
+			HAL_Delay(750);
+
+			buzzer_note(50,0.5);
+			HAL_Delay(250);
+
+			buzzer_note(60,0.5);
+			HAL_Delay(250);
+
+			buzzer_note(50,0.5);
+			HAL_Delay(290);
+
+			buzzer_note(60,0.5);
+			HAL_Delay(300);
+
+			buzzer_note(75,0.5);
+			HAL_Delay(550);
+
+			buzzer_note(80,0.5);
+			HAL_Delay(1000);
+
+			buzzer_off();
+			// osDelay(1000);
+		}
+			// osDelay(10);
+			// HAL_Delay(1000);
+
+			// buzzer_note(60,0.5);
+			// HAL_Delay(1000);
+
+		 // HAL_TIM_PWM_Start(&htim12, TIM_CHANNEL_2); // 启动 PWM 输出
+	// while(1)
+	// {
 		// HAL_TIM_PWM_Start(&htim12, TIM_CHANNEL_2);
 		// // 设置 TIM12 预分频器和计数器的值
 		// __HAL_TIM_SET_PRESCALER(&htim12, 80);   // 预分频器设置为 107，时钟周期为 108MHz / (107+1) = 1MHz
@@ -235,11 +329,12 @@ void buzzerTask(void const * argument)
 
 		// osDelay(1000);
 		// PlayingSong(song_robomasterlickdog,3);
-		SetBuzzerFrequence(50);
+		// SetBuzzerFrequence(40);
+		// osDelay(1000);
 		// osDelay(300);
 		// SetBuzzerFrequence(50);
 		// osDelay(300);
-	}
-			SetBuzzerOff();
-	
+	// }
+		// SetBuzzerOff();
+
 }

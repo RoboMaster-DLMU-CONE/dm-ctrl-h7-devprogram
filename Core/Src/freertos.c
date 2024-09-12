@@ -95,7 +95,7 @@ void MX_FREERTOS_Init(void) {
   defaultTaskHandle = osThreadCreate(osThread(defaultTask), NULL);
 
   /* definition and creation of BUZZERTask */
-  osThreadDef(BUZZERTask, buzzerTask, osPriorityNormal, 0, 128);
+  osThreadDef(BUZZERTask, buzzerTask, osPriorityHigh, 0, 128);
   BUZZERTaskHandle = osThreadCreate(osThread(BUZZERTask), NULL);
 
   /* definition and creation of REMOTETask */
