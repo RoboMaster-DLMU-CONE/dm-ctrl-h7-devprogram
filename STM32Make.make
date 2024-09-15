@@ -122,7 +122,8 @@ Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c \
 Middlewares/Third_Party/FreeRTOS/Source/tasks.c \
 Middlewares/Third_Party/FreeRTOS/Source/timers.c \
 Tasks/buzzerTask.c \
-Tasks/remoteTask.c
+Tasks/remoteTask.c \
+bsp/delayticks.c
 
 
 CPP_SOURCES = \
@@ -213,7 +214,8 @@ C_INCLUDES =  \
 -IInc \
 -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS \
 -IMiddlewares/Third_Party/FreeRTOS/Source/include \
--IMiddlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F
+-IMiddlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F \
+-Ibsp
 
 
 

@@ -83,7 +83,8 @@ Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/port.c \
 Core/Src/sysmem.c \
 Core/Src/syscalls.c \
 Tasks/buzzerTask.c \
-Tasks/remoteTask.c
+Tasks/remoteTask.c \
+bsp/delayticks.c \
 
 # 添加的任务源文件列表
 
@@ -153,7 +154,8 @@ C_INCLUDES =  \
 -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS \
 -IMiddlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F \
 -IDrivers/CMSIS/Device/ST/STM32H7xx/Include \
--IDrivers/CMSIS/Include
+-IDrivers/CMSIS/Include \
+-Ibsp
 
 
 # compile gcc flags

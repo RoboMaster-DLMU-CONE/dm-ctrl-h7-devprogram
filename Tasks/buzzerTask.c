@@ -2,6 +2,7 @@
 #include "buzzerTask.h"
 #include "cmsis_os.h"
 #include "tim.h"
+#include "delayticks.h"
 
 /*---------------------VARIABLES---------------------*/
 //
@@ -278,39 +279,34 @@ void buzzer_note(uint16_t note,float volume)
 
 void buzzerTask(void const * argument)
 {
+
+			buzzer_note(50,0.5);
+			delay_ticks(450);
+			buzzer_note(53,0.5);
+			delay_ticks(450);
+			buzzer_note(60,0.5);
+			delay_ticks(750);
+			buzzer_note(50,0.5);
+			delay_ticks(250);
+			buzzer_note(60,0.5);
+			delay_ticks(250);
+			buzzer_note(50,0.5);
+			delay_ticks(290);
+			buzzer_note(60,0.5);
+			delay_ticks(300);
+			buzzer_note(75,0.5);
+			delay_ticks(550);
+			buzzer_note(80,0.5);
+			delay_ticks(1000);
+			buzzer_off();
+		
 		while (1)
 		{
 			// buzzer_note(80,0.5);
 			// osDelay(10);
-			buzzer_note(50,0.5);
-			HAL_Delay(450);
 
-			buzzer_note(53,0.5);
-			HAL_Delay(450);
 
-			buzzer_note(60,0.5);
-			HAL_Delay(750);
-
-			buzzer_note(50,0.5);
-			HAL_Delay(250);
-
-			buzzer_note(60,0.5);
-			HAL_Delay(250);
-
-			buzzer_note(50,0.5);
-			HAL_Delay(290);
-
-			buzzer_note(60,0.5);
-			HAL_Delay(300);
-
-			buzzer_note(75,0.5);
-			HAL_Delay(550);
-
-			buzzer_note(80,0.5);
-			HAL_Delay(1000);
-
-			buzzer_off();
-			// osDelay(1000);
+		    osDelay(10);//每个任务最后都要写在while里，要不然会导致任务切换失败
 		}
 			// osDelay(10);
 			// HAL_Delay(1000);
