@@ -274,40 +274,49 @@ void buzzer_note(uint16_t note,float volume)
     HAL_TIM_PWM_Start(&htim12, TIM_CHANNEL_2);
 }
 
-
+/**
+ * @brief 启动音乐（简陋方式实现）
+ * 
+ * 该函数通过一系列蜂鸣器发声和延时的组合来播放一首简单的歌曲。
+ * 使用了固定的音高和延时时间，来模拟音乐的旋律。
+ */
+void systemstart_song(void)
+{
+    // 播放歌曲的旋律，每个音符后面都跟随一个延时
+    buzzer_note(50,0.5);
+    delay_ticks(450);
+    buzzer_note(53,0.5);
+    delay_ticks(450);
+    buzzer_note(60,0.5);
+    delay_ticks(750);
+    buzzer_note(50,0.5);
+    delay_ticks(250);
+    buzzer_note(60,0.5);
+    delay_ticks(250);
+    buzzer_note(50,0.5);
+    delay_ticks(290);
+    buzzer_note(60,0.5);
+    delay_ticks(300);
+    buzzer_note(75,0.5);
+    delay_ticks(550);
+    buzzer_note(80,0.5);
+    delay_ticks(1000);
+    // 播放结束后关闭蜂鸣器
+    buzzer_off();
+}
 
 
 void buzzerTask(void const * argument)
 {
-
-			buzzer_note(50,0.5);
-			delay_ticks(450);
-			buzzer_note(53,0.5);
-			delay_ticks(450);
-			buzzer_note(60,0.5);
-			delay_ticks(750);
-			buzzer_note(50,0.5);
-			delay_ticks(250);
-			buzzer_note(60,0.5);
-			delay_ticks(250);
-			buzzer_note(50,0.5);
-			delay_ticks(290);
-			buzzer_note(60,0.5);
-			delay_ticks(300);
-			buzzer_note(75,0.5);
-			delay_ticks(550);
-			buzzer_note(80,0.5);
-			delay_ticks(1000);
-			buzzer_off();
-		
-		while (1)
-		{
-			// buzzer_note(80,0.5);
-			// osDelay(10);
+	systemstart_song();
+	while (1)
+	{
+		// buzzer_note(80,0.5);
+		// osDelay(10);
 
 
-		    osDelay(10);//每个任务最后都要写在while里，要不然会导致任务切换失败
-		}
+		osDelay(10);//每个任务最后都要写在while里，要不然会导致任务切换失败
+	}
 			// osDelay(10);
 			// HAL_Delay(1000);
 

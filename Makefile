@@ -94,7 +94,7 @@ bsp/delayticks.c \
 
 # 添加的任务源文件列表
 
-# ASM sources
+# ASM sources 二进制编译文件！！！大坑！！！就是因为没加后面的SEGGER_RTT_ASM_ARMv7M.s，后面SystemView才会报错
 ASM_SOURCES =  \
 startup_stm32h723xx.s \
 Middlewares/Third_Party/SEGGER/SEGGER/SEGGER_RTT_ASM_ARMv7M.s \
