@@ -37,9 +37,6 @@ extern const uint8_t sound_gyrocalibrating[];
 extern const uint8_t sound_autoaiming[];
 
 //
-void systemstart_song(void);
-
-//
 void buzzerTask(void const * argument);
 
 //
