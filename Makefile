@@ -80,16 +80,24 @@ Middlewares/Third_Party/FreeRTOS/Source/timers.c \
 Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c \
 Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c \
 Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/port.c \
+Middlewares/Third_Party/SEGGER/CONFIG/SEGGER_SYSVIEW_Config_FreeRTOS.c \
+Middlewares/Third_Party/SEGGER/SEGGER/SEGGER_RTT.c \
+Middlewares/Third_Party/SEGGER/SEGGER/SEGGER_RTT_printf.c \
+Middlewares/Third_Party/SEGGER/SEGGER/SEGGER_SYSVIEW.c \
+Middlewares/Third_Party/SEGGER/OS/SEGGER_SYSVIEW_FreeRTOS.c \
+Middlewares/Third_Party/SEGGER/SEGGER/Syscalls/SEGGER_RTT_Syscalls_GCC.c \
 Core/Src/sysmem.c \
 Core/Src/syscalls.c \
 Tasks/buzzerTask.c \
-Tasks/remoteTask.c
+Tasks/remoteTask.c \
+bsp/delayticks.c \
 
 # 添加的任务源文件列表
 
-# ASM sources
+# ASM sources 二进制编译文件！！！大坑！！！就是因为没加后面的SEGGER_RTT_ASM_ARMv7M.s，后面SystemView才会报错
 ASM_SOURCES =  \
-startup_stm32h723xx.s
+startup_stm32h723xx.s \
+Middlewares/Third_Party/SEGGER/SEGGER/SEGGER_RTT_ASM_ARMv7M.s \
 
 # ASM sources
 ASMM_SOURCES = 
@@ -153,7 +161,13 @@ C_INCLUDES =  \
 -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS \
 -IMiddlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F \
 -IDrivers/CMSIS/Device/ST/STM32H7xx/Include \
--IDrivers/CMSIS/Include
+-IDrivers/CMSIS/Include \
+-IMiddlewares/Third_Party/SEGGER/CONFIG \
+-IMiddlewares/Third_Party/SEGGER/OS \
+-IMiddlewares/Third_Party/SEGGER/SEGGER \
+-IMiddlewares/Third_Party/SEGGER/CONFIG \
+-IMiddlewares/Third_Party/SEGGER/OS \
+-Ibsp
 
 
 # compile gcc flags
