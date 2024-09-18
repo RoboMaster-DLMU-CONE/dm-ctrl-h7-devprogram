@@ -26,6 +26,8 @@
 #include "usart.h"
 #include "gpio.h"
 
+#include "SEGGER_RTT.h"//SystemView 文件
+
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 
@@ -73,7 +75,7 @@ int main(void)
 {
 
   /* USER CODE BEGIN 1 */
-
+  DWT->CTRL|=(1<<0);//必须代码1
   /* USER CODE END 1 */
 
   /* MCU Configuration--------------------------------------------------------*/
@@ -107,6 +109,11 @@ int main(void)
   MX_FDCAN1_Init();
   /* USER CODE BEGIN 2 */
 
+  SEGGER_SYSVIEW_Conf();			//必须代码2
+	vSetVarulMaxPRIGROUPValue();	//必须代码3
+	SEGGER_SYSVIEW_Start();			//必须代码4  位置紧贴 MX_FREERTOS_Init()函数
+  // SEGGER_RTT_printf(0,"hello rtt\r\n");//可选代码，看看是否能在rttview打印出来字符
+  
   /* USER CODE END 2 */
 
   /* Call init function for freertos objects (in cmsis_os2.c) */

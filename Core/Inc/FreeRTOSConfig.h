@@ -31,6 +31,8 @@
 #ifndef FREERTOS_CONFIG_H
 #define FREERTOS_CONFIG_H
 
+
+
 /*-----------------------------------------------------------
  * Application specific definitions.
  *
@@ -44,6 +46,14 @@
  *----------------------------------------------------------*/
 
 /* USER CODE BEGIN Includes */
+//下面加入3行
+
+#define INCLUDE_xTaskGetIdleTaskHandle	1
+#define INCLUDE_uxTaskGetStackHighWaterMark	1
+#define INCLUDE_eTaskGetState			1
+#define INCLUDE_pxTaskGetStackStart		1
+
+#include "SEGGER_SYSVIEW_FreeRTOS.h"
 /* Section where include file can be added */
 /* USER CODE END Includes */
 

@@ -121,6 +121,12 @@ Middlewares/Third_Party/FreeRTOS/Source/queue.c \
 Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c \
 Middlewares/Third_Party/FreeRTOS/Source/tasks.c \
 Middlewares/Third_Party/FreeRTOS/Source/timers.c \
+Middlewares/Third_Party/SEGGER/CONFIG/SEGGER_SYSVIEW_Config_FreeRTOS.c \
+Middlewares/Third_Party/SEGGER/OS/SEGGER_SYSVIEW_FreeRTOS.c \
+Middlewares/Third_Party/SEGGER/SEGGER/SEGGER_RTT.c \
+Middlewares/Third_Party/SEGGER/SEGGER/SEGGER_RTT_printf.c \
+Middlewares/Third_Party/SEGGER/SEGGER/SEGGER_SYSVIEW.c \
+Middlewares/Third_Party/SEGGER/SEGGER/Syscalls/SEGGER_RTT_Syscalls_GCC.c \
 Tasks/buzzerTask.c \
 Tasks/remoteTask.c \
 bsp/delayticks.c
@@ -131,6 +137,7 @@ CPP_SOURCES = \
 
 # ASM sources
 ASM_SOURCES =  \
+Middlewares/Third_Party/SEGGER/SEGGER/SEGGER_RTT_ASM_ARMv7M.s \
 startup_stm32h723xx.s
 
 
@@ -215,6 +222,9 @@ C_INCLUDES =  \
 -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS \
 -IMiddlewares/Third_Party/FreeRTOS/Source/include \
 -IMiddlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F \
+-IMiddlewares/Third_Party/SEGGER/CONFIG \
+-IMiddlewares/Third_Party/SEGGER/OS \
+-IMiddlewares/Third_Party/SEGGER/SEGGER \
 -Ibsp
 
 
