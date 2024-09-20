@@ -44,7 +44,7 @@
  *----------------------------------------------------------*/
 
 /* USER CODE BEGIN Includes */
-//下面加入3行
+//????3??
 
 #define INCLUDE_xTaskGetIdleTaskHandle	1
 #define INCLUDE_uxTaskGetStackHighWaterMark	1
@@ -60,7 +60,7 @@
   #include <stdint.h>
   extern uint32_t SystemCoreClock;
 #endif
-#define configENABLE_FPU                         1
+#define configENABLE_FPU                         0
 #define configENABLE_MPU                         0
 
 #define configUSE_PREEMPTION                     1
