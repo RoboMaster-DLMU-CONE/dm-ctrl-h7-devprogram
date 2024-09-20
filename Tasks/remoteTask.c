@@ -7,9 +7,9 @@
 
 uint8_t rx_buff[BUFF_SIZE];
 remoter_t remoter;
-void remoteTask(void const * argument)
+void remoteTask(void const *argument)
 {
-	void sbus_frame_parse(remoter_t *remoter, uint8_t *buf)
+	void sbus_frame_parse(remoter_t * remoter, uint8_t * buf)
 	{
 		if ((buf[0] != SBUS_HEAD) || (buf[24] != SBUS_END))
 			return;
@@ -34,28 +34,28 @@ void remoteTask(void const * argument)
 	void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef * huart, uint16_t Size)
 	{
 
-		if(huart->Instance == UART5)
+		if (huart->Instance == UART5)
 		{
 			if (Size <= BUFF_SIZE)
 			{
-				HAL_UARTEx_ReceiveToIdle_DMA(&huart5, rx_buff, BUFF_SIZE*2); // 接收完毕后重启
+				HAL_UARTEx_ReceiveToIdle_DMA(&huart5, rx_buff, BUFF_SIZE * 2); // 接收完毕后重启
 				sbus_frame_parse(&remoter, rx_buff);
-	//			memset(rx_buff, 0, BUFF_SIZE);
+				//			memset(rx_buff, 0, BUFF_SIZE);
 			}
-			else  // 接收数据长度大于BUFF_SIZE，错误处理
-			{	
-				HAL_UARTEx_ReceiveToIdle_DMA(&huart5, rx_buff, BUFF_SIZE*2); // 接收完毕后重启
-				memset(rx_buff, 0, BUFF_SIZE);							   
+			else // 接收数据长度大于BUFF_SIZE，错误处理
+			{
+				HAL_UARTEx_ReceiveToIdle_DMA(&huart5, rx_buff, BUFF_SIZE * 2); // 接收完毕后重启
+				memset(rx_buff, 0, BUFF_SIZE);
 			}
 		}
 	}
 
 	void HAL_UART_ErrorCallback(UART_HandleTypeDef * huart)
 	{
-		if(huart->Instance == UART5)
+		if (huart->Instance == UART5)
 		{
-			HAL_UARTEx_ReceiveToIdle_DMA(&huart5, rx_buff, BUFF_SIZE*2); // 接收发生错误后重启
-			memset(rx_buff, 0, BUFF_SIZE);							   // 清除接收缓存		
+			HAL_UARTEx_ReceiveToIdle_DMA(&huart5, rx_buff, BUFF_SIZE * 2); // 接收发生错误后重启
+			memset(rx_buff, 0, BUFF_SIZE);								   // 清除接收缓存
 		}
 	}
 }
