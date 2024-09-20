@@ -304,24 +304,52 @@ void systemstart_song(void)
     // // 播放结束后关闭蜂鸣器
     // // buzzer_off();
 
-	buzzer_note(85,0.5);//高音mi
+	// buzzer_note(85,0.5);//中音mi
+	// delay_ticks(450);
+	// buzzer_note(90,0.5);
+	// delay_ticks(450);
+	// buzzer_note(100,0.5);
+	// delay_ticks(750);
+	// buzzer_note(85,0.5);
+	// delay_ticks(250);
+	// buzzer_note(100,0.5);
+	// delay_ticks(250);
+	// buzzer_note(85,0.5);
+	// delay_ticks(290);
+	// buzzer_note(100,0.5);
+	// delay_ticks(300);
+	// buzzer_note(125,0.5);
+	// delay_ticks(550);
+	// buzzer_note(132,0.5);
+	// delay_ticks(1000);
+	
+	// buzzer_note(135,0.5);//高音mi
+	// delay_ticks(450);
+	// buzzer_note(140,0.5);
+	// delay_ticks(450);
+	// buzzer_note(160,0.5);
+	// delay_ticks(750);
+	// buzzer_note(135,0.5);
+	// delay_ticks(250);
+	// buzzer_note(160,0.5);
+	// delay_ticks(250);
+	// buzzer_note(135,0.5);
+	// delay_ticks(290);
+	// buzzer_note(160,0.5);
+	// delay_ticks(300);
+	// buzzer_note(200,0.5);
+	// delay_ticks(550);
+	// buzzer_note(210,0.5);
+	// delay_ticks(1000);
+	
+	//DJI
+	buzzer_note(80,0.5);//高音do
 	delay_ticks(450);
-	buzzer_note(90,0.5);
+	buzzer_note(90,0.5);//高音re
 	delay_ticks(450);
-	buzzer_note(100,0.5);
-	delay_ticks(750);
-	buzzer_note(85,0.5);
-	delay_ticks(250);
-	buzzer_note(100,0.5);
-	delay_ticks(250);
-	buzzer_note(85,0.5);
-	delay_ticks(290);
-	buzzer_note(100,0.5);
-	delay_ticks(300);
-	buzzer_note(125,0.5);
+	buzzer_note(120,0.5);//高音sol
 	delay_ticks(550);
-	buzzer_note(130,0.5);
-	delay_ticks(1000);
+	
 	buzzer_off();
 }
 
@@ -333,29 +361,5 @@ void buzzerTask(void const * argument)
 	{
 		osDelay(10);//每个任务最后都要写在while里，要不然会导致任务切换失败
 	}
-			// osDelay(10);
-			// HAL_Delay(1000);
-
-			// buzzer_note(60,0.5);
-			// HAL_Delay(1000);
-
-		 // HAL_TIM_PWM_Start(&htim12, TIM_CHANNEL_2); // 启动 PWM 输出
-	// while(1)
-	// {
-		// HAL_TIM_PWM_Start(&htim12, TIM_CHANNEL_2);
-		// // 设置 TIM12 预分频器和计数器的值
-		// __HAL_TIM_SET_PRESCALER(&htim12, 80);   // 预分频器设置为 107，时钟周期为 108MHz / (107+1) = 1MHz
-		// __HAL_TIM_SET_AUTORELOAD(&htim12, 999);  // 计数器自动重装值设置为 999，定时周期为 1ms
-		// TIM12->CCR2 = 50;// 设置 PWM 占空比
-
-		// osDelay(1000);
-		// PlayingSong(song_robomasterlickdog,3);
-		// SetBuzzerFrequence(40);
-		// osDelay(1000);
-		// osDelay(300);
-		// SetBuzzerFrequence(50);
-		// osDelay(300);
-	// }
-		// SetBuzzerOff();
-
+	
 }

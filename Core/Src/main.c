@@ -21,16 +21,15 @@
 #include "cmsis_os.h"
 #include "dma.h"
 #include "fdcan.h"
+#include "memorymap.h"
 #include "spi.h"
 #include "tim.h"
 #include "usart.h"
 #include "gpio.h"
 
-#include "SEGGER_RTT.h"//SystemView 文件
-
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include "SEGGER_RTT.h"//SystemView 文件
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -90,7 +89,7 @@ int main(void)
   /* Configure the system clock */
   SystemClock_Config();
 
-/* Configure the peripherals common clocks */
+  /* Configure the peripherals common clocks */
   PeriphCommonClock_Config();
 
   /* USER CODE BEGIN SysInit */
@@ -110,7 +109,7 @@ int main(void)
   /* USER CODE BEGIN 2 */
 
   SEGGER_SYSVIEW_Conf();			//必须代码2
-	vSetVarulMaxPRIGROUPValue();	//必须代码3
+	// vSetVarulMaxPRIGROUPValue();	//必须代码3
 	SEGGER_SYSVIEW_Start();			//必须代码4  位置紧贴 MX_FREERTOS_Init()函数
   // SEGGER_RTT_printf(0,"hello rtt\r\n");//可选代码，看看是否能在rttview打印出来字符
   
@@ -222,6 +221,27 @@ void PeriphCommonClock_Config(void)
 /* USER CODE BEGIN 4 */
 
 /* USER CODE END 4 */
+
+/**
+  * @brief  Period elapsed callback in non blocking mode
+  * @note   This function is called  when TIM2 interrupt took place, inside
+  * HAL_TIM_IRQHandler(). It makes a direct call to HAL_IncTick() to increment
+  * a global variable "uwTick" used as application time base.
+  * @param  htim : TIM handle
+  * @retval None
+  */
+void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
+{
+  /* USER CODE BEGIN Callback 0 */
+
+  /* USER CODE END Callback 0 */
+  if (htim->Instance == TIM2) {
+    HAL_IncTick();
+  }
+  /* USER CODE BEGIN Callback 1 */
+
+  /* USER CODE END Callback 1 */
+}
 
 /**
   * @brief  This function is executed in case of error occurrence.
