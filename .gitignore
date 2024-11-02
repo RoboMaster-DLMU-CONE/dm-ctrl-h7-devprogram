@@ -1,6 +1,9 @@
 # VSCode files
 *.vscode/
 
+#stm32env files
+*.stm32env
+
 # Duplicate files
 *(*)*
 
