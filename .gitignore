@@ -1,6 +1,11 @@
 # VSCode files
 *.vscode/
 
+#stm32env file
+*.stm32env
+
+#STM32Make.make file
+STM32Make.make
 
 # Duplicate files
 *(*)*
