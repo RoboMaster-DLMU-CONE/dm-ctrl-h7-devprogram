@@ -15,6 +15,9 @@ STM32Make.make
 */codegen/
 *.prj
 
+#build files
+./build
+
 # Keil v5 files
 *.bak
 *.lst
