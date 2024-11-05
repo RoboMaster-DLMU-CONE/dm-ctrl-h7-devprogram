@@ -348,7 +348,7 @@ void systemstart_song(void)
 	buzzer_note(90,0.5);//高音re
 	delay_ticks(450);
 	buzzer_note(120,0.5);//高音sol
-	delay_ticks(500);
+	delay_ticks(550);
 	
 	buzzer_off();
 }
