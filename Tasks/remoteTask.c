@@ -17,6 +17,22 @@
 #include "cmsis_os.h"
 #include "tim.h"
 #include "delayticks.h"
+/**
+ * @file remoteTask.c
+ * @brief 遥控器接受与发送的任务（没有写在DMA）
+ * @author TuxMonkey (nqx2004@gmail.com)
+ * @version 1.0
+ * @date 2024-09-21
+ *
+ * @copyright Copyright (c) 2024 DLMU-C.ONE
+ *
+ * @par 修改日志:
+ * <table>
+ * <tr><th>Date       <th>Version <th>Author  <th>Description
+ * <tr><td>2024-09-21 <td>1.0     <td>TuxMonkey     <td>内容
+ * </table>
+ */
+
 #include "remoteTask.h"
 #include "string.h"
 #include "usart.h"
