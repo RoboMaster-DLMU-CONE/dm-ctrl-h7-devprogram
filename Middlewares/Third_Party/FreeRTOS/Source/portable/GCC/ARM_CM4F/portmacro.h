@@ -29,9 +29,6 @@
 #ifndef PORTMACRO_H
 #define PORTMACRO_H
 
-#include "FreeRTOS.h"
-#include "FreeRTOSConfig.h"
-
 #ifdef __cplusplus
 extern "C" {
 #endif

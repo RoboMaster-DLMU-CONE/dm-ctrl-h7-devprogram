@@ -283,24 +283,24 @@ void buzzer_note(uint16_t note,float volume)
 void systemstart_song(void)
 {
     // 播放歌曲的旋律，每个音符后面都跟随一个延时
-    // buzzer_note(50,0.5);
-    // delay_ticks(450);
-    // buzzer_note(53,0.5);
-    // delay_ticks(450);
-    // buzzer_note(60,0.5);
-    // delay_ticks(750);
-    // buzzer_note(50,0.5);
-    // delay_ticks(250);
-    // buzzer_note(60,0.5);
-    // delay_ticks(250);
-    // buzzer_note(50,0.5);
-    // delay_ticks(290);
-    // buzzer_note(60,0.5);
-    // delay_ticks(300);
-    // buzzer_note(75,0.5);
-    // delay_ticks(550);
-    // buzzer_note(80,0.5);
-    // delay_ticks(1000);
+    buzzer_note(50,0.5);
+    delay_ticks(450);
+    buzzer_note(53,0.5);
+    delay_ticks(450);
+    buzzer_note(60,0.5);
+    delay_ticks(750);
+    buzzer_note(50,0.5);
+    delay_ticks(250);
+    buzzer_note(60,0.5);
+    delay_ticks(250);
+    buzzer_note(50,0.5);
+    delay_ticks(290);
+    buzzer_note(60,0.5);
+    delay_ticks(300);
+    buzzer_note(75,0.5);
+    delay_ticks(550);
+    buzzer_note(80,0.5);
+    delay_ticks(1000);
     // // 播放结束后关闭蜂鸣器
     // // buzzer_off();
 
@@ -343,12 +343,12 @@ void systemstart_song(void)
 	// delay_ticks(1000);
 	
 	//DJI
-	buzzer_note(80,0.5);//高音do
-	delay_ticks(450);
-	buzzer_note(90,0.5);//高音re
-	delay_ticks(450);
-	buzzer_note(120,0.5);//高音sol
-	delay_ticks(500);
+	// buzzer_note(80,0.5);//高音do
+	// delay_ticks(450);
+	// buzzer_note(90,0.5);//高音re
+	// delay_ticks(450);
+	// buzzer_note(120,0.5);//高音sol
+	// delay_ticks(500);
 	
 	buzzer_off();
 }
@@ -356,7 +356,7 @@ void systemstart_song(void)
 
 void buzzerTask(void const * argument)
 {
-	systemstart_song();
+	systemstart_song();11
 	while (1)
 	{
 		osDelay(10);//每个任务最后都要写在while里，要不然会导致任务切换失败
