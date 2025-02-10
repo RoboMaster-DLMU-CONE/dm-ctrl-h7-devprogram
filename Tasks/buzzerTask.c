@@ -356,7 +356,7 @@ void systemstart_song(void)
 
 void buzzerTask(void const * argument)
 {
-	systemstart_song();11
+	systemstart_song();
 	while (1)
 	{
 		osDelay(10);//每个任务最后都要写在while里，要不然会导致任务切换失败
