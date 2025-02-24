@@ -106,6 +106,7 @@ int main(void)
   MX_UART5_Init();
   MX_USART1_UART_Init();
   MX_FDCAN1_Init();
+  MX_TIM3_Init();
   /* USER CODE BEGIN 2 */
 
   SEGGER_SYSVIEW_Conf();			//必须代码2
