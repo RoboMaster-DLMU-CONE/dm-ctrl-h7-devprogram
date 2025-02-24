@@ -18,7 +18,7 @@
 #include "tim.h"
 #include "user_lib.h"
 #include "general_def.h"
-#include "master_process.h"
+// #include "master_process.h"
 
 static INS_t INS;
 static IMU_Param_t IMU_Param;
@@ -38,7 +38,7 @@ static void IMU_Param_Correction(IMU_Param_t *param, float gyro[3], float accel[
 
 static void IMUPWMSet(uint16_t pwm)
 {
-    __HAL_TIM_SetCompare(&htim10, TIM_CHANNEL_1, pwm);
+    __HAL_TIM_SetCompare(&htim3, TIM_CHANNEL_4, pwm);
 }
 
 /**
@@ -85,9 +85,9 @@ attitude_t *INS_Init(void)
     else
         return (attitude_t *)&INS.Gyro;
 
-    HAL_TIM_PWM_Start(&htim10, TIM_CHANNEL_1);
+    HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_4);
 
-    while (BMI088Init(&hspi1, 1) != BMI088_NO_ERROR)
+    while (BMI088Init(&hspi2, 1) != BMI088_NO_ERROR)
         ;
     IMU_Param.scale[X] = 1;
     IMU_Param.scale[Y] = 1;
@@ -168,7 +168,7 @@ void INS_Task(void)
         INS.Roll = QEKF_INS.Roll;
         INS.YawTotalAngle = QEKF_INS.YawTotalAngle;
 
-        VisionSetAltitude(INS.Yaw, INS.Pitch, INS.Roll);
+        // VisionSetAltitude(INS.Yaw, INS.Pitch, INS.Roll);
     }
 
     // temperature control
