@@ -1,0 +1,41 @@
+
+GraphedExpression="(BMI088).Gyro[0]", Color=#a00909
+GraphedExpression="(BMI088).Gyro[1]", Color=#09a01b
+GraphedExpression="(BMI088).Gyro[2]", Color=#09a087
+OpenDocument="stm32h7xx_hal_spi.c", FilePath="C:/Users/ASUS/Desktop/dm-ctrlH7-balance-9025test/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi.c", Line=3945
+OpenDocument="BMI088Middleware.c", FilePath="C:/Users/ASUS/Desktop/dm-ctrlH7-balance-9025test/modules/imu/BMI088Middleware.c", Line=0
+OpenDocument="BMI088driver.c", FilePath="C:/Users/ASUS/Desktop/dm-ctrlH7-balance-9025test/modules/imu/BMI088driver.c", Line=196
+OpenDocument="stm32h7xx_hal.c", FilePath="C:/Users/ASUS/Desktop/dm-ctrlH7-balance-9025test/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal.c", Line=331
+OpenDocument="main.c", FilePath="C:/Users/ASUS/Desktop/dm-ctrlH7-balance-9025test/Core/Src/main.c", Line=65
+OpenDocument="stm32h7xx_hal_gpio.c", FilePath="C:/Users/ASUS/Desktop/dm-ctrlH7-balance-9025test/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c", Line=426
+OpenDocument="SEGGER_RTT_printf.c", FilePath="C:/Users/ASUS/Desktop/dm-ctrlH7-balance-9025test/Middlewares/Third_Party/SEGGER/SEGGER/SEGGER_RTT_printf.c", Line=114
+OpenDocument="bsp_dwt.c", FilePath="C:/Users/ASUS/Desktop/dm-ctrlH7-balance-9025test/bsp/dwt/bsp_dwt.c", Line=101
+OpenDocument="ins_task.h", FilePath="C:/Users/ASUS/Desktop/dm-ctrlH7-balance-9025test/modules/imu/ins_task.h", Line=0
+OpenToolbar="Debug", Floating=0, x=0, y=0
+OpenToolbar="Breakpoints", Floating=0, x=1, y=0
+OpenWindow="Registers 1", DockArea=BOTTOM, x=1, y=0, w=372, h=181, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=0, FilteredItems=[], RefreshRate=1
+OpenWindow="Disassembly", DockArea=BOTTOM, x=2, y=0, w=639, h=181, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=0
+OpenWindow="Memory 1", DockArea=BOTTOM, x=3, y=0, w=485, h=181, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=0, EditorAddress=0x2000A5D0
+OpenWindow="Global Data", DockArea=RIGHT, x=0, y=1, w=681, h=323, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=0
+OpenWindow="Watched Data 1", DockArea=LEFT, x=0, y=0, w=535, h=388, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=0
+OpenWindow="Functions", DockArea=LEFT, x=0, y=1, w=535, h=326, TabPos=1, TopOfStack=0, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=0
+OpenWindow="Call Graph", DockArea=LEFT, x=0, y=1, w=535, h=326, TabPos=2, TopOfStack=0, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=0
+OpenWindow="Data Sampling", DockArea=BOTTOM, x=0, y=0, w=421, h=181, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=0, VisibleTab=0, UniformSampleSpacing=0
+OpenWindow="Timeline", DockArea=RIGHT, x=0, y=0, w=681, h=411, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=1, DataPaneShown=1, PowerPaneShown=0, CodePaneShown=0, PinCursor="Cursor Movable", TimePerDiv="1 s / Div", TimeStampFormat="Time", DataGraphDrawAsPoints=0, DataGraphLegendShown=1, DataGraphUniformSampleSpacing=0, DataGraphLegendPosition="427;0", PowerGraphDrawAsPoints=0, PowerGraphLegendShown=0, PowerGraphAvgFilterTime=Off, PowerGraphAvgFilterLen=Off, PowerGraphUniformSampleSpacing=0, PowerGraphLegendPosition="459;-65", CodeGraphLegendShown=0, CodeGraphLegendPosition="475;0"
+OpenWindow="Console", DockArea=LEFT, x=0, y=1, w=535, h=326, TabPos=0, TopOfStack=1, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=0
+TableHeader="Call Graph", SortCol="Name", SortOrder="ASCENDING", VisibleCols=["Name";"Stack Total";"Stack Local";"Code Total";"Code Local";"Depth";"Called From"], ColWidths=[384;100;100;100;100;100;118]
+TableHeader="Functions", SortCol="Name", SortOrder="ASCENDING", VisibleCols=["Name";"Address";"Size";"#Insts";"Source"], ColWidths=[1164;100;100;100;100]
+TableHeader="Global Data", SortCol="Name", SortOrder="ASCENDING", VisibleCols=["Name";"Value";"Location";"Size";"Type";"Scope"], ColWidths=[222;130;100;54;95;486]
+TableHeader="Data Sampling Table", SortCol="Index", SortOrder="ASCENDING", VisibleCols=["Index";"Time"], ColWidths=[100;100]
+TableHeader="Data Sampling Setup", SortCol="Expression", SortOrder="ASCENDING", VisibleCols=["Expression";"Type";"Value";"Min";"Max";"Average";"# Changes";"Min. Change";"Max. Change"], ColWidths=[159;100;118;102;100;134;102;118;118]
+TableHeader="Power Sampling", SortCol="Index", SortOrder="ASCENDING", VisibleCols=["Index";"Time";"Ch 0"], ColWidths=[100;100;100]
+TableHeader="Registers 1", SortCol="Name", SortOrder="ASCENDING", VisibleCols=["Name";"Value";"Description"], ColWidths=[100;105;294]
+TableHeader="Watched Data 1", SortCol="Expression", SortOrder="ASCENDING", VisibleCols=["Expression";"Value";"Location";"Refresh"], ColWidths=[171;101;100;142]
+TableHeader="RegisterSelectionDialog", SortCol="None", SortOrder="ASCENDING", VisibleCols=[], ColWidths=[]
+TableHeader="TargetExceptionDialog", SortCol="Name", SortOrder="ASCENDING", VisibleCols=["Name";"Value";"Address";"Description"], ColWidths=[26;26;26;38]
+WatchedExpression="INS", Window=Watched Data 1
+WatchedExpression="gyroDiff", RefreshRate=5, Window=Watched Data 1
+WatchedExpression="gNormDiff", RefreshRate=5, Window=Watched Data 1
+WatchedExpression="BMI088", Window=Watched Data 1
+WatchedExpression="QEKF_INS", RefreshRate=5, Window=Watched Data 1
+WatchedExpression="_acUpBuffer", RefreshRate=5, Window=Watched Data 1

@@ -203,9 +203,9 @@ void Calibrate_MPU_Offset(IMU_Data_t *bmi088)
             for (uint8_t j = 0; j < 3; ++j)
                 gyroDiff[j] = gyroMax[j] - gyroMin[j];
             if (gNormDiff > 0.5f ||
-                gyroDiff[0] > 0.15f ||
-                gyroDiff[1] > 0.15f ||
-                gyroDiff[2] > 0.15f)
+                gyroDiff[0] > 0.5f || //0.15
+                gyroDiff[1] > 0.5f || //0.15
+                gyroDiff[2] > 0.5f) //0.15
             {
                 LOGWARNING("[bmi088] calibration was interrupted\n");
                 break;

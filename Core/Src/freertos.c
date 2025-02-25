@@ -29,6 +29,7 @@
 #include "buzzerTask.h"
 #include "remoteTask.h"
 
+#include "bsp_dwt.h"
 #include "ins_task.h"
 #include "bsp_log.h"
 /* USER CODE END Includes */
