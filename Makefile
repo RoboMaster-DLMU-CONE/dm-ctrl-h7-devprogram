@@ -165,7 +165,9 @@ AS_DEFS =
 # C defines
 C_DEFS =  \
 -DUSE_HAL_DRIVER \
--DSTM32H723xx
+-DSTM32H723xx \
+-DARM_MATH_CM4 \
+-DDISABLE_LOG_SYSTEM
 
 
 # AS includes
@@ -227,8 +229,10 @@ CFLAGS += -MMD -MP -MF"$(@:%.o=%.d)"
 LDSCRIPT = STM32H723VGTx_FLASH.ld
 
 # libraries
-LIBS = -lc -lm -lnosys 
-LIBDIR = 
+LIBS = -lc -lm -lnosys  \
+-l:libCMSISDSP.a
+LIBDIR =  \
+-LMiddlewares/ST/ARM/DSP/Lib
 LDFLAGS = $(MCU) -specs=nano.specs -T$(LDSCRIPT) $(LIBDIR) $(LIBS) -Wl,-Map=$(BUILD_DIR)/$(TARGET).map,--cref -Wl,--gc-sections
 
 # default action: build all

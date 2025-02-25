@@ -29,6 +29,8 @@
 #include "buzzerTask.h"
 #include "remoteTask.h"
 
+#include "ins_task.h"
+#include "bsp_log.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -53,6 +55,7 @@
 osThreadId defaultTaskHandle;
 osThreadId BUZZERTaskHandle;
 osThreadId REMOTETaskHandle;
+osThreadId insTaskHandle;
 
 /* Private function prototypes -----------------------------------------------*/
 /* USER CODE BEGIN FunctionPrototypes */
@@ -62,6 +65,7 @@ osThreadId REMOTETaskHandle;
 void StartDefaultTask(void const * argument);
 extern void buzzerTask(void const * argument);
 extern void remoteTask(void const * argument);
+void StartINSTASK(void const *argument);
 
 void MX_FREERTOS_Init(void); /* (MISRA C 2004 rule 8.1) */
 
@@ -105,7 +109,9 @@ void MX_FREERTOS_Init(void) {
   REMOTETaskHandle = osThreadCreate(osThread(REMOTETask), NULL);
 
   /* USER CODE BEGIN RTOS_THREADS */
-  /* add threads, ... */
+  osThreadDef(instask, StartINSTASK, osPriorityAboveNormal, 0, 1024);
+  insTaskHandle = osThreadCreate(osThread(instask), NULL); // 由于是阻塞读取传感器,为姿态解算设置较高优先级,确保以1khz的频率执行
+    // // 后续修改为读取传感器数据准备好的中断处理,
   /* USER CODE END RTOS_THREADS */
 
 }
@@ -130,5 +136,22 @@ void StartDefaultTask(void const * argument)
 
 /* Private application code --------------------------------------------------*/
 /* USER CODE BEGIN Application */
-
+__attribute__((noreturn)) void StartINSTASK(void const *argument)
+{
+    static float ins_start;
+    static float ins_dt;
+    INS_Init(); // 确保BMI088被正确初始化.
+    LOGINFO("[freeRTOS] INS Task Start");
+    for (;;)
+    {
+        // 1kHz
+        ins_start = DWT_GetTimeline_ms();
+        INS_Task();
+        ins_dt = DWT_GetTimeline_ms() - ins_start;
+        if (ins_dt > 1)
+            LOGERROR("[freeRTOS] INS Task is being DELAY! dt = [%f]", &ins_dt);
+        // VisionSend(); // 解算完成后发送视觉数据,但是当前的实现不太优雅,后续若添加硬件触发需要重新考虑结构的组织
+        osDelay(1);
+    }
+}
 /* USER CODE END Application */
