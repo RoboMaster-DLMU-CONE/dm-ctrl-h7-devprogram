@@ -102,7 +102,6 @@ bsp/bsp_tools.c \
 modules/imu/BMI088driver.c \
 modules/imu/BMI088Middleware.c \
 modules/imu/ins_task.c \
-modules/BMI088/bmi088.c \
 modules/algorithm/user_lib.c \
 modules/algorithm/controller.c \
 modules/algorithm/crc8.c \
@@ -203,7 +202,6 @@ C_INCLUDES =  \
 -IMiddlewares/ST/ARM/DSP/Inc \
 -Imodules \
 -Imodules/imu \
--Imodules/BMI088 \
 -Imodules/algorithm
 
 
