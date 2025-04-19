@@ -320,7 +320,7 @@ uint8_t bmi088_gyro_init(void)
         HAL_Delay(BMI088_LONG_DELAY_TIME);
 
         BMI088_gyro_read_single_reg(BMI088_Gyro_Init_Table[write_reg_num][0], res);
-        HAL_Delay(BMI088_LONG_DELAY_TIME);
+        HAL_Delay(BMI088_LONG_DELAY_TIME);//但是不知道为什么还是yaw pitch还是nan
 
         if (res != BMI088_Gyro_Init_Table[write_reg_num][1])
         {
