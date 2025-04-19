@@ -1,0 +1,21 @@
+
+
+
+
+DataBreakpoint=(BMI088).TempWhenCali, State=On
+OpenDocument="BMI088driver.c", FilePath="/home/tuxmonkey/codings/elec-control/dm-ctrl-h7-balance-9025test/modules/imu/BMI088driver.c", Line=218
+OpenDocument="main.c", FilePath="/home/tuxmonkey/codings/elec-control/dm-ctrl-h7-balance-9025test/Core/Src/main.c", Line=65
+OpenDocument="stm32h7xx_hal_spi.c", FilePath="/home/tuxmonkey/codings/elec-control/dm-ctrl-h7-balance-9025test/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi.c", Line=1578
+OpenDocument="startup_stm32h723xx.s", FilePath="/home/tuxmonkey/codings/elec-control/dm-ctrl-h7-balance-9025test/startup_stm32h723xx.s", Line=81
+OpenToolbar="Debug", Floating=0, x=0, y=0
+OpenWindow="Registers 1", DockArea=RIGHT, x=0, y=0, w=300, h=460, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=0, FilteredItems=[], RefreshRate=1
+OpenWindow="Memory 1", DockArea=BOTTOM, x=1, y=0, w=598, h=152, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=0, EditorAddress=0x0
+OpenWindow="Functions", DockArea=LEFT, x=0, y=0, w=300, h=460, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=0
+OpenWindow="Console", DockArea=BOTTOM, x=0, y=0, w=594, h=152, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=0
+SmartViewPlugin="", Page="", Toolbar="Hidden", Window="SmartView 1"
+TableHeader="Functions", SortCol="Name", SortOrder="ASCENDING", VisibleCols=["Name";"Address";"Size";"#Insts";"Source"], ColWidths=[1435;100;100;100;280]
+TableHeader="Power Sampling", SortCol="None", SortOrder="ASCENDING", VisibleCols=["Index";"Time";"Ch 0"], ColWidths=[100;100;100]
+TableHeader="Registers 1", SortCol="Name", SortOrder="ASCENDING", VisibleCols=["Name";"Value";"Description"], ColWidths=[100;105;175]
+TableHeader="RegisterSelectionDialog", SortCol="None", SortOrder="ASCENDING", VisibleCols=[], ColWidths=[]
+WatchedExpression="QEKF_INS", RefreshRate=2, Window=Watched Data 1
+WatchedExpression="BMI088", RefreshRate=2, Window=Watched Data 1
