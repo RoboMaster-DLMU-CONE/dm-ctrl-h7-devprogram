@@ -132,3 +132,12 @@ void DWT_Delay(float Delay)
     while ((DWT->CYCCNT - tickstart) < wait * (float)CPU_FREQ_Hz)
         ;
 }
+
+void DWT_Delay_us(uint32_t us)
+{
+    uint32_t tickstart = DWT->CYCCNT;
+    uint32_t wait_cycles = us * (CPU_FREQ_Hz / 1000000); // 将微秒转换为时钟周期数
+
+    while ((DWT->CYCCNT - tickstart) < wait_cycles)
+        ;
+}

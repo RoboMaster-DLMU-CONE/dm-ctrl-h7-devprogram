@@ -74,7 +74,7 @@ static uint8_t BMI088_Accel_Init_Table[BMI088_WRITE_ACCEL_REG_NUM][3] =
     {
         {BMI088_ACC_PWR_CTRL, BMI088_ACC_ENABLE_ACC_ON, BMI088_ACC_PWR_CTRL_ERROR},
         {BMI088_ACC_PWR_CONF, BMI088_ACC_PWR_ACTIVE_MODE, BMI088_ACC_PWR_CONF_ERROR},
-        {BMI088_ACC_CONF, BMI088_ACC_NORMAL | BMI088_ACC_800_HZ | BMI088_ACC_CONF_MUST_Set, BMI088_ACC_CONF_ERROR},
+        {BMI088_ACC_CONF, BMI088_ACC_NORMAL | BMI088_ACC_1600_HZ | BMI088_ACC_CONF_MUST_Set, BMI088_ACC_CONF_ERROR},
         {BMI088_ACC_RANGE, BMI088_ACC_RANGE_6G, BMI088_ACC_RANGE_ERROR},
         {BMI088_INT1_IO_CTRL, BMI088_ACC_INT1_IO_ENABLE | BMI088_ACC_INT1_GPIO_PP | BMI088_ACC_INT1_GPIO_LOW, BMI088_INT1_IO_CTRL_ERROR},
         {BMI088_INT_MAP_DATA, BMI088_ACC_INT1_DRDY_INTERRUPT, BMI088_INT_MAP_DATA_ERROR}
@@ -241,18 +241,22 @@ uint8_t bmi088_accel_init(void)
 {
     // check commiunication
     BMI088_accel_read_single_reg(BMI088_ACC_CHIP_ID, res);
-    DWT_Delay(0.001);
+    // DWT_Delay(0.001);
+    HAL_Delay(BMI088_LONG_DELAY_TIME);
     BMI088_accel_read_single_reg(BMI088_ACC_CHIP_ID, res);
-    DWT_Delay(0.001);
+    // DWT_Delay(0.001);
+    HAL_Delay(BMI088_LONG_DELAY_TIME);
     // accel software reset
     BMI088_accel_write_single_reg(BMI088_ACC_SOFTRESET, BMI088_ACC_SOFTRESET_VALUE);
     // HAL_Delay(BMI088_LONG_DELAY_TIME);
-    DWT_Delay(0.08);
+    HAL_Delay(BMI088_COM_WAIT_SENSOR_TIME);
     // check commiunication is normal after reset
     BMI088_accel_read_single_reg(BMI088_ACC_CHIP_ID, res);
-    DWT_Delay(0.001);
+    // DWT_Delay(0.001);
+    HAL_Delay(BMI088_LONG_DELAY_TIME);
     BMI088_accel_read_single_reg(BMI088_ACC_CHIP_ID, res);
-    DWT_Delay(0.001);
+    // DWT_Delay(0.001);
+    HAL_Delay(BMI088_LONG_DELAY_TIME);
 
     // check the "who am I"
     if (res != BMI088_ACC_CHIP_ID_VALUE)
@@ -266,10 +270,12 @@ uint8_t bmi088_accel_init(void)
     {
 
         BMI088_accel_write_single_reg(BMI088_Accel_Init_Table[write_reg_num][0], BMI088_Accel_Init_Table[write_reg_num][1]);
-        DWT_Delay(0.001);
+        // DWT_Delay(0.001);
+        HAL_Delay(BMI088_LONG_DELAY_TIME);
 
         BMI088_accel_read_single_reg(BMI088_Accel_Init_Table[write_reg_num][0], res);
-        DWT_Delay(0.001);
+        // DWT_Delay(0.001);
+        HAL_Delay(BMI088_LONG_DELAY_TIME);
 
         if (res != BMI088_Accel_Init_Table[write_reg_num][1])
         {
@@ -285,19 +291,19 @@ uint8_t bmi088_gyro_init(void)
 {
     // check commiunication
     BMI088_gyro_read_single_reg(BMI088_GYRO_CHIP_ID, res);
-    DWT_Delay(0.001);
+    HAL_Delay(BMI088_LONG_DELAY_TIME);
     BMI088_gyro_read_single_reg(BMI088_GYRO_CHIP_ID, res);
-    DWT_Delay(0.001);
+    HAL_Delay(BMI088_LONG_DELAY_TIME);
 
     // reset the gyro sensor
     BMI088_gyro_write_single_reg(BMI088_GYRO_SOFTRESET, BMI088_GYRO_SOFTRESET_VALUE);
     // HAL_Delay(BMI088_LONG_DELAY_TIME);
-    DWT_Delay(0.08);
+    HAL_Delay(BMI088_COM_WAIT_SENSOR_TIME);
     // check commiunication is normal after reset
     BMI088_gyro_read_single_reg(BMI088_GYRO_CHIP_ID, res);
-    DWT_Delay(0.001);
+    HAL_Delay(BMI088_LONG_DELAY_TIME);
     BMI088_gyro_read_single_reg(BMI088_GYRO_CHIP_ID, res);
-    DWT_Delay(0.001);
+    HAL_Delay(BMI088_LONG_DELAY_TIME);
 
     // check the "who am I"
     if (res != BMI088_GYRO_CHIP_ID_VALUE)
@@ -311,10 +317,10 @@ uint8_t bmi088_gyro_init(void)
     {
 
         BMI088_gyro_write_single_reg(BMI088_Gyro_Init_Table[write_reg_num][0], BMI088_Gyro_Init_Table[write_reg_num][1]);
-        DWT_Delay(0.001);
+        HAL_Delay(BMI088_LONG_DELAY_TIME);
 
         BMI088_gyro_read_single_reg(BMI088_Gyro_Init_Table[write_reg_num][0], res);
-        DWT_Delay(0.001);
+        HAL_Delay(BMI088_LONG_DELAY_TIME);
 
         if (res != BMI088_Gyro_Init_Table[write_reg_num][1])
         {
