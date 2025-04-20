@@ -15,7 +15,7 @@
 // 
 void BSPInit()
 {
-    DWT_Init(168);
+    DWT_Init(480);//修改这里以适配喵板cpufreq
     BSPLogInit();
 }
 
