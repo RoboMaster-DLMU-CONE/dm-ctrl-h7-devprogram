@@ -4,7 +4,7 @@
 #include "bsp_init.h"
 #include "bsp_log.h"
 #include "bsp_dwt.h"
-#include "bsp_usb.h"
+// #include "bsp_usb.h"
 
 /**
  * @brief bsp层初始化统一入口,这里仅初始化必须的bsp组件,其他组件的初始化在各自的模块中进行

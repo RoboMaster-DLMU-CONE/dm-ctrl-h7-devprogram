@@ -89,6 +89,7 @@ Middlewares/Third_Party/SEGGER/OS/SEGGER_SYSVIEW_FreeRTOS.c \
 Middlewares/Third_Party/SEGGER/SEGGER/Syscalls/SEGGER_RTT_Syscalls_GCC.c \
 Core/Src/sysmem.c \
 Core/Src/syscalls.c \
+application/robot.c \
 Tasks/buzzerTask.c \
 Tasks/remoteTask.c \
 bsp/delayticks.c \
@@ -188,6 +189,7 @@ C_INCLUDES =  \
 -IMiddlewares/Third_Party/SEGGER/SEGGER \
 -IMiddlewares/Third_Party/SEGGER/CONFIG \
 -IMiddlewares/Third_Party/SEGGER/OS \
+-Iapplication \
 -Ibsp/dwt \
 -Ibsp/can \
 -Ibsp/usart \
