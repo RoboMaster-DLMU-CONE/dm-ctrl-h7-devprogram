@@ -56,17 +56,17 @@
 osThreadId defaultTaskHandle;
 osThreadId BUZZERTaskHandle;
 osThreadId REMOTETaskHandle;
-osThreadId insTaskHandle;
+
 
 /* Private function prototypes -----------------------------------------------*/
 /* USER CODE BEGIN FunctionPrototypes */
-
+osThreadId insTaskHandle;
+void StartINSTASK(void const *argument);
 /* USER CODE END FunctionPrototypes */
 
 void StartDefaultTask(void const * argument);
 extern void buzzerTask(void const * argument);
 extern void remoteTask(void const * argument);
-void StartINSTASK(void const *argument);
 
 void MX_FREERTOS_Init(void); /* (MISRA C 2004 rule 8.1) */
 
