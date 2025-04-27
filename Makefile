@@ -96,6 +96,7 @@ bsp/delayticks.c \
 Core/Src/stm32h7xx_hal_timebase_tim.c \
 bsp/log/log.c \
 bsp/dwt/bsp_dwt.c \
+bsp/can/bsp_can.c \
 bsp/gpio/bsp_gpio.c \
 bsp/spi/bsp_spi.c \
 bsp/log/bsp_log.c \
