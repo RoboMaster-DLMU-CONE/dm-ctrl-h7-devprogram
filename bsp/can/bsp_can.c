@@ -29,7 +29,7 @@ static uint8_t idx; // 全局CAN实例索引,每次有新的模块注册会自�
 static void CANAddFilter(CANInstance *_instance)
 {
     FDCAN_FilterTypeDef FDcan_filter_conf;
-    static uint8_t can1_filter_idx = 0, can2_filter_idx = 14; // 0-13给can1用,14-27给can2用
+    static uint8_t can1_filter_idx = 0, can2_filter_idx = 14 ,can3_filter_idx = 16; // 0-13给can1用,14-27给can2用
 
     FDcan_filter_conf.IdType = FDCAN_STANDARD_ID;                 // 过滤器id类型,使用标准id
     FDcan_filter_conf.FilterIndex = 0;                            // 过滤器索引,从0开始
