@@ -301,8 +301,8 @@ void systemstart_song(void)
     // delay_ticks(550);
     // buzzer_note(80,0.5);
     // delay_ticks(1000);
-    // // 播放结束后关闭蜂鸣器
-    // // buzzer_off();
+    // 播放结束后关闭蜂鸣器
+    // buzzer_off();
 
 	// buzzer_note(85,0.5);//中音mi
 	// delay_ticks(450);
