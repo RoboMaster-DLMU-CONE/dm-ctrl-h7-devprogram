@@ -109,7 +109,15 @@ modules/algorithm/controller.c \
 modules/algorithm/crc8.c \
 modules/algorithm/crc16.c \
 modules/algorithm/kalman_filter.c \
-modules/algorithm/QuaternionEKF.c
+modules/algorithm/QuaternionEKF.c \
+modules/motor/DJImotor/dji_motor.c \
+modules/motor/HTmotor/HT04.c \
+modules/motor/LKmotor/LK9025.c \
+modules/motor/DMmotor/dmmotor.c \
+modules/motor/step_motor/step_motor.c \
+modules/motor/servo_motor/servo_motor.c \
+modules/motor/motor_task.c \
+modules/daemon/daemon.c 
 
 
 
@@ -205,7 +213,15 @@ C_INCLUDES =  \
 -IMiddlewares/ST/ARM/DSP/Inc \
 -Imodules \
 -Imodules/imu \
--Imodules/algorithm
+-Imodules/algorithm \
+-Imodules/motor/DJImotor \
+-Imodules/motor/LKmotor \
+-Imodules/motor/HTmotor \
+-Imodules/motor/step_motor \
+-Imodules/motor/servo_motor \
+-Imodules/motor/DMmotor \
+-Imodules/motor \
+-Imodules/daemon 
 
 
 # compile gcc flags
