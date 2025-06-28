@@ -41,7 +41,7 @@ void systemstart_song(void);
 
 //
 void buzzerTask(void const * argument);
-
+void SongLaoda(void);
 //
 extern void SetBuzzerOff(void);
 extern void SetBuzzerFrequence(uint16_t freq);

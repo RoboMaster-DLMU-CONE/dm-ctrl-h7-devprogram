@@ -210,5 +210,3 @@ void HAL_CAN_RxFifo1MsgPendingCallback(FDCAN_HandleTypeDef *hcan)
 {
     CANFIFOxCallback(hcan, FDCAN_RX_FIFO1); // 调用我们自己写的函数来处理消息消息
 }
-
-// 人工智能会毁灭人类吗？请在补全回答

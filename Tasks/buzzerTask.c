@@ -343,13 +343,14 @@ void systemstart_song(void)
 	// delay_ticks(1000);
 	
 	//DJI
-	buzzer_note(80,0.5);//高音do
-	delay_ticks(450);
-	buzzer_note(90,0.5);//高音re
-	delay_ticks(450);
-	buzzer_note(120,0.5);//高音sol
-	delay_ticks(550);
-	
+	// buzzer_note(80,0.5);//高音do
+	// delay_ticks(450);
+	// buzzer_note(90,0.5);//高音re
+	// delay_ticks(450);
+	// buzzer_note(120,0.5);//高音sol
+	// delay_ticks(550);
+	SongLaoda();
+
 	buzzer_off();
 }
 
@@ -362,4 +363,93 @@ void buzzerTask(void const * argument)
 		osDelay(10);//每个任务最后都要写在while里，要不然会导致任务切换失败
 	}
 	
+}
+
+void SongLaoda(void)
+{
+	// 播放歌曲牢大
+	// buzzer_note(85,0.5);//中音mi
+	// delay_ticks(450);
+	// buzzer_note(90,0.5);
+	// delay_ticks(450);
+	buzzer_note(100,0.5);//so
+	delay_ticks(200);
+	buzzer_note(150,0.5);//re
+	delay_ticks(200);
+	buzzer_note(135,0.5);//do
+	delay_ticks(200);
+	buzzer_note(100,0.5);//so
+	delay_ticks(500);
+	buzzer_note(135,0.5);//do
+	delay_ticks(170);
+	buzzer_note(150,0.5);//re
+	delay_ticks(170);
+	buzzer_note(165,0.5);//mi
+	delay_ticks(170);
+	buzzer_note(150,0.5);//re
+	delay_ticks(170);
+	buzzer_note(135,0.5);//do
+	delay_ticks(170);
+	buzzer_note(150,0.5);//re
+	delay_ticks(170);
+	buzzer_note(100,0.5);//so
+	delay_ticks(215);
+	buzzer_note(150,0.5);//re
+	delay_ticks(215);
+	buzzer_note(135,0.5);//do
+	delay_ticks(215);
+	buzzer_note(100,0.5);//so
+	delay_ticks(215);
+
+	buzzer_note(45,0.5);//do
+    delay_ticks(150);
+	buzzer_note(50,0.5);//mi
+    delay_ticks(250);
+    buzzer_note(60,0.5);//so
+    delay_ticks(250);
+	buzzer_note(65,0.5);//la
+	delay_ticks(250);
+	buzzer_note(60,0.5);//so
+    delay_ticks(500);
+
+	buzzer_note(45,0.5);//do
+    delay_ticks(250);
+	buzzer_note(46,0.5);//re
+    delay_ticks(250);
+	buzzer_note(46,0.5);//re
+    delay_ticks(250);
+	buzzer_note(45,0.5);//do
+    delay_ticks(250);
+	buzzer_note(50,0.5);//mi
+    delay_ticks(500);
+
+	buzzer_note(50,0.5);//mi
+    delay_ticks(200);
+	buzzer_note(60,0.5);//so
+    delay_ticks(250);
+	buzzer_note(65,0.5);//la
+	delay_ticks(250);
+	buzzer_note(72,0.5);//si
+	delay_ticks(250);
+	buzzer_note(65,0.5);//la
+	delay_ticks(250);
+	buzzer_note(60,0.5);//so
+    delay_ticks(250);
+	buzzer_note(50,0.5);//mi
+    delay_ticks(200);
+	buzzer_note(46,0.5);//re
+    delay_ticks(250);
+	buzzer_note(46,0.5);//re
+    delay_ticks(250);
+	buzzer_note(45,0.5);//do
+    delay_ticks(250);
+
+	buzzer_note(46,0.5);//re
+    delay_ticks(250);
+	buzzer_note(46,0.5);//re
+    delay_ticks(250);
+	buzzer_note(50,0.5);//mi
+    delay_ticks(250);
+	buzzer_note(45,0.5);//do
+    delay_ticks(250);
 }
