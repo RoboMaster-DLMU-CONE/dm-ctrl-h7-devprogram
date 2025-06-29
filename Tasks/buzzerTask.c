@@ -401,55 +401,55 @@ void SongLaoda(void)
 	buzzer_note(100,0.5);//so
 	delay_ticks(215);
 
-	buzzer_note(45,0.5);//do
-    delay_ticks(150);
-	buzzer_note(50,0.5);//mi
-    delay_ticks(250);
-    buzzer_note(60,0.5);//so
-    delay_ticks(250);
-	buzzer_note(65,0.5);//la
-	delay_ticks(250);
-	buzzer_note(60,0.5);//so
-    delay_ticks(500);
+	// buzzer_note(45,0.5);//do
+    // delay_ticks(150);
+	// buzzer_note(50,0.5);//mi
+    // delay_ticks(250);
+    // buzzer_note(60,0.5);//so
+    // delay_ticks(250);
+	// buzzer_note(65,0.5);//la
+	// delay_ticks(250);
+	// buzzer_note(60,0.5);//so
+    // delay_ticks(500);
 
-	buzzer_note(45,0.5);//do
-    delay_ticks(250);
-	buzzer_note(46,0.5);//re
-    delay_ticks(250);
-	buzzer_note(46,0.5);//re
-    delay_ticks(250);
-	buzzer_note(45,0.5);//do
-    delay_ticks(250);
-	buzzer_note(50,0.5);//mi
-    delay_ticks(500);
+	// buzzer_note(45,0.5);//do
+    // delay_ticks(250);
+	// buzzer_note(46,0.5);//re
+    // delay_ticks(250);
+	// buzzer_note(46,0.5);//re
+    // delay_ticks(250);
+	// buzzer_note(45,0.5);//do
+    // delay_ticks(250);
+	// buzzer_note(50,0.5);//mi
+    // delay_ticks(500);
 
-	buzzer_note(50,0.5);//mi
-    delay_ticks(200);
-	buzzer_note(60,0.5);//so
-    delay_ticks(250);
-	buzzer_note(65,0.5);//la
-	delay_ticks(250);
-	buzzer_note(72,0.5);//si
-	delay_ticks(250);
-	buzzer_note(65,0.5);//la
-	delay_ticks(250);
-	buzzer_note(60,0.5);//so
-    delay_ticks(250);
-	buzzer_note(50,0.5);//mi
-    delay_ticks(200);
-	buzzer_note(46,0.5);//re
-    delay_ticks(250);
-	buzzer_note(46,0.5);//re
-    delay_ticks(250);
-	buzzer_note(45,0.5);//do
-    delay_ticks(250);
+	// buzzer_note(50,0.5);//mi
+    // delay_ticks(200);
+	// buzzer_note(60,0.5);//so
+    // delay_ticks(250);
+	// buzzer_note(65,0.5);//la
+	// delay_ticks(250);
+	// buzzer_note(72,0.5);//si
+	// delay_ticks(250);
+	// buzzer_note(65,0.5);//la
+	// delay_ticks(250);
+	// buzzer_note(60,0.5);//so
+    // delay_ticks(250);
+	// buzzer_note(50,0.5);//mi
+    // delay_ticks(200);
+	// buzzer_note(46,0.5);//re
+    // delay_ticks(250);
+	// buzzer_note(46,0.5);//re
+    // delay_ticks(250);
+	// buzzer_note(45,0.5);//do
+    // delay_ticks(250);
 
-	buzzer_note(46,0.5);//re
-    delay_ticks(250);
-	buzzer_note(46,0.5);//re
-    delay_ticks(250);
-	buzzer_note(50,0.5);//mi
-    delay_ticks(250);
-	buzzer_note(45,0.5);//do
-    delay_ticks(250);
+	// buzzer_note(46,0.5);//re
+    // delay_ticks(250);
+	// buzzer_note(46,0.5);//re
+    // delay_ticks(250);
+	// buzzer_note(50,0.5);//mi
+    // delay_ticks(250);
+	// buzzer_note(45,0.5);//do
+    // delay_ticks(250);
 }
