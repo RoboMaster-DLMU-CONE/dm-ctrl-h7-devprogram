@@ -92,6 +92,7 @@ Core/Src/syscalls.c \
 application/robot.c \
 Tasks/buzzerTask.c \
 Tasks/remoteTask.c \
+Tasks/ws2812Task.c \
 bsp/delayticks.c \
 Core/Src/stm32h7xx_hal_timebase_tim.c \
 bsp/log/log.c \
@@ -118,7 +119,7 @@ modules/motor/step_motor/step_motor.c \
 modules/motor/servo_motor/servo_motor.c \
 modules/motor/motor_task.c \
 modules/daemon/daemon.c \
-modules/ws2812/ws2812.c
+modules/ws2812/ws2812.c \
 
 
 
