@@ -57,7 +57,6 @@ osThreadId defaultTaskHandle;
 osThreadId BUZZERTaskHandle;
 osThreadId REMOTETaskHandle;
 
-
 /* Private function prototypes -----------------------------------------------*/
 /* USER CODE BEGIN FunctionPrototypes */
 osThreadId insTaskHandle;

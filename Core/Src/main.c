@@ -108,6 +108,7 @@ int main(void)
   MX_USART1_UART_Init();
   MX_FDCAN1_Init();
   MX_TIM3_Init();
+  MX_SPI6_Init();
   /* USER CODE BEGIN 2 */
 
   SEGGER_SYSVIEW_Conf();			//必须代码2
@@ -238,7 +239,8 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
   /* USER CODE BEGIN Callback 0 */
 
   /* USER CODE END Callback 0 */
-  if (htim->Instance == TIM2) {
+  if (htim->Instance == TIM2)
+  {
     HAL_IncTick();
   }
   /* USER CODE BEGIN Callback 1 */
