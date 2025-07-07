@@ -56,6 +56,7 @@
 osThreadId defaultTaskHandle;
 osThreadId BUZZERTaskHandle;
 osThreadId REMOTETaskHandle;
+osThreadId WS2812TaskHandle;
 
 /* Private function prototypes -----------------------------------------------*/
 /* USER CODE BEGIN FunctionPrototypes */
@@ -66,6 +67,7 @@ void StartINSTASK(void const *argument);
 void StartDefaultTask(void const * argument);
 extern void buzzerTask(void const * argument);
 extern void remoteTask(void const * argument);
+extern void ws2812Task(void const * argument);
 
 void MX_FREERTOS_Init(void); /* (MISRA C 2004 rule 8.1) */
 
@@ -107,6 +109,10 @@ void MX_FREERTOS_Init(void) {
   /* definition and creation of REMOTETask */
   osThreadDef(REMOTETask, remoteTask, osPriorityBelowNormal, 0, 128);
   REMOTETaskHandle = osThreadCreate(osThread(REMOTETask), NULL);
+
+  /* definition and creation of WS2812Task */
+  osThreadDef(WS2812Task, ws2812Task, osPriorityLow, 0, 128);
+  WS2812TaskHandle = osThreadCreate(osThread(WS2812Task), NULL);
 
   /* USER CODE BEGIN RTOS_THREADS */
   osThreadDef(instask, StartINSTASK, osPriorityAboveNormal, 0, 1024);
