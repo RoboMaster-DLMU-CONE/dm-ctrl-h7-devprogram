@@ -1,0 +1,196 @@
+\doxysection{C\+:/\+Users/\+ASUS/\+Desktop/dm-\/ctrl\+H7-\/balance-\/9025test/modules/imu/ins\+\_\+task.h File Reference}
+\hypertarget{ins__task_8h}{}\label{ins__task_8h}\index{C:/Users/ASUS/Desktop/dm-\/ctrlH7-\/balance-\/9025test/modules/imu/ins\_task.h@{C:/Users/ASUS/Desktop/dm-\/ctrlH7-\/balance-\/9025test/modules/imu/ins\_task.h}}
+{\ttfamily \#include "{}stdint.\+h"{}}\newline
+{\ttfamily \#include "{}BMI088driver.\+h"{}}\newline
+{\ttfamily \#include "{}Quaternion\+EKF.\+h"{}}\newline
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structattitude__t}{attitude\+\_\+t}}
+\item 
+struct \mbox{\hyperlink{struct_i_n_s__t}{INS\+\_\+t}}
+\item 
+struct \mbox{\hyperlink{struct_i_m_u___param__t}{IMU\+\_\+\+Param\+\_\+t}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{ins__task_8h_a207fd5507206d307cd63f95374fcd00d}\label{ins__task_8h_a207fd5507206d307cd63f95374fcd00d} 
+\#define {\bfseries X}~0
+\item 
+\Hypertarget{ins__task_8h_a798e4073d613ca5ba9618e1b3253df14}\label{ins__task_8h_a798e4073d613ca5ba9618e1b3253df14} 
+\#define {\bfseries Y}~1
+\item 
+\Hypertarget{ins__task_8h_a51591cf51bdd6c1f6015532422e7770e}\label{ins__task_8h_a51591cf51bdd6c1f6015532422e7770e} 
+\#define {\bfseries Z}~2
+\item 
+\Hypertarget{ins__task_8h_a94c34c3acc3dbeaf7a5c955302d84024}\label{ins__task_8h_a94c34c3acc3dbeaf7a5c955302d84024} 
+\#define {\bfseries INS\+\_\+\+TASK\+\_\+\+PERIOD}~1
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{ins__task_8h_a5474fb69eaecdc5d0837dbf9790eb72c}\label{ins__task_8h_a5474fb69eaecdc5d0837dbf9790eb72c} 
+\mbox{\hyperlink{structattitude__t}{attitude\+\_\+t}} \texorpdfstring{$\ast$}{*} {\bfseries INS\+\_\+\+Init} (void)
+\begin{DoxyCompactList}\small\item\em 初始化惯导解算系统 \end{DoxyCompactList}\item 
+\Hypertarget{ins__task_8h_a79b7240e8c7e0d5419282ca230c7a85e}\label{ins__task_8h_a79b7240e8c7e0d5419282ca230c7a85e} 
+void {\bfseries INS\+\_\+\+Task} (void)
+\begin{DoxyCompactList}\small\item\em 此函数放入实时系统中,以1k\+Hz频率运行 p.\+s. os\+Delay(1); \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{ins__task_8h_af69cef46084fc1f1f7f41a5e48f5a7e9}{Quaternion\+Update}} (float \texorpdfstring{$\ast$}{*}q, float gx, float gy, float gz, float dt)
+\begin{DoxyCompactList}\small\item\em 四元数更新函数,即实现dq/dt=0.\+5Ωq \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{ins__task_8h_a12a2c8b057bc73a18dc7765de080bd27}{Quaternion\+To\+Eular\+Angle}} (float \texorpdfstring{$\ast$}{*}q, float \texorpdfstring{$\ast$}{*}Yaw, float \texorpdfstring{$\ast$}{*}Pitch, float \texorpdfstring{$\ast$}{*}Roll)
+\begin{DoxyCompactList}\small\item\em 四元数转换成欧拉角 ZYX \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{ins__task_8h_ab9879d429b498cb40bfb7027a771d12b}{Eular\+Angle\+To\+Quaternion}} (float Yaw, float Pitch, float Roll, float \texorpdfstring{$\ast$}{*}q)
+\begin{DoxyCompactList}\small\item\em ZYX欧拉角转换为四元数 \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{ins__task_8h_a151377c6cfa1152d7642d42cd7dd5d3d}{Body\+Frame\+To\+Earth\+Frame}} (const float \texorpdfstring{$\ast$}{*}vec\+BF, float \texorpdfstring{$\ast$}{*}vec\+EF, float \texorpdfstring{$\ast$}{*}q)
+\begin{DoxyCompactList}\small\item\em 机体系到惯性系的变换函数 \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{ins__task_8h_add6f841604e6b40025533d6e58d74ac8}{Earth\+Frame\+To\+Body\+Frame}} (const float \texorpdfstring{$\ast$}{*}vec\+EF, float \texorpdfstring{$\ast$}{*}vec\+BF, float \texorpdfstring{$\ast$}{*}q)
+\begin{DoxyCompactList}\small\item\em 惯性系转换到机体系 \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\begin{DoxyAuthor}{Author}
+Wang Hongxi 
+
+annotation and modification by Neo\+Zeng 
+\end{DoxyAuthor}
+\begin{DoxyVersion}{Version}
+V2.\+0.\+0 
+\end{DoxyVersion}
+\begin{DoxyDate}{Date}
+2022/2/23 
+\end{DoxyDate}
+\begin{DoxyAttention}{Attention}
+INS任务的初始化不要放入实时系统!应该由application拥有实例,随后在 应用层调用初始化函数. 
+\end{DoxyAttention}
+
+
+\label{doc-func-members}
+\Hypertarget{ins__task_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{ins__task_8h_a151377c6cfa1152d7642d42cd7dd5d3d}\index{ins\_task.h@{ins\_task.h}!BodyFrameToEarthFrame@{BodyFrameToEarthFrame}}
+\index{BodyFrameToEarthFrame@{BodyFrameToEarthFrame}!ins\_task.h@{ins\_task.h}}
+\doxysubsubsection{\texorpdfstring{BodyFrameToEarthFrame()}{BodyFrameToEarthFrame()}}
+{\footnotesize\ttfamily \label{ins__task_8h_a151377c6cfa1152d7642d42cd7dd5d3d} 
+void Body\+Frame\+To\+Earth\+Frame (\begin{DoxyParamCaption}\item[{const float \texorpdfstring{$\ast$}{*}}]{vec\+BF}{, }\item[{float \texorpdfstring{$\ast$}{*}}]{vec\+EF}{, }\item[{float \texorpdfstring{$\ast$}{*}}]{q}{}\end{DoxyParamCaption})}
+
+
+
+机体系到惯性系的变换函数 
+
+
+\begin{DoxyParams}{Parameters}
+{\em vec\+BF} & body frame \\
+\hline
+{\em vec\+EF} & earth frame \\
+\hline
+{\em q} & \\
+\hline
+\end{DoxyParams}
+机体系到惯性系的变换函数
+
+
+\begin{DoxyParams}{Parameters}
+{\em \mbox{[}1\mbox{]}} & vector in Body\+Frame \\
+\hline
+{\em \mbox{[}2\mbox{]}} & vector in Earth\+Frame \\
+\hline
+{\em \mbox{[}3\mbox{]}} & quaternion \\
+\hline
+\end{DoxyParams}
+\Hypertarget{ins__task_8h_add6f841604e6b40025533d6e58d74ac8}\index{ins\_task.h@{ins\_task.h}!EarthFrameToBodyFrame@{EarthFrameToBodyFrame}}
+\index{EarthFrameToBodyFrame@{EarthFrameToBodyFrame}!ins\_task.h@{ins\_task.h}}
+\doxysubsubsection{\texorpdfstring{EarthFrameToBodyFrame()}{EarthFrameToBodyFrame()}}
+{\footnotesize\ttfamily \label{ins__task_8h_add6f841604e6b40025533d6e58d74ac8} 
+void Earth\+Frame\+To\+Body\+Frame (\begin{DoxyParamCaption}\item[{const float \texorpdfstring{$\ast$}{*}}]{vec\+EF}{, }\item[{float \texorpdfstring{$\ast$}{*}}]{vec\+BF}{, }\item[{float \texorpdfstring{$\ast$}{*}}]{q}{}\end{DoxyParamCaption})}
+
+
+
+惯性系转换到机体系 
+
+
+\begin{DoxyParams}{Parameters}
+{\em vec\+EF} & \\
+\hline
+{\em vec\+BF} & \\
+\hline
+{\em q} & \\
+\hline
+\end{DoxyParams}
+惯性系转换到机体系
+
+
+\begin{DoxyParams}{Parameters}
+{\em \mbox{[}1\mbox{]}} & vector in Earth\+Frame \\
+\hline
+{\em \mbox{[}2\mbox{]}} & vector in Body\+Frame \\
+\hline
+{\em \mbox{[}3\mbox{]}} & quaternion \\
+\hline
+\end{DoxyParams}
+\Hypertarget{ins__task_8h_ab9879d429b498cb40bfb7027a771d12b}\index{ins\_task.h@{ins\_task.h}!EularAngleToQuaternion@{EularAngleToQuaternion}}
+\index{EularAngleToQuaternion@{EularAngleToQuaternion}!ins\_task.h@{ins\_task.h}}
+\doxysubsubsection{\texorpdfstring{EularAngleToQuaternion()}{EularAngleToQuaternion()}}
+{\footnotesize\ttfamily \label{ins__task_8h_ab9879d429b498cb40bfb7027a771d12b} 
+void Eular\+Angle\+To\+Quaternion (\begin{DoxyParamCaption}\item[{float}]{Yaw}{, }\item[{float}]{Pitch}{, }\item[{float}]{Roll}{, }\item[{float \texorpdfstring{$\ast$}{*}}]{q}{}\end{DoxyParamCaption})}
+
+
+
+ZYX欧拉角转换为四元数 
+
+
+\begin{DoxyParams}{Parameters}
+{\em Yaw} & \\
+\hline
+{\em Pitch} & \\
+\hline
+{\em Roll} & \\
+\hline
+{\em q} & \\
+\hline
+\end{DoxyParams}
+ZYX欧拉角转换为四元数 \Hypertarget{ins__task_8h_a12a2c8b057bc73a18dc7765de080bd27}\index{ins\_task.h@{ins\_task.h}!QuaternionToEularAngle@{QuaternionToEularAngle}}
+\index{QuaternionToEularAngle@{QuaternionToEularAngle}!ins\_task.h@{ins\_task.h}}
+\doxysubsubsection{\texorpdfstring{QuaternionToEularAngle()}{QuaternionToEularAngle()}}
+{\footnotesize\ttfamily \label{ins__task_8h_a12a2c8b057bc73a18dc7765de080bd27} 
+void Quaternion\+To\+Eular\+Angle (\begin{DoxyParamCaption}\item[{float \texorpdfstring{$\ast$}{*}}]{q}{, }\item[{float \texorpdfstring{$\ast$}{*}}]{Yaw}{, }\item[{float \texorpdfstring{$\ast$}{*}}]{Pitch}{, }\item[{float \texorpdfstring{$\ast$}{*}}]{Roll}{}\end{DoxyParamCaption})}
+
+
+
+四元数转换成欧拉角 ZYX 
+
+
+\begin{DoxyParams}{Parameters}
+{\em q} & \\
+\hline
+{\em Yaw} & \\
+\hline
+{\em Pitch} & \\
+\hline
+{\em Roll} & \\
+\hline
+\end{DoxyParams}
+四元数转换成欧拉角 ZYX \Hypertarget{ins__task_8h_af69cef46084fc1f1f7f41a5e48f5a7e9}\index{ins\_task.h@{ins\_task.h}!QuaternionUpdate@{QuaternionUpdate}}
+\index{QuaternionUpdate@{QuaternionUpdate}!ins\_task.h@{ins\_task.h}}
+\doxysubsubsection{\texorpdfstring{QuaternionUpdate()}{QuaternionUpdate()}}
+{\footnotesize\ttfamily \label{ins__task_8h_af69cef46084fc1f1f7f41a5e48f5a7e9} 
+void Quaternion\+Update (\begin{DoxyParamCaption}\item[{float \texorpdfstring{$\ast$}{*}}]{q}{, }\item[{float}]{gx}{, }\item[{float}]{gy}{, }\item[{float}]{gz}{, }\item[{float}]{dt}{}\end{DoxyParamCaption})}
+
+
+
+四元数更新函数,即实现dq/dt=0.\+5Ωq 
+
+
+\begin{DoxyParams}{Parameters}
+{\em q} & 四元数 \\
+\hline
+{\em gx} & \\
+\hline
+{\em gy} & \\
+\hline
+{\em gz} & \\
+\hline
+{\em dt} & 距离上次调用的时间间隔\\
+\hline
+\end{DoxyParams}
+四元数更新函数,即实现dq/dt=0.\+5Ωq 

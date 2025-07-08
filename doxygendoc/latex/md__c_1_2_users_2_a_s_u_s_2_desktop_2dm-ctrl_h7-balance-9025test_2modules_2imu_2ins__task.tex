@@ -1,0 +1,15 @@
+\chapter{ins\+\_\+task }
+\hypertarget{md__c_1_2_users_2_a_s_u_s_2_desktop_2dm-ctrl_h7-balance-9025test_2modules_2imu_2ins__task}{}\label{md__c_1_2_users_2_a_s_u_s_2_desktop_2dm-ctrl_h7-balance-9025test_2modules_2imu_2ins__task}\index{ins\_task@{ins\_task}}
+\label{md__c_1_2_users_2_a_s_u_s_2_desktop_2dm-ctrl_h7-balance-9025test_2modules_2imu_2ins__task_autotoc_md51}%
+\Hypertarget{md__c_1_2_users_2_a_s_u_s_2_desktop_2dm-ctrl_h7-balance-9025test_2modules_2imu_2ins__task_autotoc_md51}%
+
+
+
+
+\href{mailto:neozng1@hnu.edu.cn}{\texttt{neozng1@hnu.\+edu.\+cn}}\hypertarget{md__c_1_2_users_2_a_s_u_s_2_desktop_2dm-ctrl_h7-balance-9025test_2modules_2imu_2ins__task_autotoc_md52}{}\doxysection{\texorpdfstring{硬触发流程}{硬触发流程}}\label{md__c_1_2_users_2_a_s_u_s_2_desktop_2dm-ctrl_h7-balance-9025test_2modules_2imu_2ins__task_autotoc_md52}
+
+
+{\ttfamily times\%10} 是固定相机的采集频率为100hz，请根据视觉算法实际能达到的最大帧率调整。\hypertarget{md__c_1_2_users_2_a_s_u_s_2_desktop_2dm-ctrl_h7-balance-9025test_2modules_2imu_2ins__task_autotoc_md53}{}\doxysection{\texorpdfstring{算法解析}{算法解析}}\label{md__c_1_2_users_2_a_s_u_s_2_desktop_2dm-ctrl_h7-balance-9025test_2modules_2imu_2ins__task_autotoc_md53}
+介绍\+EKF四元数姿态解算的教程在\+:\href{https://zhuanlan.zhihu.com/p/454155643}{\texttt{四元数\+EKF姿态更新算法}}\hypertarget{md__c_1_2_users_2_a_s_u_s_2_desktop_2dm-ctrl_h7-balance-9025test_2modules_2imu_2ins__task_autotoc_md54}{}\doxysection{\texorpdfstring{模块移植}{模块移植}}\label{md__c_1_2_users_2_a_s_u_s_2_desktop_2dm-ctrl_h7-balance-9025test_2modules_2imu_2ins__task_autotoc_md54}
+由于历史遗留问题,IMU模块耦合程度高.\+后续实现\+BSP\+\_\+\+SPI,将bmi088 middleware删除.\+仅保留\+BMI088读取的协议和寄存器定义等,单独实现\+IMU模块. \begin{quote}
+移植已经完成,请转而使用module/\+BMI088的模块. 当前文件夹将在beta1.2停止支持, 1.\+5之后删除. INS\+\_\+\+Task届时会被放到algorithm中,以提供对不同\+IMU的兼容. \end{quote}

@@ -1,0 +1,431 @@
+\doxysection{stm32h7xx\+\_\+hal\+\_\+pwr.\+h}
+\hypertarget{stm32h7xx__hal__pwr_8h_source}{}\label{stm32h7xx__hal__pwr_8h_source}\index{C:/Users/ASUS/Desktop/dm-\/ctrlH7-\/balance-\/9025test/Drivers/STM32H7xx\_HAL\_Driver/Inc/stm32h7xx\_hal\_pwr.h@{C:/Users/ASUS/Desktop/dm-\/ctrlH7-\/balance-\/9025test/Drivers/STM32H7xx\_HAL\_Driver/Inc/stm32h7xx\_hal\_pwr.h}}
+\mbox{\hyperlink{stm32h7xx__hal__pwr_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \textcolor{comment}{/*\ Define\ to\ prevent\ recursive\ inclusion\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/*/}}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#ifndef\ STM32H7xx\_HAL\_PWR\_H}}
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#define\ STM32H7xx\_HAL\_PWR\_H}}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00024\ \ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \{}
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ \_\_cplusplus\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \textcolor{comment}{/*\ Includes\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/*/}}
+\DoxyCodeLine{00028\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{stm32h7xx__hal__def_8h}{stm32h7xx\_hal\_def.h}}"{}}}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ \textcolor{comment}{/*\ Exported\ types\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/*/}}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00047\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00048\ \{}
+\DoxyCodeLine{00049\ \ \ uint32\_t\ \mbox{\hyperlink{struct_p_w_r___p_v_d_type_def_a540471bc6ac947fd8bc2c87f61d9faab}{PVDLevel}};\ }
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00054\ \ \ uint32\_t\ \mbox{\hyperlink{struct_p_w_r___p_v_d_type_def_af692d691f0cb5871b319fd371fab34d8}{Mode}};\ \ \ \ \ }
+\DoxyCodeLine{00058\ \}\mbox{\hyperlink{struct_p_w_r___p_v_d_type_def}{PWR\_PVDTypeDef}};}
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00064\ \textcolor{comment}{/*\ Exported\ constants\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/*/}}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00072\ \textcolor{preprocessor}{\#define\ PWR\_PVDLEVEL\_0\ \ PWR\_CR1\_PLS\_LEV0\ \ }\textcolor{preprocessor}{}}
+\DoxyCodeLine{00074\ \textcolor{preprocessor}{\#define\ PWR\_PVDLEVEL\_1\ \ PWR\_CR1\_PLS\_LEV1\ \ }\textcolor{preprocessor}{}}
+\DoxyCodeLine{00076\ \textcolor{preprocessor}{\#define\ PWR\_PVDLEVEL\_2\ \ PWR\_CR1\_PLS\_LEV2\ \ }\textcolor{preprocessor}{}}
+\DoxyCodeLine{00078\ \textcolor{preprocessor}{\#define\ PWR\_PVDLEVEL\_3\ \ PWR\_CR1\_PLS\_LEV3\ \ }\textcolor{preprocessor}{}}
+\DoxyCodeLine{00080\ \textcolor{preprocessor}{\#define\ PWR\_PVDLEVEL\_4\ \ PWR\_CR1\_PLS\_LEV4\ \ }\textcolor{preprocessor}{}}
+\DoxyCodeLine{00082\ \textcolor{preprocessor}{\#define\ PWR\_PVDLEVEL\_5\ \ PWR\_CR1\_PLS\_LEV5\ \ }\textcolor{preprocessor}{}}
+\DoxyCodeLine{00084\ \textcolor{preprocessor}{\#define\ PWR\_PVDLEVEL\_6\ \ PWR\_CR1\_PLS\_LEV6\ \ }\textcolor{preprocessor}{}}
+\DoxyCodeLine{00086\ \textcolor{preprocessor}{\#define\ PWR\_PVDLEVEL\_7\ \ PWR\_CR1\_PLS\_LEV7\ \ }\textcolor{preprocessor}{}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00091\ }
+\DoxyCodeLine{00095\ \textcolor{preprocessor}{\#define\ PWR\_PVD\_MODE\_NORMAL\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (0x00000000U)\ }\textcolor{preprocessor}{}}
+\DoxyCodeLine{00096\ \textcolor{preprocessor}{\#define\ PWR\_PVD\_MODE\_IT\_RISING\ \ \ \ \ \ \ \ \ \ \ \ (0x00010001U)\ }\textcolor{preprocessor}{}}
+\DoxyCodeLine{00097\ \textcolor{preprocessor}{\#define\ PWR\_PVD\_MODE\_IT\_FALLING\ \ \ \ \ \ \ \ \ \ \ (0x00010002U)\ }\textcolor{preprocessor}{}}
+\DoxyCodeLine{00098\ \textcolor{preprocessor}{\#define\ PWR\_PVD\_MODE\_IT\_RISING\_FALLING\ \ \ \ (0x00010003U)\ }\textcolor{preprocessor}{}}
+\DoxyCodeLine{00099\ \textcolor{preprocessor}{\#define\ PWR\_PVD\_MODE\_EVENT\_RISING\ \ \ \ \ \ \ \ \ (0x00020001U)\ }\textcolor{preprocessor}{}}
+\DoxyCodeLine{00100\ \textcolor{preprocessor}{\#define\ PWR\_PVD\_MODE\_EVENT\_FALLING\ \ \ \ \ \ \ \ (0x00020002U)\ }\textcolor{preprocessor}{}}
+\DoxyCodeLine{00101\ \textcolor{preprocessor}{\#define\ PWR\_PVD\_MODE\_EVENT\_RISING\_FALLING\ (0x00020003U)\ }\textcolor{preprocessor}{}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00105\ }
+\DoxyCodeLine{00109\ \textcolor{preprocessor}{\#define\ PWR\_MAINREGULATOR\_ON\ \ \ \ \ \ (0U)}}
+\DoxyCodeLine{00110\ \textcolor{preprocessor}{\#define\ PWR\_LOWPOWERREGULATOR\_ON\ \ PWR\_CR1\_LPDS}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00114\ }
+\DoxyCodeLine{00118\ \textcolor{preprocessor}{\#define\ PWR\_SLEEPENTRY\_WFI\ \ (0x01U)}}
+\DoxyCodeLine{00119\ \textcolor{preprocessor}{\#define\ PWR\_SLEEPENTRY\_WFE\ \ (0x02U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00123\ }
+\DoxyCodeLine{00127\ \textcolor{preprocessor}{\#define\ PWR\_STOPENTRY\_WFI\ \ (0x01U)}}
+\DoxyCodeLine{00128\ \textcolor{preprocessor}{\#define\ PWR\_STOPENTRY\_WFE\ \ (0x02U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00132\ }
+\DoxyCodeLine{00136\ \textcolor{preprocessor}{\#if\ defined(PWR\_SRDCR\_VOS)}}
+\DoxyCodeLine{00137\ \textcolor{preprocessor}{\#define\ PWR\_REGULATOR\_VOLTAGE\_SCALE0\ \ (PWR\_SRDCR\_VOS\_1\ |\ PWR\_SRDCR\_VOS\_0)}}
+\DoxyCodeLine{00138\ \textcolor{preprocessor}{\#define\ PWR\_REGULATOR\_VOLTAGE\_SCALE1\ \ (PWR\_SRDCR\_VOS\_1)}}
+\DoxyCodeLine{00139\ \textcolor{preprocessor}{\#define\ PWR\_REGULATOR\_VOLTAGE\_SCALE2\ \ (PWR\_SRDCR\_VOS\_0)}}
+\DoxyCodeLine{00140\ \textcolor{preprocessor}{\#define\ PWR\_REGULATOR\_VOLTAGE\_SCALE3\ \ (0U)}}
+\DoxyCodeLine{00141\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00142\ \textcolor{preprocessor}{\#define\ PWR\_REGULATOR\_VOLTAGE\_SCALE0\ \ (0U)}}
+\DoxyCodeLine{00143\ \textcolor{preprocessor}{\#define\ PWR\_REGULATOR\_VOLTAGE\_SCALE1\ \ (PWR\_D3CR\_VOS\_1\ |\ PWR\_D3CR\_VOS\_0)}}
+\DoxyCodeLine{00144\ \textcolor{preprocessor}{\#define\ PWR\_REGULATOR\_VOLTAGE\_SCALE2\ \ (PWR\_D3CR\_VOS\_1)}}
+\DoxyCodeLine{00145\ \textcolor{preprocessor}{\#define\ PWR\_REGULATOR\_VOLTAGE\_SCALE3\ \ (PWR\_D3CR\_VOS\_0)}}
+\DoxyCodeLine{00146\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ PWR\_SRDCR\_VOS\ */}\textcolor{preprocessor}{}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00150\ }
+\DoxyCodeLine{00154\ \textcolor{comment}{/*\ PWR\ CPU\ flag\ */}}
+\DoxyCodeLine{00155\ \textcolor{preprocessor}{\#define\ PWR\_FLAG\_STOP\ \ \ \ \ \ \ (0x01U)}}
+\DoxyCodeLine{00156\ \textcolor{preprocessor}{\#if\ defined\ (PWR\_CPUCR\_SBF\_D2)}}
+\DoxyCodeLine{00157\ \textcolor{preprocessor}{\#define\ PWR\_FLAG\_SB\_D1\ \ \ \ \ \ (0x02U)}}
+\DoxyCodeLine{00158\ \textcolor{preprocessor}{\#define\ PWR\_FLAG\_SB\_D2\ \ \ \ \ \ (0x03U)}}
+\DoxyCodeLine{00159\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ defined\ (PWR\_CPUCR\_SBF\_D2)\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00160\ \textcolor{preprocessor}{\#define\ PWR\_FLAG\_SB\ \ \ \ \ \ \ \ \ (0x04U)}}
+\DoxyCodeLine{00161\ \textcolor{preprocessor}{\#if\ defined\ (DUAL\_CORE)}}
+\DoxyCodeLine{00162\ \textcolor{preprocessor}{\#define\ PWR\_FLAG\_CPU\_HOLD\ \ \ (0x05U)}}
+\DoxyCodeLine{00163\ \textcolor{preprocessor}{\#define\ PWR\_FLAG\_CPU2\_HOLD\ \ (0x06U)}}
+\DoxyCodeLine{00164\ \textcolor{preprocessor}{\#define\ PWR\_FLAG2\_STOP\ \ \ \ \ \ (0x07U)}}
+\DoxyCodeLine{00165\ \textcolor{preprocessor}{\#define\ PWR\_FLAG2\_SB\_D1\ \ \ \ \ (0x08U)}}
+\DoxyCodeLine{00166\ \textcolor{preprocessor}{\#define\ PWR\_FLAG2\_SB\_D2\ \ \ \ \ (0x09U)}}
+\DoxyCodeLine{00167\ \textcolor{preprocessor}{\#define\ PWR\_FLAG2\_SB\ \ \ \ \ \ \ \ (0x0AU)}}
+\DoxyCodeLine{00168\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ defined\ (DUAL\_CORE)\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00169\ \textcolor{preprocessor}{\#define\ PWR\_FLAG\_PVDO\ \ \ \ \ \ \ (0x0BU)}}
+\DoxyCodeLine{00170\ \textcolor{preprocessor}{\#define\ PWR\_FLAG\_AVDO\ \ \ \ \ \ \ (0x0CU)}}
+\DoxyCodeLine{00171\ \textcolor{preprocessor}{\#define\ PWR\_FLAG\_ACTVOSRDY\ \ (0x0DU)}}
+\DoxyCodeLine{00172\ \textcolor{preprocessor}{\#define\ PWR\_FLAG\_ACTVOS\ \ \ \ \ (0x0EU)}}
+\DoxyCodeLine{00173\ \textcolor{preprocessor}{\#define\ PWR\_FLAG\_BRR\ \ \ \ \ \ \ \ (0x0FU)}}
+\DoxyCodeLine{00174\ \textcolor{preprocessor}{\#define\ PWR\_FLAG\_VOSRDY\ \ \ \ \ (0x10U)}}
+\DoxyCodeLine{00175\ \textcolor{preprocessor}{\#if\ defined\ (SMPS)}}
+\DoxyCodeLine{00176\ \textcolor{preprocessor}{\#define\ PWR\_FLAG\_SMPSEXTRDY\ (0x11U)}}
+\DoxyCodeLine{00177\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00178\ \textcolor{preprocessor}{\#define\ PWR\_FLAG\_SCUEN\ \ \ \ \ \ (0x11U)}}
+\DoxyCodeLine{00179\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ defined\ (SMPS)\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00180\ \textcolor{preprocessor}{\#if\ defined\ (PWR\_CSR1\_MMCVDO)}}
+\DoxyCodeLine{00181\ \textcolor{preprocessor}{\#define\ PWR\_FLAG\_MMCVDO\ \ \ \ \ (0x12U)}}
+\DoxyCodeLine{00182\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ defined\ (PWR\_CSR1\_MMCVDO)\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00183\ \textcolor{preprocessor}{\#define\ PWR\_FLAG\_USB33RDY\ \ \ (0x13U)}}
+\DoxyCodeLine{00184\ \textcolor{preprocessor}{\#define\ PWR\_FLAG\_TEMPH\ \ \ \ \ \ (0x14U)}}
+\DoxyCodeLine{00185\ \textcolor{preprocessor}{\#define\ PWR\_FLAG\_TEMPL\ \ \ \ \ \ (0x15U)}}
+\DoxyCodeLine{00186\ \textcolor{preprocessor}{\#define\ PWR\_FLAG\_VBATH\ \ \ \ \ \ (0x16U)}}
+\DoxyCodeLine{00187\ \textcolor{preprocessor}{\#define\ PWR\_FLAG\_VBATL\ \ \ \ \ \ (0x17U)}}
+\DoxyCodeLine{00188\ }
+\DoxyCodeLine{00189\ \textcolor{comment}{/*\ PWR\ Wake\ up\ flag\ */}}
+\DoxyCodeLine{00190\ \textcolor{preprocessor}{\#define\ PWR\_FLAG\_WKUP1\ PWR\_WKUPCR\_WKUPC1}}
+\DoxyCodeLine{00191\ \textcolor{preprocessor}{\#define\ PWR\_FLAG\_WKUP2\ PWR\_WKUPCR\_WKUPC2}}
+\DoxyCodeLine{00192\ \textcolor{preprocessor}{\#define\ PWR\_FLAG\_WKUP3\ PWR\_WKUPCR\_WKUPC3}}
+\DoxyCodeLine{00193\ \textcolor{preprocessor}{\#define\ PWR\_FLAG\_WKUP4\ PWR\_WKUPCR\_WKUPC4}}
+\DoxyCodeLine{00194\ \textcolor{preprocessor}{\#define\ PWR\_FLAG\_WKUP5\ PWR\_WKUPCR\_WKUPC5}}
+\DoxyCodeLine{00195\ \textcolor{preprocessor}{\#define\ PWR\_FLAG\_WKUP6\ PWR\_WKUPCR\_WKUPC6}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00199\ }
+\DoxyCodeLine{00203\ \textcolor{preprocessor}{\#define\ \ PWR\_EWUP\_MASK\ \ (0x0FFF3F3FU)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00207\ }
+\DoxyCodeLine{00211\ \textcolor{comment}{/*\ Exported\ macro\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/*/}}
+\DoxyCodeLine{00215\ }
+\DoxyCodeLine{00247\ \textcolor{preprocessor}{\#if\ defined\ (PWR\_SRDCR\_VOS)\ }\textcolor{comment}{/*\ STM32H7Axxx\ and\ STM32H7Bxxx\ lines\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00248\ \textcolor{preprocessor}{\#define\ \_\_HAL\_PWR\_VOLTAGESCALING\_CONFIG(\_\_REGULATOR\_\_)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00249\ \textcolor{preprocessor}{do\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00250\ \textcolor{preprocessor}{\ \ \ \ \ \ \_\_IO\ uint32\_t\ tmpreg\ =\ 0x00;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00251\ \textcolor{preprocessor}{\ \ \ \ \ \ }\textcolor{comment}{/*\ Configure\ the\ Voltage\ Scaling\ */}\textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00252\ \textcolor{preprocessor}{\ \ \ \ \ \ MODIFY\_REG(PWR-\/>SRDCR,\ PWR\_SRDCR\_VOS,\ (\_\_REGULATOR\_\_));\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00253\ \textcolor{preprocessor}{\ \ \ \ \ \ }\textcolor{comment}{/*\ Delay\ after\ setting\ the\ voltage\ scaling\ */}\textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00254\ \textcolor{preprocessor}{\ \ \ \ \ \ tmpreg\ =\ READ\_BIT(PWR-\/>SRDCR,\ PWR\_SRDCR\_VOS);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00255\ \textcolor{preprocessor}{\ \ \ \ \ \ UNUSED(tmpreg);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00256\ \textcolor{preprocessor}{\}\ while(0)}}
+\DoxyCodeLine{00257\ \textcolor{preprocessor}{\#else\ }\textcolor{comment}{/*\ 3\ power\ domains\ devices\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00258\ \textcolor{preprocessor}{\#if\ defined(SYSCFG\_PWRCR\_ODEN)\ }\textcolor{comment}{/*\ STM32H74xxx\ and\ STM32H75xxx\ lines\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00259\ \textcolor{preprocessor}{\#define\ \_\_HAL\_PWR\_VOLTAGESCALING\_CONFIG(\_\_REGULATOR\_\_)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00260\ \textcolor{preprocessor}{do\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00261\ \textcolor{preprocessor}{\ \ \ \ \ \ \_\_IO\ uint32\_t\ tmpreg\ =\ 0x00;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00262\ \textcolor{preprocessor}{\ \ \ \ \ \ }\textcolor{comment}{/*\ Check\ the\ voltage\ scaling\ to\ be\ configured\ */}\textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00263\ \textcolor{preprocessor}{\ \ \ \ \ \ if((\_\_REGULATOR\_\_)\ ==\ PWR\_REGULATOR\_VOLTAGE\_SCALE0)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00264\ \textcolor{preprocessor}{\ \ \ \ \ \ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00265\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ }\textcolor{comment}{/*\ Configure\ the\ Voltage\ Scaling\ 1\ */}\textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00266\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ MODIFY\_REG(PWR-\/>D3CR,\ PWR\_D3CR\_VOS,\ PWR\_REGULATOR\_VOLTAGE\_SCALE1);\ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00267\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ }\textcolor{comment}{/*\ Delay\ after\ setting\ the\ voltage\ scaling\ */}\textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00268\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ tmpreg\ =\ READ\_BIT(PWR-\/>D3CR,\ PWR\_D3CR\_VOS);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00269\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ }\textcolor{comment}{/*\ Enable\ the\ PWR\ overdrive\ */}\textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00270\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ SET\_BIT(SYSCFG-\/>PWRCR,\ SYSCFG\_PWRCR\_ODEN);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00271\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ }\textcolor{comment}{/*\ Delay\ after\ setting\ the\ syscfg\ boost\ setting\ */}\textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00272\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ tmpreg\ =\ READ\_BIT(SYSCFG-\/>PWRCR,\ SYSCFG\_PWRCR\_ODEN);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00273\ \textcolor{preprocessor}{\ \ \ \ \ \ \}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00274\ \textcolor{preprocessor}{\ \ \ \ \ \ else\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00275\ \textcolor{preprocessor}{\ \ \ \ \ \ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00276\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ }\textcolor{comment}{/*\ Disable\ the\ PWR\ overdrive\ */}\textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00277\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ CLEAR\_BIT(SYSCFG-\/>PWRCR,\ SYSCFG\_PWRCR\_ODEN);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00278\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ }\textcolor{comment}{/*\ Delay\ after\ setting\ the\ syscfg\ boost\ setting\ */}\textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00279\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ tmpreg\ =\ READ\_BIT(SYSCFG-\/>PWRCR,\ SYSCFG\_PWRCR\_ODEN);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00280\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ }\textcolor{comment}{/*\ Configure\ the\ Voltage\ Scaling\ x\ */}\textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00281\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ MODIFY\_REG(PWR-\/>D3CR,\ PWR\_D3CR\_VOS,\ (\_\_REGULATOR\_\_));\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00282\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ }\textcolor{comment}{/*\ Delay\ after\ setting\ the\ voltage\ scaling\ */}\textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00283\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ tmpreg\ =\ READ\_BIT(PWR-\/>D3CR,\ PWR\_D3CR\_VOS);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00284\ \textcolor{preprocessor}{\ \ \ \ \ \ \}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00285\ \textcolor{preprocessor}{\ \ \ \ \ \ UNUSED(tmpreg);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00286\ \textcolor{preprocessor}{\}\ while(0)}}
+\DoxyCodeLine{00287\ \textcolor{preprocessor}{\#else\ }\textcolor{comment}{/*\ STM32H72xxx\ and\ STM32H73xxx\ lines\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00288\ \textcolor{preprocessor}{\#define\ \_\_HAL\_PWR\_VOLTAGESCALING\_CONFIG(\_\_REGULATOR\_\_)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00289\ \textcolor{preprocessor}{do\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00290\ \textcolor{preprocessor}{\ \ \ \ \ \ \_\_IO\ uint32\_t\ tmpreg\ =\ 0x00;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00291\ \textcolor{preprocessor}{\ \ \ \ \ \ }\textcolor{comment}{/*\ Configure\ the\ Voltage\ Scaling\ */}\textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00292\ \textcolor{preprocessor}{\ \ \ \ \ \ MODIFY\_REG\ (PWR-\/>D3CR,\ PWR\_D3CR\_VOS,\ (\_\_REGULATOR\_\_));\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00293\ \textcolor{preprocessor}{\ \ \ \ \ \ }\textcolor{comment}{/*\ Delay\ after\ setting\ the\ voltage\ scaling\ */}\textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00294\ \textcolor{preprocessor}{\ \ \ \ \ \ tmpreg\ =\ READ\_BIT(PWR-\/>D3CR,\ PWR\_D3CR\_VOS);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00295\ \textcolor{preprocessor}{\ \ \ \ \ \ UNUSED(tmpreg);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00296\ \textcolor{preprocessor}{\}\ while(0)}}
+\DoxyCodeLine{00297\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ defined(SYSCFG\_PWRCR\_ODEN)\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00298\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ defined\ (PWR\_SRDCR\_VOS)\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00299\ }
+\DoxyCodeLine{00377\ \textcolor{preprocessor}{\#if\ defined\ (DUAL\_CORE)\ }\textcolor{comment}{/*\ Dual\ core\ lines\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00378\ \textcolor{preprocessor}{\#define\ \_\_HAL\_PWR\_GET\_FLAG(\_\_FLAG\_\_)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00379\ \textcolor{preprocessor}{(((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_PVDO)\ \ \ \ \ \ \ ?\ ((PWR-\/>CSR1\ \&\ PWR\_CSR1\_PVDO)\ \ \ \ \ \ \ ==\ PWR\_CSR1\_PVDO)\ \ \ \ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00380\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_AVDO)\ \ \ \ \ \ \ ?\ ((PWR-\/>CSR1\ \&\ PWR\_CSR1\_AVDO)\ \ \ \ \ \ \ ==\ PWR\_CSR1\_AVDO)\ \ \ \ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00381\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_ACTVOSRDY)\ \ ?\ ((PWR-\/>CSR1\ \&\ PWR\_CSR1\_ACTVOSRDY)\ \ ==\ PWR\_CSR1\_ACTVOSRDY)\ :\(\backslash\)}}
+\DoxyCodeLine{00382\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_VOSRDY)\ \ \ \ \ ?\ ((PWR-\/>D3CR\ \&\ PWR\_D3CR\_VOSRDY)\ \ \ \ \ ==\ PWR\_D3CR\_VOSRDY)\ \ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00383\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_SMPSEXTRDY)\ ?\ ((PWR-\/>CR3\ \&\ PWR\_CR3\_SMPSEXTRDY)\ \ \ ==\ PWR\_CR3\_SMPSEXTRDY)\ :\(\backslash\)}}
+\DoxyCodeLine{00384\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_BRR)\ \ \ \ \ \ \ \ ?\ ((PWR-\/>CR2\ \&\ PWR\_CR2\_BRRDY)\ \ \ \ \ \ \ \ ==\ PWR\_CR2\_BRRDY)\ \ \ \ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00385\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_CPU\_HOLD)\ \ \ ?\ ((PWR-\/>CPU2CR\ \&\ PWR\_CPU2CR\_HOLD1F)\ ==\ PWR\_CPU2CR\_HOLD1F)\ \ :\(\backslash\)}}
+\DoxyCodeLine{00386\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_CPU2\_HOLD)\ \ ?\ ((PWR-\/>CPUCR\ \&\ PWR\_CPUCR\_HOLD2F)\ \ \ ==\ PWR\_CPUCR\_HOLD2F)\ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00387\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_SB)\ \ \ \ \ \ \ \ \ ?\ ((PWR-\/>CPUCR\ \&\ PWR\_CPUCR\_SBF)\ \ \ \ \ \ ==\ PWR\_CPUCR\_SBF)\ \ \ \ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00388\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG2\_SB)\ \ \ \ \ \ \ \ ?\ ((PWR-\/>CPU2CR\ \&\ PWR\_CPU2CR\_SBF)\ \ \ \ ==\ PWR\_CPU2CR\_SBF)\ \ \ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00389\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_STOP)\ \ \ \ \ \ \ ?\ ((PWR-\/>CPUCR\ \&\ PWR\_CPUCR\_STOPF)\ \ \ \ ==\ PWR\_CPUCR\_STOPF)\ \ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00390\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG2\_STOP)\ \ \ \ \ \ ?\ ((PWR-\/>CPU2CR\ \&\ PWR\_CPU2CR\_STOPF)\ \ ==\ PWR\_CPU2CR\_STOPF)\ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00391\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_SB\_D1)\ \ \ \ \ \ ?\ ((PWR-\/>CPUCR\ \&\ PWR\_CPUCR\_SBF\_D1)\ \ \ ==\ PWR\_CPUCR\_SBF\_D1)\ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00392\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG2\_SB\_D1)\ \ \ \ \ ?\ ((PWR-\/>CPU2CR\ \&\ PWR\_CPU2CR\_SBF\_D1)\ ==\ PWR\_CPU2CR\_SBF\_D1)\ \ :\(\backslash\)}}
+\DoxyCodeLine{00393\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_SB\_D2)\ \ \ \ \ \ ?\ ((PWR-\/>CPUCR\ \&\ PWR\_CPUCR\_SBF\_D2)\ \ \ ==\ PWR\_CPUCR\_SBF\_D2)\ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00394\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG2\_SB\_D2)\ \ \ \ \ ?\ ((PWR-\/>CPU2CR\ \&\ PWR\_CPU2CR\_SBF\_D2)\ ==\ PWR\_CPU2CR\_SBF\_D2)\ \ :\(\backslash\)}}
+\DoxyCodeLine{00395\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_USB33RDY)\ \ \ ?\ ((PWR-\/>CR3\ \&\ PWR\_CR3\_USB33RDY)\ \ \ \ \ ==\ PWR\_CR3\_USB33RDY)\ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00396\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_TEMPH)\ \ \ \ \ \ ?\ ((PWR-\/>CR2\ \&\ PWR\_CR2\_TEMPH)\ \ \ \ \ \ \ \ ==\ PWR\_CR2\_TEMPH)\ \ \ \ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00397\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_TEMPL)\ \ \ \ \ \ ?\ ((PWR-\/>CR2\ \&\ PWR\_CR2\_TEMPL)\ \ \ \ \ \ \ \ ==\ PWR\_CR2\_TEMPL)\ \ \ \ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00398\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_VBATH)\ \ \ \ \ \ ?\ ((PWR-\/>CR2\ \&\ PWR\_CR2\_VBATH)\ \ \ \ \ \ \ \ ==\ PWR\_CR2\_VBATH)\ \ \ \ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00399\ \textcolor{preprocessor}{\ ((PWR-\/>CR2\ \&\ PWR\_CR2\_VBATL)\ ==\ PWR\_CR2\_VBATL))}}
+\DoxyCodeLine{00400\ \textcolor{preprocessor}{\#else\ }\textcolor{comment}{/*\ Single\ core\ lines\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00401\ \textcolor{preprocessor}{\#if\ defined\ (PWR\_CPUCR\_SBF\_D2)\ }\textcolor{comment}{/*\ STM32H72x,\ STM32H73x,\ STM32H74x\ and\ STM32H75x\ lines\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00402\ \textcolor{preprocessor}{\#if\ defined\ (SMPS)\ }\textcolor{comment}{/*\ STM32H725\ and\ STM32H735\ lines\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00403\ \textcolor{preprocessor}{\#define\ \_\_HAL\_PWR\_GET\_FLAG(\_\_FLAG\_\_)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00404\ \textcolor{preprocessor}{(((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_PVDO)\ \ \ \ \ \ \ ?\ ((PWR-\/>CSR1\ \&\ PWR\_CSR1\_PVDO)\ \ \ \ \ \ ==\ PWR\_CSR1\_PVDO)\ \ \ \ \ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00405\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_AVDO)\ \ \ \ \ \ \ ?\ ((PWR-\/>CSR1\ \&\ PWR\_CSR1\_AVDO)\ \ \ \ \ \ ==\ PWR\_CSR1\_AVDO)\ \ \ \ \ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00406\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_ACTVOSRDY)\ \ ?\ ((PWR-\/>CSR1\ \&\ PWR\_CSR1\_ACTVOSRDY)\ ==\ PWR\_CSR1\_ACTVOSRDY)\ \ :\(\backslash\)}}
+\DoxyCodeLine{00407\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_VOSRDY)\ \ \ \ \ ?\ ((PWR-\/>D3CR\ \&\ PWR\_D3CR\_VOSRDY)\ \ \ \ ==\ PWR\_D3CR\_VOSRDY)\ \ \ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00408\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_SMPSEXTRDY)\ ?\ ((PWR-\/>CR3\ \&\ PWR\_FLAG\_SMPSEXTRDY)\ ==\ PWR\_FLAG\_SMPSEXTRDY)\ :\(\backslash\)}}
+\DoxyCodeLine{00409\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_BRR)\ \ \ \ \ \ \ \ ?\ ((PWR-\/>CR2\ \&\ PWR\_CR2\_BRRDY)\ \ \ \ \ \ \ ==\ PWR\_CR2\_BRRDY)\ \ \ \ \ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00410\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_SB)\ \ \ \ \ \ \ \ \ ?\ ((PWR-\/>CPUCR\ \&\ PWR\_CPUCR\_SBF)\ \ \ \ \ ==\ PWR\_CPUCR\_SBF)\ \ \ \ \ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00411\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_STOP)\ \ \ \ \ \ \ ?\ ((PWR-\/>CPUCR\ \&\ PWR\_CPUCR\_STOPF)\ \ \ ==\ PWR\_CPUCR\_STOPF)\ \ \ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00412\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_SB\_D1)\ \ \ \ \ \ ?\ ((PWR-\/>CPUCR\ \&\ PWR\_CPUCR\_SBF\_D1)\ \ ==\ PWR\_CPUCR\_SBF\_D1)\ \ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00413\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_SB\_D2)\ \ \ \ \ \ ?\ ((PWR-\/>CPUCR\ \&\ PWR\_CPUCR\_SBF\_D2)\ \ ==\ PWR\_CPUCR\_SBF\_D2)\ \ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00414\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_USB33RDY)\ \ \ ?\ ((PWR-\/>CR3\ \&\ PWR\_CR3\_USB33RDY)\ \ \ \ ==\ PWR\_CR3\_USB33RDY)\ \ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00415\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_TEMPH)\ \ \ \ \ \ ?\ ((PWR-\/>CR2\ \&\ PWR\_CR2\_TEMPH)\ \ \ \ \ \ \ ==\ PWR\_CR2\_TEMPH)\ \ \ \ \ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00416\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_TEMPL)\ \ \ \ \ \ ?\ ((PWR-\/>CR2\ \&\ PWR\_CR2\_TEMPL)\ \ \ \ \ \ \ ==\ PWR\_CR2\_TEMPL)\ \ \ \ \ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00417\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_VBATH)\ \ \ \ \ \ ?\ ((PWR-\/>CR2\ \&\ PWR\_CR2\_VBATH)\ \ \ \ \ \ \ ==\ PWR\_CR2\_VBATH)\ \ \ \ \ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00418\ \textcolor{preprocessor}{\ ((PWR-\/>CR2\ \&\ PWR\_CR2\_VBATL)\ ==\ PWR\_CR2\_VBATL))}}
+\DoxyCodeLine{00419\ \textcolor{preprocessor}{\#else\ }\textcolor{comment}{/*\ STM32H723,\ STM32H733,\ STM32H742,\ STM32H743,\ STM32H750\ and\ STM32H753\ lines\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00420\ \textcolor{preprocessor}{\#define\ \_\_HAL\_PWR\_GET\_FLAG(\_\_FLAG\_\_)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00421\ \textcolor{preprocessor}{(((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_PVDO)\ \ \ \ \ \ ?\ ((PWR-\/>CSR1\ \&\ PWR\_CSR1\_PVDO)\ \ \ \ \ \ ==\ PWR\_CSR1\_PVDO)\ \ \ \ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00422\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_AVDO)\ \ \ \ \ \ ?\ ((PWR-\/>CSR1\ \&\ PWR\_CSR1\_AVDO)\ \ \ \ \ \ ==\ PWR\_CSR1\_AVDO)\ \ \ \ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00423\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_ACTVOSRDY)\ ?\ ((PWR-\/>CSR1\ \&\ PWR\_CSR1\_ACTVOSRDY)\ ==\ PWR\_CSR1\_ACTVOSRDY)\ :\(\backslash\)}}
+\DoxyCodeLine{00424\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_VOSRDY)\ \ \ \ ?\ ((PWR-\/>D3CR\ \&\ PWR\_D3CR\_VOSRDY)\ \ \ \ ==\ PWR\_D3CR\_VOSRDY)\ \ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00425\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_SCUEN)\ \ \ \ \ ?\ ((PWR-\/>CR3\ \&\ PWR\_CR3\_SCUEN)\ \ \ \ \ \ \ ==\ PWR\_CR3\_SCUEN)\ \ \ \ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00426\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_BRR)\ \ \ \ \ \ \ ?\ ((PWR-\/>CR2\ \&\ PWR\_CR2\_BRRDY)\ \ \ \ \ \ \ ==\ PWR\_CR2\_BRRDY)\ \ \ \ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00427\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_SB)\ \ \ \ \ \ \ \ ?\ ((PWR-\/>CPUCR\ \&\ PWR\_CPUCR\_SBF)\ \ \ \ \ ==\ PWR\_CPUCR\_SBF)\ \ \ \ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00428\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_STOP)\ \ \ \ \ \ ?\ ((PWR-\/>CPUCR\ \&\ PWR\_CPUCR\_STOPF)\ \ \ ==\ PWR\_CPUCR\_STOPF)\ \ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00429\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_SB\_D1)\ \ \ \ \ ?\ ((PWR-\/>CPUCR\ \&\ PWR\_CPUCR\_SBF\_D1)\ \ ==\ PWR\_CPUCR\_SBF\_D1)\ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00430\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_SB\_D2)\ \ \ \ \ ?\ ((PWR-\/>CPUCR\ \&\ PWR\_CPUCR\_SBF\_D2)\ \ ==\ PWR\_CPUCR\_SBF\_D2)\ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00431\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_USB33RDY)\ \ ?\ ((PWR-\/>CR3\ \&\ PWR\_CR3\_USB33RDY)\ \ \ \ ==\ PWR\_CR3\_USB33RDY)\ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00432\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_TEMPH)\ \ \ \ \ ?\ ((PWR-\/>CR2\ \&\ PWR\_CR2\_TEMPH)\ \ \ \ \ \ \ ==\ PWR\_CR2\_TEMPH)\ \ \ \ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00433\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_TEMPL)\ \ \ \ \ ?\ ((PWR-\/>CR2\ \&\ PWR\_CR2\_TEMPL)\ \ \ \ \ \ \ ==\ PWR\_CR2\_TEMPL)\ \ \ \ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00434\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_VBATH)\ \ \ \ \ ?\ ((PWR-\/>CR2\ \&\ PWR\_CR2\_VBATH)\ \ \ \ \ \ \ ==\ PWR\_CR2\_VBATH)\ \ \ \ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00435\ \textcolor{preprocessor}{\ ((PWR-\/>CR2\ \&\ PWR\_CR2\_VBATL)\ ==\ PWR\_CR2\_VBATL))}}
+\DoxyCodeLine{00436\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ defined\ (SMPS)\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00437\ \textcolor{preprocessor}{\#else\ }\textcolor{comment}{/*\ STM32H7Axxx\ and\ STM32H7Bxxx\ lines\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00438\ \textcolor{preprocessor}{\#if\ defined\ (SMPS)\ }\textcolor{comment}{/*\ STM32H7AxxQ\ and\ STM32H7BxxQ\ lines\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00439\ \textcolor{preprocessor}{\#define\ \_\_HAL\_PWR\_GET\_FLAG(\_\_FLAG\_\_)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00440\ \textcolor{preprocessor}{(((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_PVDO)\ \ \ \ \ \ \ ?\ ((PWR-\/>CSR1\ \&\ PWR\_CSR1\_PVDO)\ \ \ \ \ \ ==\ PWR\_CSR1\_PVDO)\ \ \ \ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00441\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_AVDO)\ \ \ \ \ \ \ ?\ ((PWR-\/>CSR1\ \&\ PWR\_CSR1\_AVDO)\ \ \ \ \ \ ==\ PWR\_CSR1\_AVDO)\ \ \ \ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00442\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_ACTVOSRDY)\ \ ?\ ((PWR-\/>CSR1\ \&\ PWR\_CSR1\_ACTVOSRDY)\ ==\ PWR\_CSR1\_ACTVOSRDY)\ :\(\backslash\)}}
+\DoxyCodeLine{00443\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_BRR)\ \ \ \ \ \ \ \ ?\ ((PWR-\/>CR2\ \&\ PWR\_CR2\_BRRDY)\ \ \ \ \ \ \ ==\ PWR\_CR2\_BRRDY)\ \ \ \ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00444\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_VOSRDY)\ \ \ \ \ ?\ ((PWR-\/>SRDCR\ \&\ PWR\_SRDCR\_VOSRDY)\ \ ==\ PWR\_SRDCR\_VOSRDY)\ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00445\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_STOP)\ \ \ \ \ \ \ ?\ ((PWR-\/>CPUCR\ \&\ PWR\_CPUCR\_STOPF)\ \ \ ==\ PWR\_CPUCR\_STOPF)\ \ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00446\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_SB)\ \ \ \ \ \ \ \ \ ?\ ((PWR-\/>CPUCR\ \&\ PWR\_CPUCR\_SBF)\ \ \ \ \ ==\ PWR\_CPUCR\_SBF)\ \ \ \ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00447\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_MMCVDO)\ \ \ \ \ ?\ ((PWR-\/>CSR1\ \&\ PWR\_CSR1\_MMCVDO)\ \ \ \ ==\ PWR\_CSR1\_MMCVDO)\ \ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00448\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_SMPSEXTRDY)\ ?\ ((PWR-\/>CR3\ \&\ PWR\_CR3\_SMPSEXTRDY)\ \ ==\ PWR\_CR3\_SMPSEXTRDY)\ :\(\backslash\)}}
+\DoxyCodeLine{00449\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_USB33RDY)\ \ \ ?\ ((PWR-\/>CR3\ \&\ PWR\_CR3\_USB33RDY)\ \ \ \ ==\ PWR\_CR3\_USB33RDY)\ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00450\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_TEMPH)\ \ \ \ \ \ ?\ ((PWR-\/>CR2\ \&\ PWR\_CR2\_TEMPH)\ \ \ \ \ \ \ ==\ PWR\_CR2\_TEMPH)\ \ \ \ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00451\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_TEMPL)\ \ \ \ \ \ ?\ ((PWR-\/>CR2\ \&\ PWR\_CR2\_TEMPL)\ \ \ \ \ \ \ ==\ PWR\_CR2\_TEMPL)\ \ \ \ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00452\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_VBATH)\ \ \ \ \ \ ?\ ((PWR-\/>CR2\ \&\ PWR\_CR2\_VBATH)\ \ \ \ \ \ \ ==\ PWR\_CR2\_VBATH)\ \ \ \ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00453\ \textcolor{preprocessor}{\ ((PWR-\/>CR2\ \&\ PWR\_CR2\_VBATL)\ ==\ PWR\_CR2\_VBATL))}}
+\DoxyCodeLine{00454\ \textcolor{preprocessor}{\#else\ }\textcolor{comment}{/*\ STM32H7Axx\ and\ STM32H7Bxx\ lines\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00455\ \textcolor{preprocessor}{\#define\ \_\_HAL\_PWR\_GET\_FLAG(\_\_FLAG\_\_)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00456\ \textcolor{preprocessor}{(((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_PVDO)\ \ \ \ \ \ ?\ ((PWR-\/>CSR1\ \&\ PWR\_CSR1\_PVDO)\ \ \ \ \ \ ==\ PWR\_CSR1\_PVDO)\ \ \ \ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00457\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_AVDO)\ \ \ \ \ \ ?\ ((PWR-\/>CSR1\ \&\ PWR\_CSR1\_AVDO)\ \ \ \ \ \ ==\ PWR\_CSR1\_AVDO)\ \ \ \ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00458\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_ACTVOSRDY)\ ?\ ((PWR-\/>CSR1\ \&\ PWR\_CSR1\_ACTVOSRDY)\ ==\ PWR\_CSR1\_ACTVOSRDY)\ :\(\backslash\)}}
+\DoxyCodeLine{00459\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_BRR)\ \ \ \ \ \ \ ?\ ((PWR-\/>CR2\ \&\ PWR\_CR2\_BRRDY)\ \ \ \ \ \ \ ==\ PWR\_CR2\_BRRDY)\ \ \ \ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00460\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_VOSRDY)\ \ \ \ ?\ ((PWR-\/>SRDCR\ \&\ PWR\_SRDCR\_VOSRDY)\ \ ==\ PWR\_SRDCR\_VOSRDY)\ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00461\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_SCUEN)\ \ \ \ \ ?\ ((PWR-\/>CR3\ \&\ PWR\_CR3\_SCUEN)\ \ \ \ \ \ \ ==\ PWR\_CR3\_SCUEN)\ \ \ \ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00462\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_STOP)\ \ \ \ \ \ ?\ ((PWR-\/>CPUCR\ \&\ PWR\_CPUCR\_STOPF)\ \ \ ==\ PWR\_CPUCR\_STOPF)\ \ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00463\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_SB)\ \ \ \ \ \ \ \ ?\ ((PWR-\/>CPUCR\ \&\ PWR\_CPUCR\_SBF)\ \ \ \ \ ==\ PWR\_CPUCR\_SBF)\ \ \ \ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00464\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_MMCVDO)\ \ \ \ ?\ ((PWR-\/>CSR1\ \&\ PWR\_CSR1\_MMCVDO)\ \ \ \ ==\ PWR\_CSR1\_MMCVDO)\ \ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00465\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_USB33RDY)\ \ ?\ ((PWR-\/>CR3\ \&\ PWR\_CR3\_USB33RDY)\ \ \ \ ==\ PWR\_CR3\_USB33RDY)\ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00466\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_TEMPH)\ \ \ \ \ ?\ ((PWR-\/>CR2\ \&\ PWR\_CR2\_TEMPH)\ \ \ \ \ \ \ ==\ PWR\_CR2\_TEMPH)\ \ \ \ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00467\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_TEMPL)\ \ \ \ \ ?\ ((PWR-\/>CR2\ \&\ PWR\_CR2\_TEMPL)\ \ \ \ \ \ \ ==\ PWR\_CR2\_TEMPL)\ \ \ \ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00468\ \textcolor{preprocessor}{\ ((\_\_FLAG\_\_)\ ==\ PWR\_FLAG\_VBATH)\ \ \ \ \ ?\ ((PWR-\/>CR2\ \&\ PWR\_CR2\_VBATH)\ \ \ \ \ \ \ ==\ PWR\_CR2\_VBATH)\ \ \ \ \ \ :\(\backslash\)}}
+\DoxyCodeLine{00469\ \textcolor{preprocessor}{\ ((PWR-\/>CR2\ \&\ PWR\_CR2\_VBATL)\ ==\ PWR\_CR2\_VBATL))}}
+\DoxyCodeLine{00470\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ SMPS\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00471\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ PWR\_CPUCR\_SBF\_D2\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00472\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ DUAL\_CORE\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00473\ }
+\DoxyCodeLine{00487\ \textcolor{preprocessor}{\#define\ \_\_HAL\_PWR\_GET\_WAKEUPFLAG(\_\_FLAG\_\_)\ ((PWR-\/>WKUPFR\ \&\ (\_\_FLAG\_\_))\ ?\ 0\ :\ 1)}}
+\DoxyCodeLine{00488\ }
+\DoxyCodeLine{00489\ \textcolor{preprocessor}{\#if\ defined\ (DUAL\_CORE)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00500\ \textcolor{preprocessor}{\#define\ \_\_HAL\_PWR\_CLEAR\_FLAG(\_\_FLAG\_\_)\ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00501\ \textcolor{preprocessor}{do\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00502\ \textcolor{preprocessor}{\ \ \ \ \ SET\_BIT(PWR-\/>CPUCR,\ PWR\_CPUCR\_CSSF);\ \ \ \(\backslash\)}}
+\DoxyCodeLine{00503\ \textcolor{preprocessor}{\ \ \ \ \ SET\_BIT(PWR-\/>CPU2CR,\ PWR\_CPU2CR\_CSSF);\ \(\backslash\)}}
+\DoxyCodeLine{00504\ \textcolor{preprocessor}{\}\ while(0)}}
+\DoxyCodeLine{00505\ \textcolor{preprocessor}{\#else}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00516\ \textcolor{preprocessor}{\#define\ \_\_HAL\_PWR\_CLEAR\_FLAG(\_\_FLAG\_\_)\ SET\_BIT(PWR-\/>CPUCR,\ PWR\_CPUCR\_CSSF)}}
+\DoxyCodeLine{00517\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ defined\ (DUAL\_CORE)\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00518\ }
+\DoxyCodeLine{00532\ \textcolor{preprocessor}{\#define\ \_\_HAL\_PWR\_CLEAR\_WAKEUPFLAG(\_\_FLAG\_\_)\ SET\_BIT(PWR-\/>WKUPCR,\ (\_\_FLAG\_\_))}}
+\DoxyCodeLine{00533\ }
+\DoxyCodeLine{00538\ \textcolor{preprocessor}{\#define\ \_\_HAL\_PWR\_PVD\_EXTI\_ENABLE\_IT()\ SET\_BIT(EXTI-\/>IMR1,\ PWR\_EXTI\_LINE\_PVD)}}
+\DoxyCodeLine{00539\ }
+\DoxyCodeLine{00540\ \textcolor{preprocessor}{\#if\ defined\ (DUAL\_CORE)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00545\ \textcolor{preprocessor}{\#define\ \_\_HAL\_PWR\_PVD\_EXTID2\_ENABLE\_IT()\ SET\_BIT(EXTI\_D2-\/>IMR1,\ PWR\_EXTI\_LINE\_PVD)}}
+\DoxyCodeLine{00546\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ defined\ (DUAL\_CORE)\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00547\ }
+\DoxyCodeLine{00552\ \textcolor{preprocessor}{\#define\ \_\_HAL\_PWR\_PVD\_EXTI\_DISABLE\_IT()\ CLEAR\_BIT(EXTI-\/>IMR1,\ PWR\_EXTI\_LINE\_PVD)}}
+\DoxyCodeLine{00553\ }
+\DoxyCodeLine{00554\ \textcolor{preprocessor}{\#if\ defined\ (DUAL\_CORE)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00559\ \textcolor{preprocessor}{\#define\ \_\_HAL\_PWR\_PVD\_EXTID2\_DISABLE\_IT()\ CLEAR\_BIT(EXTI\_D2-\/>IMR1,\ PWR\_EXTI\_LINE\_PVD)}}
+\DoxyCodeLine{00560\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ defined\ (DUAL\_CORE)\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00561\ }
+\DoxyCodeLine{00566\ \textcolor{preprocessor}{\#define\ \_\_HAL\_PWR\_PVD\_EXTI\_ENABLE\_EVENT()\ SET\_BIT(EXTI-\/>EMR1,\ PWR\_EXTI\_LINE\_PVD)}}
+\DoxyCodeLine{00567\ }
+\DoxyCodeLine{00568\ \textcolor{preprocessor}{\#if\ defined\ (DUAL\_CORE)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00573\ \textcolor{preprocessor}{\#define\ \_\_HAL\_PWR\_PVD\_EXTID2\_ENABLE\_EVENT()\ SET\_BIT(EXTI\_D2-\/>EMR1,\ PWR\_EXTI\_LINE\_PVD)}}
+\DoxyCodeLine{00574\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ defined\ (DUAL\_CORE)\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00575\ }
+\DoxyCodeLine{00580\ \textcolor{preprocessor}{\#define\ \_\_HAL\_PWR\_PVD\_EXTI\_DISABLE\_EVENT()\ CLEAR\_BIT(EXTI-\/>EMR1,\ PWR\_EXTI\_LINE\_PVD)}}
+\DoxyCodeLine{00581\ }
+\DoxyCodeLine{00582\ \textcolor{preprocessor}{\#if\ defined\ (DUAL\_CORE)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00587\ \textcolor{preprocessor}{\#define\ \_\_HAL\_PWR\_PVD\_EXTID2\_DISABLE\_EVENT()\ CLEAR\_BIT(EXTI\_D2-\/>EMR1,\ PWR\_EXTI\_LINE\_PVD)}}
+\DoxyCodeLine{00588\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ defined\ (DUAL\_CORE)\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00589\ }
+\DoxyCodeLine{00594\ \textcolor{preprocessor}{\#define\ \_\_HAL\_PWR\_PVD\_EXTI\_ENABLE\_RISING\_EDGE()\ SET\_BIT(EXTI-\/>RTSR1,\ PWR\_EXTI\_LINE\_PVD)}}
+\DoxyCodeLine{00595\ }
+\DoxyCodeLine{00600\ \textcolor{preprocessor}{\#define\ \_\_HAL\_PWR\_PVD\_EXTI\_DISABLE\_RISING\_EDGE()\ CLEAR\_BIT(EXTI-\/>RTSR1,\ PWR\_EXTI\_LINE\_PVD)}}
+\DoxyCodeLine{00601\ }
+\DoxyCodeLine{00606\ \textcolor{preprocessor}{\#define\ \_\_HAL\_PWR\_PVD\_EXTI\_ENABLE\_FALLING\_EDGE()\ SET\_BIT(EXTI-\/>FTSR1,\ PWR\_EXTI\_LINE\_PVD)}}
+\DoxyCodeLine{00607\ }
+\DoxyCodeLine{00612\ \textcolor{preprocessor}{\#define\ \_\_HAL\_PWR\_PVD\_EXTI\_DISABLE\_FALLING\_EDGE()\ CLEAR\_BIT(EXTI-\/>FTSR1,\ PWR\_EXTI\_LINE\_PVD)}}
+\DoxyCodeLine{00613\ }
+\DoxyCodeLine{00618\ \textcolor{preprocessor}{\#define\ \_\_HAL\_PWR\_PVD\_EXTI\_ENABLE\_RISING\_FALLING\_EDGE()\ \(\backslash\)}}
+\DoxyCodeLine{00619\ \textcolor{preprocessor}{do\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00620\ \textcolor{preprocessor}{\ \ \ \ \ \ \_\_HAL\_PWR\_PVD\_EXTI\_ENABLE\_RISING\_EDGE();\ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00621\ \textcolor{preprocessor}{\ \ \ \ \ \ \_\_HAL\_PWR\_PVD\_EXTI\_ENABLE\_FALLING\_EDGE();\ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00622\ \textcolor{preprocessor}{\}\ while(0);}}
+\DoxyCodeLine{00623\ }
+\DoxyCodeLine{00628\ \textcolor{preprocessor}{\#define\ \_\_HAL\_PWR\_PVD\_EXTI\_DISABLE\_RISING\_FALLING\_EDGE()\ \(\backslash\)}}
+\DoxyCodeLine{00629\ \textcolor{preprocessor}{do\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00630\ \textcolor{preprocessor}{\ \ \ \ \ \ \_\_HAL\_PWR\_PVD\_EXTI\_DISABLE\_RISING\_EDGE();\ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00631\ \textcolor{preprocessor}{\ \ \ \ \ \ \_\_HAL\_PWR\_PVD\_EXTI\_DISABLE\_FALLING\_EDGE();\ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00632\ \textcolor{preprocessor}{\}\ while(0);}}
+\DoxyCodeLine{00633\ }
+\DoxyCodeLine{00638\ \textcolor{preprocessor}{\#define\ \_\_HAL\_PWR\_PVD\_EXTI\_GET\_FLAG()\ ((READ\_BIT(EXTI-\/>PR1,\ PWR\_EXTI\_LINE\_PVD)\ ==\ PWR\_EXTI\_LINE\_PVD)\ ?\ 1UL\ :\ 0UL)}}
+\DoxyCodeLine{00639\ }
+\DoxyCodeLine{00640\ \textcolor{preprocessor}{\#if\ defined\ (DUAL\_CORE)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00645\ \textcolor{preprocessor}{\#define\ \_\_HAL\_PWR\_PVD\_EXTID2\_GET\_FLAG()\ ((READ\_BIT(EXTI\_D2-\/>PR1,\ PWR\_EXTI\_LINE\_PVD)\ ==\ PWR\_EXTI\_LINE\_PVD)\ ?\ 1UL\ :\ 0UL)}}
+\DoxyCodeLine{00646\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ defined\ (DUAL\_CORE)\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00647\ }
+\DoxyCodeLine{00652\ \textcolor{preprocessor}{\#define\ \_\_HAL\_PWR\_PVD\_EXTI\_CLEAR\_FLAG()\ SET\_BIT(EXTI-\/>PR1,\ PWR\_EXTI\_LINE\_PVD)}}
+\DoxyCodeLine{00653\ }
+\DoxyCodeLine{00654\ \textcolor{preprocessor}{\#if\ defined\ (DUAL\_CORE)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00659\ \textcolor{preprocessor}{\#define\ \_\_HAL\_PWR\_PVD\_EXTID2\_CLEAR\_FLAG()\ SET\_BIT(EXTI\_D2-\/>PR1,\ PWR\_EXTI\_LINE\_PVD)}}
+\DoxyCodeLine{00660\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ defined\ (DUAL\_CORE)\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00661\ }
+\DoxyCodeLine{00666\ \textcolor{preprocessor}{\#define\ \_\_HAL\_PWR\_PVD\_EXTI\_GENERATE\_SWIT()\ SET\_BIT(EXTI-\/>SWIER1,\ PWR\_EXTI\_LINE\_PVD)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00670\ }
+\DoxyCodeLine{00671\ \textcolor{comment}{/*\ Include\ PWR\ HAL\ Extension\ module\ */}}
+\DoxyCodeLine{00672\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{stm32h7xx__hal__pwr__ex_8h}{stm32h7xx\_hal\_pwr\_ex.h}}"{}}}
+\DoxyCodeLine{00673\ }
+\DoxyCodeLine{00674\ \textcolor{comment}{/*\ Exported\ functions\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/*/}}
+\DoxyCodeLine{00678\ }
+\DoxyCodeLine{00682\ \textcolor{comment}{/*\ Initialization\ and\ de-\/initialization\ functions\ *****************************/}}
+\DoxyCodeLine{00683\ \textcolor{keywordtype}{void}\ HAL\_PWR\_DeInit\ \ \ \ \ \ \ \ \ \ \ \ (\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00684\ \textcolor{keywordtype}{void}\ HAL\_PWR\_EnableBkUpAccess\ \ (\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00685\ \textcolor{keywordtype}{void}\ HAL\_PWR\_DisableBkUpAccess\ (\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00689\ }
+\DoxyCodeLine{00693\ \textcolor{comment}{/*\ Peripheral\ Control\ functions\ \ **********************************************/}}
+\DoxyCodeLine{00694\ \textcolor{comment}{/*\ PVD\ configuration\ */}}
+\DoxyCodeLine{00695\ \textcolor{keywordtype}{void}\ HAL\_PWR\_ConfigPVD\ \ (\textcolor{keyword}{const}\ \mbox{\hyperlink{struct_p_w_r___p_v_d_type_def}{PWR\_PVDTypeDef}}\ *sConfigPVD);}
+\DoxyCodeLine{00696\ \textcolor{keywordtype}{void}\ HAL\_PWR\_EnablePVD\ \ (\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00697\ \textcolor{keywordtype}{void}\ HAL\_PWR\_DisablePVD\ (\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00698\ }
+\DoxyCodeLine{00699\ \textcolor{comment}{/*\ WakeUp\ pins\ configuration\ */}}
+\DoxyCodeLine{00700\ \textcolor{keywordtype}{void}\ HAL\_PWR\_EnableWakeUpPin\ \ (uint32\_t\ WakeUpPinPolarity);}
+\DoxyCodeLine{00701\ \textcolor{keywordtype}{void}\ HAL\_PWR\_DisableWakeUpPin\ (uint32\_t\ WakeUpPinx);}
+\DoxyCodeLine{00702\ }
+\DoxyCodeLine{00703\ \textcolor{comment}{/*\ Low\ Power\ modes\ entry\ */}}
+\DoxyCodeLine{00704\ \textcolor{keywordtype}{void}\ HAL\_PWR\_EnterSTOPMode\ \ \ \ (uint32\_t\ Regulator,\ uint8\_t\ STOPEntry);}
+\DoxyCodeLine{00705\ \textcolor{keywordtype}{void}\ HAL\_PWR\_EnterSLEEPMode\ \ \ (uint32\_t\ Regulator,\ uint8\_t\ SLEEPEntry);}
+\DoxyCodeLine{00706\ \textcolor{keywordtype}{void}\ HAL\_PWR\_EnterSTANDBYMode\ (\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00707\ }
+\DoxyCodeLine{00708\ \textcolor{comment}{/*\ Power\ PVD\ IRQ\ Handler\ */}}
+\DoxyCodeLine{00709\ \textcolor{keywordtype}{void}\ HAL\_PWR\_PVD\_IRQHandler\ (\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00710\ \textcolor{keywordtype}{void}\ HAL\_PWR\_PVDCallback\ \ \ \ (\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00711\ }
+\DoxyCodeLine{00712\ \textcolor{comment}{/*\ Cortex\ System\ Control\ functions\ \ *******************************************/}}
+\DoxyCodeLine{00713\ \textcolor{keywordtype}{void}\ HAL\_PWR\_EnableSleepOnExit\ \ (\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00714\ \textcolor{keywordtype}{void}\ HAL\_PWR\_DisableSleepOnExit\ (\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00715\ \textcolor{keywordtype}{void}\ HAL\_PWR\_EnableSEVOnPend\ \ \ \ (\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00716\ \textcolor{keywordtype}{void}\ HAL\_PWR\_DisableSEVOnPend\ \ \ (\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00720\ }
+\DoxyCodeLine{00724\ }
+\DoxyCodeLine{00725\ \textcolor{comment}{/*\ Private\ types\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/*/}}
+\DoxyCodeLine{00726\ \textcolor{comment}{/*\ Private\ variables\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/*/}}
+\DoxyCodeLine{00727\ \textcolor{comment}{/*\ Private\ constants\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/*/}}
+\DoxyCodeLine{00731\ }
+\DoxyCodeLine{00735\ \textcolor{preprocessor}{\#define\ PWR\_EXTI\_LINE\_PVD\ \ EXTI\_IMR1\_IM16\ }\textcolor{preprocessor}{}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00740\ }
+\DoxyCodeLine{00744\ \textcolor{comment}{/*\ Private\ macros\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/*/}}
+\DoxyCodeLine{00748\ }
+\DoxyCodeLine{00752\ \textcolor{comment}{/*\ Check\ PVD\ level\ parameter\ */}}
+\DoxyCodeLine{00753\ \textcolor{preprocessor}{\#define\ IS\_PWR\_PVD\_LEVEL(LEVEL)\ (((LEVEL)\ ==\ PWR\_PVDLEVEL\_0)\ ||\(\backslash\)}}
+\DoxyCodeLine{00754\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ((LEVEL)\ ==\ PWR\_PVDLEVEL\_1)\ ||\(\backslash\)}}
+\DoxyCodeLine{00755\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ((LEVEL)\ ==\ PWR\_PVDLEVEL\_2)\ ||\(\backslash\)}}
+\DoxyCodeLine{00756\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ((LEVEL)\ ==\ PWR\_PVDLEVEL\_3)\ ||\(\backslash\)}}
+\DoxyCodeLine{00757\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ((LEVEL)\ ==\ PWR\_PVDLEVEL\_4)\ ||\(\backslash\)}}
+\DoxyCodeLine{00758\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ((LEVEL)\ ==\ PWR\_PVDLEVEL\_5)\ ||\(\backslash\)}}
+\DoxyCodeLine{00759\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ((LEVEL)\ ==\ PWR\_PVDLEVEL\_6)\ ||\(\backslash\)}}
+\DoxyCodeLine{00760\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ((LEVEL)\ ==\ PWR\_PVDLEVEL\_7))}}
+\DoxyCodeLine{00761\ }
+\DoxyCodeLine{00762\ \textcolor{comment}{/*\ Check\ PVD\ mode\ parameter\ */}}
+\DoxyCodeLine{00763\ \textcolor{preprocessor}{\#define\ IS\_PWR\_PVD\_MODE(MODE)\ (((MODE)\ ==\ PWR\_PVD\_MODE\_IT\_RISING)\ \ \ \ \ \ \ \ \ \ \ \ ||\(\backslash\)}}
+\DoxyCodeLine{00764\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ((MODE)\ ==\ PWR\_PVD\_MODE\_IT\_FALLING)\ \ \ \ \ \ \ \ \ \ \ ||\(\backslash\)}}
+\DoxyCodeLine{00765\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ((MODE)\ ==\ PWR\_PVD\_MODE\_IT\_RISING\_FALLING)\ \ \ \ ||\(\backslash\)}}
+\DoxyCodeLine{00766\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ((MODE)\ ==\ PWR\_PVD\_MODE\_EVENT\_RISING)\ \ \ \ \ \ \ \ \ ||\(\backslash\)}}
+\DoxyCodeLine{00767\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ((MODE)\ ==\ PWR\_PVD\_MODE\_EVENT\_FALLING)\ \ \ \ \ \ \ \ ||\(\backslash\)}}
+\DoxyCodeLine{00768\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ((MODE)\ ==\ PWR\_PVD\_MODE\_EVENT\_RISING\_FALLING)\ ||\(\backslash\)}}
+\DoxyCodeLine{00769\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ((MODE)\ ==\ PWR\_PVD\_MODE\_NORMAL))}}
+\DoxyCodeLine{00770\ }
+\DoxyCodeLine{00771\ \textcolor{comment}{/*\ Check\ low\ power\ regulator\ parameter\ */}}
+\DoxyCodeLine{00772\ \textcolor{preprocessor}{\#define\ IS\_PWR\_REGULATOR(REGULATOR)\ (((REGULATOR)\ ==\ PWR\_MAINREGULATOR\_ON)\ \ \ ||\(\backslash\)}}
+\DoxyCodeLine{00773\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ((REGULATOR)\ ==\ PWR\_LOWPOWERREGULATOR\_ON))}}
+\DoxyCodeLine{00774\ }
+\DoxyCodeLine{00775\ \textcolor{comment}{/*\ Check\ low\ power\ mode\ entry\ parameter\ */}}
+\DoxyCodeLine{00776\ \textcolor{preprocessor}{\#define\ IS\_PWR\_SLEEP\_ENTRY(ENTRY)\ (((ENTRY)\ ==\ PWR\_SLEEPENTRY\_WFI)\ ||\(\backslash\)}}
+\DoxyCodeLine{00777\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ((ENTRY)\ ==\ PWR\_SLEEPENTRY\_WFE))}}
+\DoxyCodeLine{00778\ }
+\DoxyCodeLine{00779\ \textcolor{comment}{/*\ Check\ low\ power\ mode\ entry\ parameter\ */}}
+\DoxyCodeLine{00780\ \textcolor{preprocessor}{\#define\ IS\_PWR\_STOP\_ENTRY(ENTRY)\ (((ENTRY)\ ==\ PWR\_STOPENTRY\_WFI)\ ||\(\backslash\)}}
+\DoxyCodeLine{00781\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ((ENTRY)\ ==\ PWR\_STOPENTRY\_WFE))}}
+\DoxyCodeLine{00782\ }
+\DoxyCodeLine{00783\ \textcolor{comment}{/*\ Check\ voltage\ scale\ level\ parameter\ */}}
+\DoxyCodeLine{00784\ \textcolor{preprocessor}{\#define\ IS\_PWR\_REGULATOR\_VOLTAGE(VOLTAGE)\ (((VOLTAGE)\ ==\ PWR\_REGULATOR\_VOLTAGE\_SCALE0)\ ||\ \(\backslash\)}}
+\DoxyCodeLine{00785\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ((VOLTAGE)\ ==\ PWR\_REGULATOR\_VOLTAGE\_SCALE1)\ ||\ \(\backslash\)}}
+\DoxyCodeLine{00786\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ((VOLTAGE)\ ==\ PWR\_REGULATOR\_VOLTAGE\_SCALE2)\ ||\ \(\backslash\)}}
+\DoxyCodeLine{00787\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ((VOLTAGE)\ ==\ PWR\_REGULATOR\_VOLTAGE\_SCALE3))}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00791\ }
+\DoxyCodeLine{00795\ }
+\DoxyCodeLine{00799\ }
+\DoxyCodeLine{00803\ }
+\DoxyCodeLine{00804\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00805\ \}}
+\DoxyCodeLine{00806\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ \_\_cplusplus\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00807\ }
+\DoxyCodeLine{00808\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ STM32H7xx\_HAL\_PWR\_H\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00809\ }
+
+\end{DoxyCode}

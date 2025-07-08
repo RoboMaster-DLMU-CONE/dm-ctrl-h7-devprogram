@@ -1,0 +1,43 @@
+\doxysection{C\+:/\+Users/\+ASUS/\+Desktop/dm-\/ctrl\+H7-\/balance-\/9025test/\+Drivers/\+STM32\+H7xx\+\_\+\+HAL\+\_\+\+Driver/\+Src/stm32h7xx\+\_\+hal\+\_\+uart\+\_\+ex.c File Reference}
+\hypertarget{stm32h7xx__hal__uart__ex_8c}{}\label{stm32h7xx__hal__uart__ex_8c}\index{C:/Users/ASUS/Desktop/dm-\/ctrlH7-\/balance-\/9025test/Drivers/STM32H7xx\_HAL\_Driver/Src/stm32h7xx\_hal\_uart\_ex.c@{C:/Users/ASUS/Desktop/dm-\/ctrlH7-\/balance-\/9025test/Drivers/STM32H7xx\_HAL\_Driver/Src/stm32h7xx\_hal\_uart\_ex.c}}
+
+
+Extended UART HAL module driver. This file provides firmware functions to manage the following extended functionalities of the Universal Asynchronous Receiver Transmitter Peripheral (UART).  
+
+
+{\ttfamily \#include "{}stm32h7xx\+\_\+hal.\+h"{}}\newline
+
+
+\doxysubsection{Detailed Description}
+Extended UART HAL module driver. This file provides firmware functions to manage the following extended functionalities of the Universal Asynchronous Receiver Transmitter Peripheral (UART). 
+
+\begin{DoxyAuthor}{Author}
+MCD Application Team
+\begin{DoxyItemize}
+\item Initialization and de-\/initialization functions
+\item Peripheral Control functions
+\end{DoxyItemize}
+\end{DoxyAuthor}
+\begin{DoxyAttention}{Attention}
+
+\end{DoxyAttention}
+Copyright (c) 2017 STMicroelectronics. All rights reserved.
+
+This software is licensed under terms that can be found in the LICENSE file in the root directory of this software component. If no LICENSE file comes with this software, it is provided AS-\/\+IS.
+
+\begin{DoxyVerb}==============================================================================
+             ##### UART peripheral extended features  #####
+==============================================================================
+
+  (#) Declare a UART_HandleTypeDef handle structure.
+
+  (#) For the UART RS485 Driver Enable mode, initialize the UART registers
+      by calling the HAL_RS485Ex_Init() API.
+
+  (#) FIFO mode enabling/disabling and RX/TX FIFO threshold programming.
+
+      -@- When UART operates in FIFO mode, FIFO mode must be enabled prior
+          starting RX/TX transfers. Also RX/TX FIFO thresholds must be
+          configured prior starting RX/TX transfers.
+\end{DoxyVerb}
+ 

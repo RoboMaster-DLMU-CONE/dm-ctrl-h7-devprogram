@@ -30,6 +30,7 @@
 /* USER CODE BEGIN Includes */
 #include "SEGGER_RTT.h"//SystemView 文件
 #include "robot.h"
+#include "ws2812.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -116,6 +117,9 @@ int main(void)
   // SEGGER_RTT_printf(0,"hello rtt\r\n");//可�?�代码，看看是否能在rttview打印出来字符
   RobotInit(); // 唯一的初始化函数
   // LOGINFO("[main] SystemInit() and RobotInit() done");
+
+  WS2812_Ctrl(255, 0, 0); // 初始化时的 WS2812 LED灯，红色
+
   /* USER CODE END 2 */
 
   /* Call init function for freertos objects (in cmsis_os2.c) */

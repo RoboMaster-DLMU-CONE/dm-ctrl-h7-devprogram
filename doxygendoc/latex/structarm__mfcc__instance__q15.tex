@@ -1,0 +1,82 @@
+\doxysection{arm\+\_\+mfcc\+\_\+instance\+\_\+q15 Struct Reference}
+\hypertarget{structarm__mfcc__instance__q15}{}\label{structarm__mfcc__instance__q15}\index{arm\_mfcc\_instance\_q15@{arm\_mfcc\_instance\_q15}}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+const q15\+\_\+t \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structarm__mfcc__instance__q15_acc15e9a4c6b7e0fd55aaf3bec8cc3319}{dct\+Coefs}}
+\item 
+const q15\+\_\+t \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structarm__mfcc__instance__q15_a6a794945ca8b5999763ef0f24b9bfdf7}{filter\+Coefs}}
+\item 
+const q15\+\_\+t \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structarm__mfcc__instance__q15_a2181dd31a69806bc2beac971406e3650}{window\+Coefs}}
+\item 
+const uint32\+\_\+t \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structarm__mfcc__instance__q15_ae5c78e4c2c9546290deeb7d464e479a6}{filter\+Pos}}
+\item 
+const uint32\+\_\+t \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structarm__mfcc__instance__q15_afdbed003fa72d8e13f73b4a953ff2991}{filter\+Lengths}}
+\item 
+uint32\+\_\+t \mbox{\hyperlink{structarm__mfcc__instance__q15_aa4b76b63ff390206fbeb0c94f06dbf9c}{fft\+Len}}
+\item 
+uint32\+\_\+t \mbox{\hyperlink{structarm__mfcc__instance__q15_a641f62be2158503a468a9060c3e5ae22}{nb\+Mel\+Filters}}
+\item 
+uint32\+\_\+t \mbox{\hyperlink{structarm__mfcc__instance__q15_a848335e2c24d421f4b04a438587beda9}{nb\+Dct\+Outputs}}
+\item 
+\Hypertarget{structarm__mfcc__instance__q15_ae7a2a87b2804cba6530850878ab3efb3}\label{structarm__mfcc__instance__q15_ae7a2a87b2804cba6530850878ab3efb3} 
+\mbox{\hyperlink{structarm__rfft__instance__q15}{arm\+\_\+rfft\+\_\+instance\+\_\+q15}} {\bfseries rfft}
+\end{DoxyCompactItemize}
+
+
+\label{doc-variable-members}
+\Hypertarget{structarm__mfcc__instance__q15_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{structarm__mfcc__instance__q15_acc15e9a4c6b7e0fd55aaf3bec8cc3319}\index{arm\_mfcc\_instance\_q15@{arm\_mfcc\_instance\_q15}!dctCoefs@{dctCoefs}}
+\index{dctCoefs@{dctCoefs}!arm\_mfcc\_instance\_q15@{arm\_mfcc\_instance\_q15}}
+\doxysubsubsection{\texorpdfstring{dctCoefs}{dctCoefs}}
+{\footnotesize\ttfamily \label{structarm__mfcc__instance__q15_acc15e9a4c6b7e0fd55aaf3bec8cc3319} 
+const q15\+\_\+t\texorpdfstring{$\ast$}{*} arm\+\_\+mfcc\+\_\+instance\+\_\+q15\+::dct\+Coefs}
+
+Internal DCT coefficients \Hypertarget{structarm__mfcc__instance__q15_aa4b76b63ff390206fbeb0c94f06dbf9c}\index{arm\_mfcc\_instance\_q15@{arm\_mfcc\_instance\_q15}!fftLen@{fftLen}}
+\index{fftLen@{fftLen}!arm\_mfcc\_instance\_q15@{arm\_mfcc\_instance\_q15}}
+\doxysubsubsection{\texorpdfstring{fftLen}{fftLen}}
+{\footnotesize\ttfamily \label{structarm__mfcc__instance__q15_aa4b76b63ff390206fbeb0c94f06dbf9c} 
+uint32\+\_\+t arm\+\_\+mfcc\+\_\+instance\+\_\+q15\+::fft\+Len}
+
+FFT length \Hypertarget{structarm__mfcc__instance__q15_a6a794945ca8b5999763ef0f24b9bfdf7}\index{arm\_mfcc\_instance\_q15@{arm\_mfcc\_instance\_q15}!filterCoefs@{filterCoefs}}
+\index{filterCoefs@{filterCoefs}!arm\_mfcc\_instance\_q15@{arm\_mfcc\_instance\_q15}}
+\doxysubsubsection{\texorpdfstring{filterCoefs}{filterCoefs}}
+{\footnotesize\ttfamily \label{structarm__mfcc__instance__q15_a6a794945ca8b5999763ef0f24b9bfdf7} 
+const q15\+\_\+t\texorpdfstring{$\ast$}{*} arm\+\_\+mfcc\+\_\+instance\+\_\+q15\+::filter\+Coefs}
+
+Internal Mel filter coefficients \Hypertarget{structarm__mfcc__instance__q15_afdbed003fa72d8e13f73b4a953ff2991}\index{arm\_mfcc\_instance\_q15@{arm\_mfcc\_instance\_q15}!filterLengths@{filterLengths}}
+\index{filterLengths@{filterLengths}!arm\_mfcc\_instance\_q15@{arm\_mfcc\_instance\_q15}}
+\doxysubsubsection{\texorpdfstring{filterLengths}{filterLengths}}
+{\footnotesize\ttfamily \label{structarm__mfcc__instance__q15_afdbed003fa72d8e13f73b4a953ff2991} 
+const uint32\+\_\+t\texorpdfstring{$\ast$}{*} arm\+\_\+mfcc\+\_\+instance\+\_\+q15\+::filter\+Lengths}
+
+Internal Mel filter lengths \Hypertarget{structarm__mfcc__instance__q15_ae5c78e4c2c9546290deeb7d464e479a6}\index{arm\_mfcc\_instance\_q15@{arm\_mfcc\_instance\_q15}!filterPos@{filterPos}}
+\index{filterPos@{filterPos}!arm\_mfcc\_instance\_q15@{arm\_mfcc\_instance\_q15}}
+\doxysubsubsection{\texorpdfstring{filterPos}{filterPos}}
+{\footnotesize\ttfamily \label{structarm__mfcc__instance__q15_ae5c78e4c2c9546290deeb7d464e479a6} 
+const uint32\+\_\+t\texorpdfstring{$\ast$}{*} arm\+\_\+mfcc\+\_\+instance\+\_\+q15\+::filter\+Pos}
+
+Internal Mel filter positions in spectrum \Hypertarget{structarm__mfcc__instance__q15_a848335e2c24d421f4b04a438587beda9}\index{arm\_mfcc\_instance\_q15@{arm\_mfcc\_instance\_q15}!nbDctOutputs@{nbDctOutputs}}
+\index{nbDctOutputs@{nbDctOutputs}!arm\_mfcc\_instance\_q15@{arm\_mfcc\_instance\_q15}}
+\doxysubsubsection{\texorpdfstring{nbDctOutputs}{nbDctOutputs}}
+{\footnotesize\ttfamily \label{structarm__mfcc__instance__q15_a848335e2c24d421f4b04a438587beda9} 
+uint32\+\_\+t arm\+\_\+mfcc\+\_\+instance\+\_\+q15\+::nb\+Dct\+Outputs}
+
+Number of DCT outputs \Hypertarget{structarm__mfcc__instance__q15_a641f62be2158503a468a9060c3e5ae22}\index{arm\_mfcc\_instance\_q15@{arm\_mfcc\_instance\_q15}!nbMelFilters@{nbMelFilters}}
+\index{nbMelFilters@{nbMelFilters}!arm\_mfcc\_instance\_q15@{arm\_mfcc\_instance\_q15}}
+\doxysubsubsection{\texorpdfstring{nbMelFilters}{nbMelFilters}}
+{\footnotesize\ttfamily \label{structarm__mfcc__instance__q15_a641f62be2158503a468a9060c3e5ae22} 
+uint32\+\_\+t arm\+\_\+mfcc\+\_\+instance\+\_\+q15\+::nb\+Mel\+Filters}
+
+Number of Mel filters \Hypertarget{structarm__mfcc__instance__q15_a2181dd31a69806bc2beac971406e3650}\index{arm\_mfcc\_instance\_q15@{arm\_mfcc\_instance\_q15}!windowCoefs@{windowCoefs}}
+\index{windowCoefs@{windowCoefs}!arm\_mfcc\_instance\_q15@{arm\_mfcc\_instance\_q15}}
+\doxysubsubsection{\texorpdfstring{windowCoefs}{windowCoefs}}
+{\footnotesize\ttfamily \label{structarm__mfcc__instance__q15_a2181dd31a69806bc2beac971406e3650} 
+const q15\+\_\+t\texorpdfstring{$\ast$}{*} arm\+\_\+mfcc\+\_\+instance\+\_\+q15\+::window\+Coefs}
+
+Windowing coefficients 
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+C\+:/\+Users/\+ASUS/\+Desktop/dm-\/ctrl\+H7-\/balance-\/9025test/\+Middlewares/\+ST/\+ARM/\+DSP/\+Include/dsp/transform\+\_\+functions.\+h\end{DoxyCompactItemize}

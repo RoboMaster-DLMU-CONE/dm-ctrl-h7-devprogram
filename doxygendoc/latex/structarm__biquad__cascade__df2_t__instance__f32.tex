@@ -1,0 +1,52 @@
+\doxysection{arm\+\_\+biquad\+\_\+cascade\+\_\+df2\+T\+\_\+instance\+\_\+f32 Struct Reference}
+\hypertarget{structarm__biquad__cascade__df2_t__instance__f32}{}\label{structarm__biquad__cascade__df2_t__instance__f32}\index{arm\_biquad\_cascade\_df2T\_instance\_f32@{arm\_biquad\_cascade\_df2T\_instance\_f32}}
+
+
+Instance structure for the floating-\/point transposed direct form II Biquad cascade filter.  
+
+
+
+
+{\ttfamily \#include $<$arm\+\_\+math.\+h$>$}
+
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+uint8\+\_\+t \mbox{\hyperlink{structarm__biquad__cascade__df2_t__instance__f32_a4d17958c33c3d0a905f974bac50f033f}{num\+Stages}}
+\item 
+float32\+\_\+t \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structarm__biquad__cascade__df2_t__instance__f32_a5d2e7366437ea6d9511d3d9fe3397e4e}{p\+State}}
+\item 
+const float32\+\_\+t \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structarm__biquad__cascade__df2_t__instance__f32_abad6871f6f4444b825e509b0db37c1fd}{p\+Coeffs}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Instance structure for the floating-\/point transposed direct form II Biquad cascade filter. 
+
+\label{doc-variable-members}
+\Hypertarget{structarm__biquad__cascade__df2_t__instance__f32_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{structarm__biquad__cascade__df2_t__instance__f32_a4d17958c33c3d0a905f974bac50f033f}\index{arm\_biquad\_cascade\_df2T\_instance\_f32@{arm\_biquad\_cascade\_df2T\_instance\_f32}!numStages@{numStages}}
+\index{numStages@{numStages}!arm\_biquad\_cascade\_df2T\_instance\_f32@{arm\_biquad\_cascade\_df2T\_instance\_f32}}
+\doxysubsubsection{\texorpdfstring{numStages}{numStages}}
+{\footnotesize\ttfamily \label{structarm__biquad__cascade__df2_t__instance__f32_a4d17958c33c3d0a905f974bac50f033f} 
+uint8\+\_\+t arm\+\_\+biquad\+\_\+cascade\+\_\+df2\+T\+\_\+instance\+\_\+f32\+::num\+Stages}
+
+number of 2nd order stages in the filter. Overall order is 2\texorpdfstring{$\ast$}{*}num\+Stages. \Hypertarget{structarm__biquad__cascade__df2_t__instance__f32_abad6871f6f4444b825e509b0db37c1fd}\index{arm\_biquad\_cascade\_df2T\_instance\_f32@{arm\_biquad\_cascade\_df2T\_instance\_f32}!pCoeffs@{pCoeffs}}
+\index{pCoeffs@{pCoeffs}!arm\_biquad\_cascade\_df2T\_instance\_f32@{arm\_biquad\_cascade\_df2T\_instance\_f32}}
+\doxysubsubsection{\texorpdfstring{pCoeffs}{pCoeffs}}
+{\footnotesize\ttfamily \label{structarm__biquad__cascade__df2_t__instance__f32_abad6871f6f4444b825e509b0db37c1fd} 
+const float32\+\_\+t \texorpdfstring{$\ast$}{*} arm\+\_\+biquad\+\_\+cascade\+\_\+df2\+T\+\_\+instance\+\_\+f32\+::p\+Coeffs}
+
+points to the array of coefficients. The array is of length 5\texorpdfstring{$\ast$}{*}num\+Stages. \Hypertarget{structarm__biquad__cascade__df2_t__instance__f32_a5d2e7366437ea6d9511d3d9fe3397e4e}\index{arm\_biquad\_cascade\_df2T\_instance\_f32@{arm\_biquad\_cascade\_df2T\_instance\_f32}!pState@{pState}}
+\index{pState@{pState}!arm\_biquad\_cascade\_df2T\_instance\_f32@{arm\_biquad\_cascade\_df2T\_instance\_f32}}
+\doxysubsubsection{\texorpdfstring{pState}{pState}}
+{\footnotesize\ttfamily \label{structarm__biquad__cascade__df2_t__instance__f32_a5d2e7366437ea6d9511d3d9fe3397e4e} 
+float32\+\_\+t \texorpdfstring{$\ast$}{*} arm\+\_\+biquad\+\_\+cascade\+\_\+df2\+T\+\_\+instance\+\_\+f32\+::p\+State}
+
+points to the array of state coefficients. The array is of length 2\texorpdfstring{$\ast$}{*}num\+Stages. 
+
+The documentation for this struct was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+C\+:/\+Users/\+ASUS/\+Desktop/dm-\/ctrl\+H7-\/balance-\/9025test/\+Middlewares/\+ST/\+ARM/\+DSP/\+Inc/arm\+\_\+math.\+h\item 
+C\+:/\+Users/\+ASUS/\+Desktop/dm-\/ctrl\+H7-\/balance-\/9025test/\+Middlewares/\+ST/\+ARM/\+DSP/\+Include/dsp/filtering\+\_\+functions.\+h\end{DoxyCompactItemize}

@@ -1,0 +1,52 @@
+\doxysection{arm\+\_\+fir\+\_\+instance\+\_\+q31 Struct Reference}
+\hypertarget{structarm__fir__instance__q31}{}\label{structarm__fir__instance__q31}\index{arm\_fir\_instance\_q31@{arm\_fir\_instance\_q31}}
+
+
+Instance structure for the Q31 FIR filter.  
+
+
+
+
+{\ttfamily \#include $<$arm\+\_\+math.\+h$>$}
+
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+uint16\+\_\+t \mbox{\hyperlink{structarm__fir__instance__q31_a918fadd775b7a0482b21bf34dae2f094}{num\+Taps}}
+\item 
+q31\+\_\+t \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structarm__fir__instance__q31_ad71ed0a21557f90b2f4c43a435398e42}{p\+State}}
+\item 
+const q31\+\_\+t \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structarm__fir__instance__q31_a30ba61a44e9ff7e795d6e833a7102b55}{p\+Coeffs}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Instance structure for the Q31 FIR filter. 
+
+\label{doc-variable-members}
+\Hypertarget{structarm__fir__instance__q31_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{structarm__fir__instance__q31_a918fadd775b7a0482b21bf34dae2f094}\index{arm\_fir\_instance\_q31@{arm\_fir\_instance\_q31}!numTaps@{numTaps}}
+\index{numTaps@{numTaps}!arm\_fir\_instance\_q31@{arm\_fir\_instance\_q31}}
+\doxysubsubsection{\texorpdfstring{numTaps}{numTaps}}
+{\footnotesize\ttfamily \label{structarm__fir__instance__q31_a918fadd775b7a0482b21bf34dae2f094} 
+uint16\+\_\+t arm\+\_\+fir\+\_\+instance\+\_\+q31\+::num\+Taps}
+
+number of filter coefficients in the filter. \Hypertarget{structarm__fir__instance__q31_a30ba61a44e9ff7e795d6e833a7102b55}\index{arm\_fir\_instance\_q31@{arm\_fir\_instance\_q31}!pCoeffs@{pCoeffs}}
+\index{pCoeffs@{pCoeffs}!arm\_fir\_instance\_q31@{arm\_fir\_instance\_q31}}
+\doxysubsubsection{\texorpdfstring{pCoeffs}{pCoeffs}}
+{\footnotesize\ttfamily \label{structarm__fir__instance__q31_a30ba61a44e9ff7e795d6e833a7102b55} 
+const q31\+\_\+t \texorpdfstring{$\ast$}{*} arm\+\_\+fir\+\_\+instance\+\_\+q31\+::p\+Coeffs}
+
+points to the coefficient array. The array is of length num\+Taps. \Hypertarget{structarm__fir__instance__q31_ad71ed0a21557f90b2f4c43a435398e42}\index{arm\_fir\_instance\_q31@{arm\_fir\_instance\_q31}!pState@{pState}}
+\index{pState@{pState}!arm\_fir\_instance\_q31@{arm\_fir\_instance\_q31}}
+\doxysubsubsection{\texorpdfstring{pState}{pState}}
+{\footnotesize\ttfamily \label{structarm__fir__instance__q31_ad71ed0a21557f90b2f4c43a435398e42} 
+q31\+\_\+t \texorpdfstring{$\ast$}{*} arm\+\_\+fir\+\_\+instance\+\_\+q31\+::p\+State}
+
+points to the state variable array. The array is of length num\+Taps+block\+Size-\/1. 
+
+The documentation for this struct was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+C\+:/\+Users/\+ASUS/\+Desktop/dm-\/ctrl\+H7-\/balance-\/9025test/\+Middlewares/\+ST/\+ARM/\+DSP/\+Inc/arm\+\_\+math.\+h\item 
+C\+:/\+Users/\+ASUS/\+Desktop/dm-\/ctrl\+H7-\/balance-\/9025test/\+Middlewares/\+ST/\+ARM/\+DSP/\+Include/dsp/filtering\+\_\+functions.\+h\end{DoxyCompactItemize}
