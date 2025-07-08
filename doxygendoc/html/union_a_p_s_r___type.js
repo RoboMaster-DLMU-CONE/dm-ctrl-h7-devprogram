@@ -1,0 +1,26 @@
+var union_a_p_s_r___type =
+[
+    [ "_reserved0", "group___c_m_s_i_s__core___debug_functions.html#gafbce95646fd514c10aa85ec0a33db728", null ],
+    [ "_reserved1", "group___c_m_s_i_s__core___debug_functions.html#gac681f266e20b3b3591b961e13633ae13", null ],
+    [ "b", "group___c_m_s_i_s__core___debug_functions.html#ga324fa1b74a106a87402f29625501e21a", null ],
+    [ "b", "group___c_m_s_i_s___core___sys_tick_functions.html#ga034b8d47021844da3a68b3cbf4667379", null ],
+    [ "b", "group___c_m_s_i_s__core___debug_functions.html#gac1db91eea3b2f52cd3857bd24d88384a", null ],
+    [ "b", "group___c_m_s_i_s___core___sys_tick_functions.html#ga9c23fd2d97658b991942806044a563de", null ],
+    [ "b", "group___c_m_s_i_s___core___sys_tick_functions.html#gab1401e026fc70a8568eee0981f032e9f", null ],
+    [ "b", "group___c_m_s_i_s___core___sys_tick_functions.html#gabcd4135656bd98c2299967cf2a65349f", null ],
+    [ "b", "group___c_m_s_i_s___core___sys_tick_functions.html#ga592d7781617e2ec9753b68d38bab7aac", null ],
+    [ "b", "group___c_m_s_i_s__core___debug_functions.html#ga9598b5b150fa1381220c1f81b62e4b59", null ],
+    [ "b", "group___c_m_s_i_s__core___debug_functions.html#gae1e9c2e3a887c3494a83c37239467660", null ],
+    [ "b", "group___c_m_s_i_s__core___debug_functions.html#gaec5f258acae05112872c90492395b946", null ],
+    [ "b", "group___c_m_s_i_s__core___debug_functions.html#ga1c6be3063e1e9d19399f2add0f1ef6c8", null ],
+    [ "b", "group___c_m_s_i_s__core___debug_functions.html#gac4f94075974852a47d1a26750f019042", null ],
+    [ "b", "group___c_m_s_i_s___core___sys_tick_functions.html#ga5685494ddcbc8dbc0931e25483c0f29b", null ],
+    [ "b", "group___c_m_s_i_s__core___debug_functions.html#ga866fb77cb0ba97237a798fee8a7863b5", null ],
+    [ "C", "group___c_m_s_i_s__core___debug_functions.html#ga86e2c5b891ecef1ab55b1edac0da79a6", null ],
+    [ "GE", "group___c_m_s_i_s__core___debug_functions.html#gadcb98a5b9c93b0cb69cdb7af5638f32e", null ],
+    [ "N", "group___c_m_s_i_s__core___debug_functions.html#ga7e7bbba9b00b0bb3283dc07f1abe37e0", null ],
+    [ "Q", "group___c_m_s_i_s__core___debug_functions.html#ga22d10913489d24ab08bd83457daa88de", null ],
+    [ "V", "group___c_m_s_i_s__core___debug_functions.html#ga8004d224aacb78ca37774c35f9156e7e", null ],
+    [ "w", "group___c_m_s_i_s__core___debug_functions.html#gae4c2ef8c9430d7b7bef5cbfbbaed3a94", null ],
+    [ "Z", "group___c_m_s_i_s__core___debug_functions.html#ga3b04d58738b66a28ff13f23d8b0ba7e5", null ]
+];

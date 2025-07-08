@@ -1,3 +1,18 @@
+/**
+ * @file bsp_can.c
+ * @brief CAN总线驱动
+ * @author TuxMonkey (nqx2004@gmail.com)
+ * @version 1.0
+ * @date 2025-07-08
+ * 
+ * @copyright Copyright (c) 2025  DLMU-C.ONE
+ * 
+ * @par 修改日志:
+ * <table>
+ * <tr><th>Date       <th>Version <th>Author  <th>Description
+ * <tr><td>2025-07-08 <td>1.0     <td>TuxMonkey     <td>内容
+ * </table>
+ */
 #include "bsp_can.h"
 #include "main.h"
 #include "memory.h"
@@ -74,7 +89,11 @@ static void CANServiceInit()
 }
 
 /* ----------------------- two extern callable function -----------------------*/
-
+/**
+ * @brief 注册一个CAN实例,用于接收和发送CAN报文
+ * @param  config           初始化配置
+ * @return CANInstance*     can实例指针,如果注册失败则返回NULL
+ */
 CANInstance *CANRegister(CAN_Init_Config_s *config)
 {
     if (!idx)
@@ -118,6 +137,14 @@ CANInstance *CANRegister(CAN_Init_Config_s *config)
 
 /* @todo 目前似乎封装过度,应该添加一个指向tx_buff的指针,tx_buff不应该由CAN instance保存 */
 /* 如果让CANinstance保存txbuff,会增加一次复制的开销 */
+
+/**
+ * @brief 发送CAN报文,如果邮箱满了会等待直到超时
+ * @param _instance can实例指针
+ * @param timeout 超时时间,单位ms
+ * @return uint8_t 发送成功返回1,失败返回0
+ */
+
 uint8_t CANTransmit(CANInstance *_instance, float timeout)
 {
     static uint32_t busy_count;
@@ -142,6 +169,12 @@ uint8_t CANTransmit(CANInstance *_instance, float timeout)
     }
     return 1; // 发送成功
 }
+
+/**
+ * @brief 修改CAN发送报文的数据帧长度;注意最大长度为8,在没有进行修改的时候,默认长度为8
+ * @param  _instance        CAN实例指针
+ * @param  length           数据帧长度
+ */
 
 void CANSetDLC(CANInstance *_instance, uint8_t length)
 {

@@ -1,0 +1,72 @@
+\doxysection{C\+:/\+Users/\+ASUS/\+Desktop/dm-\/ctrl\+H7-\/balance-\/9025test/\+Core/\+Src/fdcan.c File Reference}
+\hypertarget{fdcan_8c}{}\label{fdcan_8c}\index{C:/Users/ASUS/Desktop/dm-\/ctrlH7-\/balance-\/9025test/Core/Src/fdcan.c@{C:/Users/ASUS/Desktop/dm-\/ctrlH7-\/balance-\/9025test/Core/Src/fdcan.c}}
+
+
+This file provides code for the configuration of the FDCAN instances.  
+
+
+{\ttfamily \#include "{}fdcan.\+h"{}}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{fdcan_8c_af122e1c28b11c5b8771e82328e10fa2c}\label{fdcan_8c_af122e1c28b11c5b8771e82328e10fa2c} 
+void {\bfseries MX\+\_\+\+FDCAN1\+\_\+\+Init} (void)
+\item 
+\Hypertarget{fdcan_8c_a4784114feec74d6f17b043c8fd3a13d7}\label{fdcan_8c_a4784114feec74d6f17b043c8fd3a13d7} 
+void {\bfseries MX\+\_\+\+FDCAN2\+\_\+\+Init} (void)
+\item 
+\Hypertarget{fdcan_8c_a23437b1f2eaa26f0b2bb53983fe47877}\label{fdcan_8c_a23437b1f2eaa26f0b2bb53983fe47877} 
+void {\bfseries MX\+\_\+\+FDCAN3\+\_\+\+Init} (void)
+\item 
+void \mbox{\hyperlink{fdcan_8c_a93a2756cf80884d125eecad39c785c5d}{HAL\+\_\+\+FDCAN\+\_\+\+Msp\+Init}} (FDCAN\+\_\+\+Handle\+Type\+Def \texorpdfstring{$\ast$}{*}fdcan\+Handle)
+\item 
+void \mbox{\hyperlink{fdcan_8c_a7c1e54efb942c6aa706dbfc9f35914f9}{HAL\+\_\+\+FDCAN\+\_\+\+Msp\+De\+Init}} (FDCAN\+\_\+\+Handle\+Type\+Def \texorpdfstring{$\ast$}{*}fdcan\+Handle)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{fdcan_8c_a7e870132380038c7b0e226a8c78d3461}\label{fdcan_8c_a7e870132380038c7b0e226a8c78d3461} 
+FDCAN\+\_\+\+Handle\+Type\+Def {\bfseries hfdcan1}
+\item 
+\Hypertarget{fdcan_8c_af71d0ea733e88dc84fb4506e3bb5d8ce}\label{fdcan_8c_af71d0ea733e88dc84fb4506e3bb5d8ce} 
+FDCAN\+\_\+\+Handle\+Type\+Def {\bfseries hfdcan2}
+\item 
+\Hypertarget{fdcan_8c_adcfb40a407dae9135a746a08a8819b5b}\label{fdcan_8c_adcfb40a407dae9135a746a08a8819b5b} 
+FDCAN\+\_\+\+Handle\+Type\+Def {\bfseries hfdcan3}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+This file provides code for the configuration of the FDCAN instances. 
+
+\begin{DoxyAttention}{Attention}
+
+\end{DoxyAttention}
+Copyright (c) 2024 STMicroelectronics. All rights reserved.
+
+This software is licensed under terms that can be found in the LICENSE file in the root directory of this software component. If no LICENSE file comes with this software, it is provided AS-\/\+IS. 
+
+\label{doc-func-members}
+\Hypertarget{fdcan_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{fdcan_8c_a7c1e54efb942c6aa706dbfc9f35914f9}\index{fdcan.c@{fdcan.c}!HAL\_FDCAN\_MspDeInit@{HAL\_FDCAN\_MspDeInit}}
+\index{HAL\_FDCAN\_MspDeInit@{HAL\_FDCAN\_MspDeInit}!fdcan.c@{fdcan.c}}
+\doxysubsubsection{\texorpdfstring{HAL\_FDCAN\_MspDeInit()}{HAL\_FDCAN\_MspDeInit()}}
+{\footnotesize\ttfamily \label{fdcan_8c_a7c1e54efb942c6aa706dbfc9f35914f9} 
+void HAL\+\_\+\+FDCAN\+\_\+\+Msp\+De\+Init (\begin{DoxyParamCaption}\item[{FDCAN\+\_\+\+Handle\+Type\+Def \texorpdfstring{$\ast$}{*}}]{fdcan\+Handle}{}\end{DoxyParamCaption})}
+
+FDCAN1 GPIO Configuration PD0 -\/-\/-\/-\/-\/-\/\texorpdfstring{$>$}{>} FDCAN1\+\_\+\+RX PD1 -\/-\/-\/-\/-\/-\/\texorpdfstring{$>$}{>} FDCAN1\+\_\+\+TX
+
+FDCAN2 GPIO Configuration PB5 -\/-\/-\/-\/-\/-\/\texorpdfstring{$>$}{>} FDCAN2\+\_\+\+RX PB6 -\/-\/-\/-\/-\/-\/\texorpdfstring{$>$}{>} FDCAN2\+\_\+\+TX
+
+FDCAN3 GPIO Configuration PD12 -\/-\/-\/-\/-\/-\/\texorpdfstring{$>$}{>} FDCAN3\+\_\+\+RX PD13 -\/-\/-\/-\/-\/-\/\texorpdfstring{$>$}{>} FDCAN3\+\_\+\+TX\Hypertarget{fdcan_8c_a93a2756cf80884d125eecad39c785c5d}\index{fdcan.c@{fdcan.c}!HAL\_FDCAN\_MspInit@{HAL\_FDCAN\_MspInit}}
+\index{HAL\_FDCAN\_MspInit@{HAL\_FDCAN\_MspInit}!fdcan.c@{fdcan.c}}
+\doxysubsubsection{\texorpdfstring{HAL\_FDCAN\_MspInit()}{HAL\_FDCAN\_MspInit()}}
+{\footnotesize\ttfamily \label{fdcan_8c_a93a2756cf80884d125eecad39c785c5d} 
+void HAL\+\_\+\+FDCAN\+\_\+\+Msp\+Init (\begin{DoxyParamCaption}\item[{FDCAN\+\_\+\+Handle\+Type\+Def \texorpdfstring{$\ast$}{*}}]{fdcan\+Handle}{}\end{DoxyParamCaption})}
+
+FDCAN1 GPIO Configuration PD0 -\/-\/-\/-\/-\/-\/\texorpdfstring{$>$}{>} FDCAN1\+\_\+\+RX PD1 -\/-\/-\/-\/-\/-\/\texorpdfstring{$>$}{>} FDCAN1\+\_\+\+TX
+
+FDCAN2 GPIO Configuration PB5 -\/-\/-\/-\/-\/-\/\texorpdfstring{$>$}{>} FDCAN2\+\_\+\+RX PB6 -\/-\/-\/-\/-\/-\/\texorpdfstring{$>$}{>} FDCAN2\+\_\+\+TX
+
+FDCAN3 GPIO Configuration PD12 -\/-\/-\/-\/-\/-\/\texorpdfstring{$>$}{>} FDCAN3\+\_\+\+RX PD13 -\/-\/-\/-\/-\/-\/\texorpdfstring{$>$}{>} FDCAN3\+\_\+\+TX

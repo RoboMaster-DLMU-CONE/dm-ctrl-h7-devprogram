@@ -1,0 +1,568 @@
+\doxysection{cmsis\+\_\+os.\+h}
+\hypertarget{cmsis__os_8h_source}{}\label{cmsis__os_8h_source}\index{C:/Users/ASUS/Desktop/dm-\/ctrlH7-\/balance-\/9025test/Middlewares/Third\_Party/FreeRTOS/Source/CMSIS\_RTOS/cmsis\_os.h@{C:/Users/ASUS/Desktop/dm-\/ctrlH7-\/balance-\/9025test/Middlewares/Third\_Party/FreeRTOS/Source/CMSIS\_RTOS/cmsis\_os.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ *\ \$Date:\ \ \ \ \ \ \ \ 5.\ February\ 2013}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ *\ \$Revision:\ \ \ \ V1.02}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ *\ Project:\ \ \ \ \ \ CMSIS-\/RTOS\ API}}
+\DoxyCodeLine{00006\ \textcolor{comment}{\ *\ Title:\ \ \ \ \ \ \ \ cmsis\_os.h\ header\ file}}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00008\ \textcolor{comment}{\ *\ Version\ 0.02}}
+\DoxyCodeLine{00009\ \textcolor{comment}{\ *\ \ \ \ Initial\ Proposal\ Phase}}
+\DoxyCodeLine{00010\ \textcolor{comment}{\ *\ Version\ 0.03}}
+\DoxyCodeLine{00011\ \textcolor{comment}{\ *\ \ \ \ osKernelStart\ added,\ optional\ feature:\ main\ started\ as\ thread}}
+\DoxyCodeLine{00012\ \textcolor{comment}{\ *\ \ \ \ osSemaphores\ have\ standard\ behavior}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ *\ \ \ \ osTimerCreate\ does\ not\ start\ the\ timer,\ added\ osTimerStart}}
+\DoxyCodeLine{00014\ \textcolor{comment}{\ *\ \ \ \ osThreadPass\ is\ renamed\ to\ osThreadYield}}
+\DoxyCodeLine{00015\ \textcolor{comment}{\ *\ Version\ 1.01}}
+\DoxyCodeLine{00016\ \textcolor{comment}{\ *\ \ \ \ Support\ for\ C++\ interface}}
+\DoxyCodeLine{00017\ \textcolor{comment}{\ *\ \ \ \ \ -\/\ const\ attribute\ removed\ from\ the\ osXxxxDef\_t\ typedef's}}
+\DoxyCodeLine{00018\ \textcolor{comment}{\ *\ \ \ \ \ -\/\ const\ attribute\ added\ to\ the\ osXxxxDef\ macros}}
+\DoxyCodeLine{00019\ \textcolor{comment}{\ *\ \ \ \ Added:\ osTimerDelete,\ osMutexDelete,\ osSemaphoreDelete}}
+\DoxyCodeLine{00020\ \textcolor{comment}{\ *\ \ \ \ Added:\ osKernelInitialize}}
+\DoxyCodeLine{00021\ \textcolor{comment}{\ *\ Version\ 1.02}}
+\DoxyCodeLine{00022\ \textcolor{comment}{\ *\ \ \ \ Control\ functions\ for\ short\ timeouts\ in\ microsecond\ resolution:}}
+\DoxyCodeLine{00023\ \textcolor{comment}{\ *\ \ \ \ Added:\ osKernelSysTick,\ osKernelSysTickFrequency,\ osKernelSysTickMicroSec}}
+\DoxyCodeLine{00024\ \textcolor{comment}{\ *\ \ \ \ Removed:\ osSignalGet\ }}
+\DoxyCodeLine{00025\ \textcolor{comment}{\ *\ \ \ \ }}
+\DoxyCodeLine{00026\ \textcolor{comment}{\ *\ \ }}
+\DoxyCodeLine{00027\ \textcolor{comment}{\ *-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00028\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00029\ \textcolor{comment}{\ *\ Portions\ Copyright\ ©\ 2016\ STMicroelectronics\ International\ N.V.\ All\ rights\ reserved.}}
+\DoxyCodeLine{00030\ \textcolor{comment}{\ *\ Portions\ Copyright\ (c)\ 2013\ ARM\ LIMITED}}
+\DoxyCodeLine{00031\ \textcolor{comment}{\ *\ All\ rights\ reserved.}}
+\DoxyCodeLine{00032\ \textcolor{comment}{\ *\ Redistribution\ and\ use\ in\ source\ and\ binary\ forms,\ with\ or\ without}}
+\DoxyCodeLine{00033\ \textcolor{comment}{\ *\ modification,\ are\ permitted\ provided\ that\ the\ following\ conditions\ are\ met:}}
+\DoxyCodeLine{00034\ \textcolor{comment}{\ *\ \ -\/\ Redistributions\ of\ source\ code\ must\ retain\ the\ above\ copyright}}
+\DoxyCodeLine{00035\ \textcolor{comment}{\ *\ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer.}}
+\DoxyCodeLine{00036\ \textcolor{comment}{\ *\ \ -\/\ Redistributions\ in\ binary\ form\ must\ reproduce\ the\ above\ copyright}}
+\DoxyCodeLine{00037\ \textcolor{comment}{\ *\ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer\ in\ the}}
+\DoxyCodeLine{00038\ \textcolor{comment}{\ *\ \ \ \ documentation\ and/or\ other\ materials\ provided\ with\ the\ distribution.}}
+\DoxyCodeLine{00039\ \textcolor{comment}{\ *\ \ -\/\ Neither\ the\ name\ of\ ARM\ \ nor\ the\ names\ of\ its\ contributors\ may\ be\ used}}
+\DoxyCodeLine{00040\ \textcolor{comment}{\ *\ \ \ \ to\ endorse\ or\ promote\ products\ derived\ from\ this\ software\ without}}
+\DoxyCodeLine{00041\ \textcolor{comment}{\ *\ \ \ \ specific\ prior\ written\ permission.}}
+\DoxyCodeLine{00042\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00043\ \textcolor{comment}{\ *\ THIS\ SOFTWARE\ IS\ PROVIDED\ BY\ THE\ COPYRIGHT\ HOLDERS\ AND\ CONTRIBUTORS\ "{}AS\ IS"{}}}
+\DoxyCodeLine{00044\ \textcolor{comment}{\ *\ AND\ ANY\ EXPRESS\ OR\ IMPLIED\ WARRANTIES,\ INCLUDING,\ BUT\ NOT\ LIMITED\ TO,\ THE}}
+\DoxyCodeLine{00045\ \textcolor{comment}{\ *\ IMPLIED\ WARRANTIES\ OF\ MERCHANTABILITY\ AND\ FITNESS\ FOR\ A\ PARTICULAR\ PURPOSE}}
+\DoxyCodeLine{00046\ \textcolor{comment}{\ *\ ARE\ DISCLAIMED.\ IN\ NO\ EVENT\ SHALL\ COPYRIGHT\ HOLDERS\ AND\ CONTRIBUTORS\ BE}}
+\DoxyCodeLine{00047\ \textcolor{comment}{\ *\ LIABLE\ FOR\ ANY\ DIRECT,\ INDIRECT,\ INCIDENTAL,\ SPECIAL,\ EXEMPLARY,\ OR}}
+\DoxyCodeLine{00048\ \textcolor{comment}{\ *\ CONSEQUENTIAL\ DAMAGES\ (INCLUDING,\ BUT\ NOT\ LIMITED\ TO,\ PROCUREMENT\ OF}}
+\DoxyCodeLine{00049\ \textcolor{comment}{\ *\ SUBSTITUTE\ GOODS\ OR\ SERVICES;\ LOSS\ OF\ USE,\ DATA,\ OR\ PROFITS;\ OR\ BUSINESS}}
+\DoxyCodeLine{00050\ \textcolor{comment}{\ *\ INTERRUPTION)\ HOWEVER\ CAUSED\ AND\ ON\ ANY\ THEORY\ OF\ LIABILITY,\ WHETHER\ IN}}
+\DoxyCodeLine{00051\ \textcolor{comment}{\ *\ CONTRACT,\ STRICT\ LIABILITY,\ OR\ TORT\ (INCLUDING\ NEGLIGENCE\ OR\ OTHERWISE)}}
+\DoxyCodeLine{00052\ \textcolor{comment}{\ *\ ARISING\ IN\ ANY\ WAY\ OUT\ OF\ THE\ USE\ OF\ THIS\ SOFTWARE,\ EVEN\ IF\ ADVISED\ OF\ THE}}
+\DoxyCodeLine{00053\ \textcolor{comment}{\ *\ POSSIBILITY\ OF\ SUCH\ DAMAGE.}}
+\DoxyCodeLine{00054\ \textcolor{comment}{\ *-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/*/}}
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00056\ \textcolor{preprocessor}{\#include\ "{}FreeRTOS.h"{}}}
+\DoxyCodeLine{00057\ \textcolor{preprocessor}{\#include\ "{}task.h"{}}}
+\DoxyCodeLine{00058\ \textcolor{preprocessor}{\#include\ "{}timers.h"{}}}
+\DoxyCodeLine{00059\ \textcolor{preprocessor}{\#include\ "{}queue.h"{}}}
+\DoxyCodeLine{00060\ \textcolor{preprocessor}{\#include\ "{}semphr.h"{}}}
+\DoxyCodeLine{00061\ \textcolor{preprocessor}{\#include\ "{}event\_groups.h"{}}}
+\DoxyCodeLine{00062\ }
+\DoxyCodeLine{00139\ }
+\DoxyCodeLine{00140\ \textcolor{preprocessor}{\#ifndef\ \_CMSIS\_OS\_H}}
+\DoxyCodeLine{00141\ \textcolor{preprocessor}{\#define\ \_CMSIS\_OS\_H}}
+\DoxyCodeLine{00142\ }
+\DoxyCodeLine{00144\ \textcolor{preprocessor}{\#define\ osCMSIS\ \ \ \ \ \ \ \ \ \ \ 0x10002\ \ \ \ \ \ }}
+\DoxyCodeLine{00145\ }
+\DoxyCodeLine{00147\ \textcolor{preprocessor}{\#define\ osCMSIS\_KERNEL\ \ \ \ 0x10000\ \ \ \ \ \ }}
+\DoxyCodeLine{00148\ }
+\DoxyCodeLine{00150\ \textcolor{preprocessor}{\#define\ osKernelSystemId\ "{}KERNEL\ V1.00"{}\ \ \ }}
+\DoxyCodeLine{00151\ }
+\DoxyCodeLine{00153\ \textcolor{preprocessor}{\#define\ osFeature\_MainThread\ \ \ 1\ \ \ \ \ \ \ }}
+\DoxyCodeLine{00154\ \textcolor{preprocessor}{\#define\ osFeature\_Pool\ \ \ \ \ \ \ \ \ 1\ \ \ \ \ \ \ }}
+\DoxyCodeLine{00155\ \textcolor{preprocessor}{\#define\ osFeature\_MailQ\ \ \ \ \ \ \ \ 1\ \ \ \ \ \ \ }}
+\DoxyCodeLine{00156\ \textcolor{preprocessor}{\#define\ osFeature\_MessageQ\ \ \ \ \ 1\ \ \ \ \ \ \ }}
+\DoxyCodeLine{00157\ \textcolor{preprocessor}{\#define\ osFeature\_Signals\ \ \ \ \ \ 8\ \ \ \ \ \ \ }}
+\DoxyCodeLine{00158\ \textcolor{preprocessor}{\#define\ osFeature\_Semaphore\ \ \ \ 1\ \ \ \ \ \ }}
+\DoxyCodeLine{00159\ \textcolor{preprocessor}{\#define\ osFeature\_Wait\ \ \ \ \ \ \ \ \ 0\ \ \ \ \ \ \ }}
+\DoxyCodeLine{00160\ \textcolor{preprocessor}{\#define\ osFeature\_SysTick\ \ \ \ \ \ 1\ \ \ \ \ \ \ }}
+\DoxyCodeLine{00161\ }
+\DoxyCodeLine{00162\ \textcolor{preprocessor}{\#ifdef\ \ \_\_cplusplus}}
+\DoxyCodeLine{00163\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}}
+\DoxyCodeLine{00164\ \{}
+\DoxyCodeLine{00165\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00166\ }
+\DoxyCodeLine{00167\ }
+\DoxyCodeLine{00168\ \textcolor{comment}{//\ ====\ Enumeration,\ structures,\ defines\ ====}}
+\DoxyCodeLine{00169\ }
+\DoxyCodeLine{00172\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}\ \ \{}
+\DoxyCodeLine{00173\ \ \ osPriorityIdle\ \ \ \ \ \ \ \ \ \ =\ -\/3,\ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00174\ \ \ osPriorityLow\ \ \ \ \ \ \ \ \ \ \ =\ -\/2,\ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00175\ \ \ osPriorityBelowNormal\ \ \ =\ -\/1,\ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00176\ \ \ osPriorityNormal\ \ \ \ \ \ \ \ =\ \ 0,\ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00177\ \ \ osPriorityAboveNormal\ \ \ =\ +1,\ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00178\ \ \ osPriorityHigh\ \ \ \ \ \ \ \ \ \ =\ +2,\ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00179\ \ \ osPriorityRealtime\ \ \ \ \ \ =\ +3,\ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00180\ \ \ osPriorityError\ \ \ \ \ \ \ \ \ =\ \ 0x84\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00181\ \}\ osPriority;}
+\DoxyCodeLine{00182\ }
+\DoxyCodeLine{00185\ \textcolor{preprocessor}{\#define\ osWaitForever\ \ \ \ \ 0xFFFFFFFF\ \ \ \ \ }}
+\DoxyCodeLine{00186\ }
+\DoxyCodeLine{00189\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}\ \ \{}
+\DoxyCodeLine{00190\ \ \ osOK\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ =\ \ \ \ \ 0,\ \ \ \ \ \ \ }
+\DoxyCodeLine{00191\ \ \ osEventSignal\ \ \ \ \ \ \ \ \ \ \ =\ \ 0x08,\ \ \ \ \ \ \ }
+\DoxyCodeLine{00192\ \ \ osEventMessage\ \ \ \ \ \ \ \ \ \ =\ \ 0x10,\ \ \ \ \ \ \ }
+\DoxyCodeLine{00193\ \ \ osEventMail\ \ \ \ \ \ \ \ \ \ \ \ \ =\ \ 0x20,\ \ \ \ \ \ \ }
+\DoxyCodeLine{00194\ \ \ osEventTimeout\ \ \ \ \ \ \ \ \ \ =\ \ 0x40,\ \ \ \ \ \ \ }
+\DoxyCodeLine{00195\ \ \ osErrorParameter\ \ \ \ \ \ \ \ =\ \ 0x80,\ \ \ \ \ \ \ }
+\DoxyCodeLine{00196\ \ \ osErrorResource\ \ \ \ \ \ \ \ \ =\ \ 0x81,\ \ \ \ \ \ \ }
+\DoxyCodeLine{00197\ \ \ osErrorTimeoutResource\ \ =\ \ 0xC1,\ \ \ \ \ \ \ }
+\DoxyCodeLine{00198\ \ \ osErrorISR\ \ \ \ \ \ \ \ \ \ \ \ \ \ =\ \ 0x82,\ \ \ \ \ \ \ }
+\DoxyCodeLine{00199\ \ \ osErrorISRRecursive\ \ \ \ \ =\ \ 0x83,\ \ \ \ \ \ \ }
+\DoxyCodeLine{00200\ \ \ osErrorPriority\ \ \ \ \ \ \ \ \ =\ \ 0x84,\ \ \ \ \ \ \ }
+\DoxyCodeLine{00201\ \ \ osErrorNoMemory\ \ \ \ \ \ \ \ \ =\ \ 0x85,\ \ \ \ \ \ \ }
+\DoxyCodeLine{00202\ \ \ osErrorValue\ \ \ \ \ \ \ \ \ \ \ \ =\ \ 0x86,\ \ \ \ \ \ \ }
+\DoxyCodeLine{00203\ \ \ osErrorOS\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ =\ \ 0xFF,\ \ \ \ \ \ \ }
+\DoxyCodeLine{00204\ \ \ os\_status\_reserved\ \ \ \ \ \ =\ \ 0x7FFFFFFF\ \ }
+\DoxyCodeLine{00205\ \}\ osStatus;}
+\DoxyCodeLine{00206\ }
+\DoxyCodeLine{00207\ \textcolor{preprocessor}{\#if\ (\ INCLUDE\_eTaskGetState\ ==\ 1\ )}}
+\DoxyCodeLine{00208\ \textcolor{comment}{/*\ Thread\ state\ returned\ by\ osThreadGetState\ */}}
+\DoxyCodeLine{00209\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}\ \{}
+\DoxyCodeLine{00210\ \ \ \ \ osThreadRunning\ \ \ =\ 0x0,\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ A\ thread\ is\ querying\ the\ state\ of\ itself,\ so\ must\ be\ running.\ */}}
+\DoxyCodeLine{00211\ \ \ \ \ osThreadReady\ \ \ \ \ =\ 0x1\ ,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ The\ thread\ being\ queried\ is\ in\ a\ read\ or\ pending\ ready\ list.\ */}}
+\DoxyCodeLine{00212\ \ \ \ \ osThreadBlocked\ \ \ =\ 0x2,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ The\ thread\ being\ queried\ is\ in\ the\ Blocked\ state.\ */}}
+\DoxyCodeLine{00213\ \ \ \ \ osThreadSuspended\ =\ 0x3,\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ The\ thread\ being\ queried\ is\ in\ the\ Suspended\ state,\ or\ is\ in\ the\ Blocked\ state\ with\ an\ infinite\ time\ out.\ */}}
+\DoxyCodeLine{00214\ \ \ \ \ osThreadDeleted\ \ \ =\ 0x4,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ The\ thread\ being\ queried\ has\ been\ deleted,\ but\ its\ TCB\ has\ not\ yet\ been\ freed.\ */}\ \ \ }
+\DoxyCodeLine{00215\ \ \ osThreadError\ \ \ \ \ =\ 0x7FFFFFFF}
+\DoxyCodeLine{00216\ \}\ osThreadState;}
+\DoxyCodeLine{00217\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ INCLUDE\_eTaskGetState\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00218\ }
+\DoxyCodeLine{00221\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}\ \ \{}
+\DoxyCodeLine{00222\ \ \ osTimerOnce\ \ \ \ \ \ \ \ \ \ \ \ \ =\ \ \ \ \ 0,\ \ \ \ \ \ \ }
+\DoxyCodeLine{00223\ \ \ osTimerPeriodic\ \ \ \ \ \ \ \ \ =\ \ \ \ \ 1\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00224\ \}\ os\_timer\_type;}
+\DoxyCodeLine{00225\ }
+\DoxyCodeLine{00228\ \textcolor{keyword}{typedef}\ void\ (*os\_pthread)\ (\textcolor{keywordtype}{void}\ \textcolor{keyword}{const}\ *argument);}
+\DoxyCodeLine{00229\ }
+\DoxyCodeLine{00232\ \textcolor{keyword}{typedef}\ void\ (*os\_ptimer)\ (\textcolor{keywordtype}{void}\ \textcolor{keyword}{const}\ *argument);}
+\DoxyCodeLine{00233\ }
+\DoxyCodeLine{00234\ \textcolor{comment}{//\ >>>\ the\ following\ data\ type\ definitions\ may\ shall\ adapted\ towards\ a\ specific\ RTOS}}
+\DoxyCodeLine{00235\ }
+\DoxyCodeLine{00238\ \textcolor{keyword}{typedef}\ TaskHandle\_t\ osThreadId;}
+\DoxyCodeLine{00239\ }
+\DoxyCodeLine{00242\ \textcolor{keyword}{typedef}\ TimerHandle\_t\ osTimerId;}
+\DoxyCodeLine{00243\ }
+\DoxyCodeLine{00246\ \textcolor{keyword}{typedef}\ SemaphoreHandle\_t\ osMutexId;}
+\DoxyCodeLine{00247\ }
+\DoxyCodeLine{00250\ \textcolor{keyword}{typedef}\ SemaphoreHandle\_t\ osSemaphoreId;}
+\DoxyCodeLine{00251\ }
+\DoxyCodeLine{00254\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structos__pool__cb}{os\_pool\_cb}}\ *osPoolId;}
+\DoxyCodeLine{00255\ }
+\DoxyCodeLine{00258\ \textcolor{keyword}{typedef}\ QueueHandle\_t\ osMessageQId;}
+\DoxyCodeLine{00259\ }
+\DoxyCodeLine{00262\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structos__mail_q__cb}{os\_mailQ\_cb}}\ *osMailQId;}
+\DoxyCodeLine{00263\ }
+\DoxyCodeLine{00264\ }
+\DoxyCodeLine{00265\ \textcolor{preprocessor}{\#if(\ configSUPPORT\_STATIC\_ALLOCATION\ ==\ 1\ )}}
+\DoxyCodeLine{00266\ }
+\DoxyCodeLine{00267\ \textcolor{keyword}{typedef}\ StaticTask\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ osStaticThreadDef\_t;}
+\DoxyCodeLine{00268\ \textcolor{keyword}{typedef}\ StaticTimer\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \ osStaticTimerDef\_t;}
+\DoxyCodeLine{00269\ \textcolor{keyword}{typedef}\ StaticSemaphore\_t\ \ \ \ \ \ \ \ \ \ osStaticMutexDef\_t;\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00270\ \textcolor{keyword}{typedef}\ StaticSemaphore\_t\ \ \ \ \ \ \ \ \ \ osStaticSemaphoreDef\_t;}
+\DoxyCodeLine{00271\ \textcolor{keyword}{typedef}\ StaticQueue\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \ osStaticMessageQDef\_t;}
+\DoxyCodeLine{00272\ }
+\DoxyCodeLine{00273\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00274\ }
+\DoxyCodeLine{00275\ }
+\DoxyCodeLine{00276\ }
+\DoxyCodeLine{00277\ }
+\DoxyCodeLine{00280\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structos__thread__def}{os\_thread\_def}}\ \ \{}
+\DoxyCodeLine{00281\ \ \ \textcolor{keywordtype}{char}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *\mbox{\hyperlink{structos__thread__def_a4d5b1b8556ab113f3b891f93d3d8c409}{name}};\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00282\ \ \ os\_pthread\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structos__thread__def_a0df2a4614d013387de75eebe66a6e3f9}{pthread}};\ \ \ \ \ \ }
+\DoxyCodeLine{00283\ \ \ osPriority\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structos__thread__def_a5e4e35a5f44d174a558a289688022e64}{tpriority}};\ \ \ \ }
+\DoxyCodeLine{00284\ \ \ uint32\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structos__thread__def_afd50a1965f6fb28cc37fdfdca5d07e4e}{instances}};\ \ \ \ }
+\DoxyCodeLine{00285\ \ \ uint32\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structos__thread__def_aa0dd2cff64a499a08f422dd159fe5780}{stacksize}};\ \ \ \ }
+\DoxyCodeLine{00286\ \textcolor{preprocessor}{\#if(\ configSUPPORT\_STATIC\_ALLOCATION\ ==\ 1\ )}}
+\DoxyCodeLine{00287\ \ \ uint32\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *buffer;\ \ \ \ \ \ }
+\DoxyCodeLine{00288\ \ \ osStaticThreadDef\_t\ \ \ \ *controlblock;\ \ \ \ \ }
+\DoxyCodeLine{00289\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00290\ \}\ osThreadDef\_t;}
+\DoxyCodeLine{00291\ }
+\DoxyCodeLine{00294\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structos__timer__def}{os\_timer\_def}}\ \ \{}
+\DoxyCodeLine{00295\ \ \ os\_ptimer\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structos__timer__def_a7e7df6a1b8c1a1149a19d8c7f19cfe05}{ptimer}};\ \ \ \ }
+\DoxyCodeLine{00296\ \textcolor{preprocessor}{\#if(\ configSUPPORT\_STATIC\_ALLOCATION\ ==\ 1\ )}}
+\DoxyCodeLine{00297\ \ \ osStaticTimerDef\_t\ \ \ \ \ \ \ \ *controlblock;\ \ \ \ \ \ }
+\DoxyCodeLine{00298\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00299\ \}\ osTimerDef\_t;}
+\DoxyCodeLine{00300\ }
+\DoxyCodeLine{00303\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structos__mutex__def}{os\_mutex\_def}}\ \ \{}
+\DoxyCodeLine{00304\ \ \ uint32\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structos__mutex__def_a6364fe3b28142d23aaa03343c627957f}{dummy}};\ \ \ \ }
+\DoxyCodeLine{00305\ \textcolor{preprocessor}{\#if(\ configSUPPORT\_STATIC\_ALLOCATION\ ==\ 1\ )}}
+\DoxyCodeLine{00306\ \ \ osStaticMutexDef\_t\ \ \ \ \ \ \ \ \ *controlblock;\ \ \ \ \ \ }
+\DoxyCodeLine{00307\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00308\ \}\ osMutexDef\_t;}
+\DoxyCodeLine{00309\ }
+\DoxyCodeLine{00312\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structos__semaphore__def}{os\_semaphore\_def}}\ \ \{}
+\DoxyCodeLine{00313\ \ \ uint32\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structos__semaphore__def_aa95cbcddf4e435fc610035765a58269d}{dummy}};\ \ \ \ }
+\DoxyCodeLine{00314\ \textcolor{preprocessor}{\#if(\ configSUPPORT\_STATIC\_ALLOCATION\ ==\ 1\ )}}
+\DoxyCodeLine{00315\ \ \ osStaticSemaphoreDef\_t\ \ \ \ \ *controlblock;\ \ \ \ \ \ }
+\DoxyCodeLine{00316\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00317\ \}\ osSemaphoreDef\_t;}
+\DoxyCodeLine{00318\ }
+\DoxyCodeLine{00321\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structos__pool__def}{os\_pool\_def}}\ \ \{}
+\DoxyCodeLine{00322\ \ \ uint32\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structos__pool__def_a7a455b537ba119df57a704a3c4ac8b40}{pool\_sz}};\ \ \ \ }
+\DoxyCodeLine{00323\ \ \ uint32\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structos__pool__def_a815cc2ca8f46c006e460d57fa0f3be6a}{item\_sz}};\ \ \ \ }
+\DoxyCodeLine{00324\ \ \ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *\mbox{\hyperlink{structos__pool__def_acf74f1070644e33a567bc13a944fcb87}{pool}};\ \ \ \ }
+\DoxyCodeLine{00325\ \}\ osPoolDef\_t;}
+\DoxyCodeLine{00326\ }
+\DoxyCodeLine{00329\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structos__message_q__def}{os\_messageQ\_def}}\ \ \{}
+\DoxyCodeLine{00330\ \ \ uint32\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structos__message_q__def_afc8e51d4d45e959fab77977baf8eb970}{queue\_sz}};\ \ \ \ }
+\DoxyCodeLine{00331\ \ \ uint32\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structos__message_q__def_ae38d83bb9cb36d9ce40e511330bb2c29}{item\_sz}};\ \ \ \ }
+\DoxyCodeLine{00332\ \textcolor{preprocessor}{\#if(\ configSUPPORT\_STATIC\_ALLOCATION\ ==\ 1\ )}}
+\DoxyCodeLine{00333\ \ \ uint8\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *buffer;\ \ \ \ \ \ }
+\DoxyCodeLine{00334\ \ \ osStaticMessageQDef\_t\ \ \ *controlblock;\ \ \ \ \ }
+\DoxyCodeLine{00335\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00336\ \ \ \textcolor{comment}{//void\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *pool;\ \ \ \ ///<\ memory\ array\ for\ messages}}
+\DoxyCodeLine{00337\ \}\ osMessageQDef\_t;}
+\DoxyCodeLine{00338\ }
+\DoxyCodeLine{00341\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structos__mail_q__def}{os\_mailQ\_def}}\ \ \{}
+\DoxyCodeLine{00342\ \ \ uint32\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structos__mail_q__def_a2614df3d7904500621666abc01808f22}{queue\_sz}};\ \ \ \ }
+\DoxyCodeLine{00343\ \ \ uint32\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structos__mail_q__def_a582330af53f89bd1f2ce4a27c7facb07}{item\_sz}};\ \ \ \ }
+\DoxyCodeLine{00344\ \ \ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structos__mail_q__cb}{os\_mailQ\_cb}}\ **cb;}
+\DoxyCodeLine{00345\ \}\ osMailQDef\_t;}
+\DoxyCodeLine{00346\ }
+\DoxyCodeLine{00350\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ \ }\{}
+\DoxyCodeLine{00351\ \ \ osStatus\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structos_event_aafcd2cedd08e033f9df25fd9875caaf2}{status}};\ \ \ \ \ }
+\DoxyCodeLine{00352\ \ \ \textcolor{keyword}{union\ \ }\{}
+\DoxyCodeLine{00353\ \ \ \ \ uint32\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structos_event_a5d2bb38f7be9c75f508646c24d2de4b1}{v}};\ \ \ \ \ }
+\DoxyCodeLine{00354\ \ \ \ \ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *\mbox{\hyperlink{structos_event_a70b8f3f364cf158c9e538c5f590d1393}{p}};\ \ \ \ \ }
+\DoxyCodeLine{00355\ \ \ \ \ int32\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structos_event_ad63c33b8b5d3bb37b45433d7c67d1e09}{signals}};\ \ \ \ \ }
+\DoxyCodeLine{00356\ \ \ \}\ value;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00357\ \ \ \textcolor{keyword}{union\ \ }\{}
+\DoxyCodeLine{00358\ \ \ \ \ osMailQId\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structos_event_aeeccddfa51120e20a2316e73bdba099a}{mail\_id}};\ \ \ \ \ }
+\DoxyCodeLine{00359\ \ \ \ \ osMessageQId\ \ \ \ \ \ \ \mbox{\hyperlink{structos_event_af759bde42477c29f56ed1bf8a19c4db8}{message\_id}};\ \ \ \ \ }
+\DoxyCodeLine{00360\ \ \ \}\ def;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00361\ \}\ \mbox{\hyperlink{structos_event}{osEvent}};}
+\DoxyCodeLine{00362\ }
+\DoxyCodeLine{00363\ }
+\DoxyCodeLine{00364\ \textcolor{comment}{//\ \ ====\ Kernel\ Control\ Functions\ ====}}
+\DoxyCodeLine{00365\ }
+\DoxyCodeLine{00369\ osStatus\ osKernelInitialize\ (\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00370\ }
+\DoxyCodeLine{00374\ osStatus\ osKernelStart\ (\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00375\ }
+\DoxyCodeLine{00379\ int32\_t\ osKernelRunning(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00380\ }
+\DoxyCodeLine{00381\ \textcolor{preprocessor}{\#if\ (defined\ (osFeature\_SysTick)\ \ \&\&\ \ (osFeature\_SysTick\ !=\ 0))\ \ \ \ \ }\textcolor{comment}{//\ System\ Timer\ available}}
+\DoxyCodeLine{00382\ }
+\DoxyCodeLine{00386\ uint32\_t\ osKernelSysTick\ (\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00387\ }
+\DoxyCodeLine{00390\ \textcolor{preprocessor}{\#define\ osKernelSysTickFrequency\ \ \ \ \ \ (configTICK\_RATE\_HZ)}}
+\DoxyCodeLine{00391\ }
+\DoxyCodeLine{00395\ \textcolor{preprocessor}{\#define\ osKernelSysTickMicroSec(microsec)\ (((uint64\_t)microsec\ *\ (osKernelSysTickFrequency))\ /\ 1000000)}}
+\DoxyCodeLine{00396\ }
+\DoxyCodeLine{00397\ \textcolor{preprocessor}{\#endif\ \ \ \ }\textcolor{comment}{//\ System\ Timer\ available}}
+\DoxyCodeLine{00398\ }
+\DoxyCodeLine{00399\ \textcolor{comment}{//\ \ ====\ Thread\ Management\ ====}}
+\DoxyCodeLine{00400\ }
+\DoxyCodeLine{00408\ \textcolor{preprocessor}{\#if\ defined\ (osObjectsExternal)\ \ }\textcolor{comment}{//\ object\ is\ external}}
+\DoxyCodeLine{00409\ \textcolor{preprocessor}{\#define\ osThreadDef(name,\ thread,\ priority,\ instances,\ stacksz)\ \ \(\backslash\)}}
+\DoxyCodeLine{00410\ \textcolor{preprocessor}{extern\ const\ osThreadDef\_t\ os\_thread\_def\_\#\#name}}
+\DoxyCodeLine{00411\ \textcolor{preprocessor}{\#else\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\textcolor{comment}{//\ define\ the\ object}}
+\DoxyCodeLine{00412\ }
+\DoxyCodeLine{00413\ \textcolor{preprocessor}{\#if(\ configSUPPORT\_STATIC\_ALLOCATION\ ==\ 1\ )}}
+\DoxyCodeLine{00414\ \textcolor{preprocessor}{\#define\ osThreadDef(name,\ thread,\ priority,\ instances,\ stacksz)\ \ \(\backslash\)}}
+\DoxyCodeLine{00415\ \textcolor{preprocessor}{const\ osThreadDef\_t\ os\_thread\_def\_\#\#name\ =\ \(\backslash\)}}
+\DoxyCodeLine{00416\ \textcolor{preprocessor}{\{\ \#name,\ (thread),\ (priority),\ (instances),\ (stacksz),\ NULL,\ NULL\ \}}}
+\DoxyCodeLine{00417\ }
+\DoxyCodeLine{00418\ \textcolor{preprocessor}{\#define\ osThreadStaticDef(name,\ thread,\ priority,\ instances,\ stacksz,\ buffer,\ control)\ \ \(\backslash\)}}
+\DoxyCodeLine{00419\ \textcolor{preprocessor}{const\ osThreadDef\_t\ os\_thread\_def\_\#\#name\ =\ \(\backslash\)}}
+\DoxyCodeLine{00420\ \textcolor{preprocessor}{\{\ \#name,\ (thread),\ (priority),\ (instances),\ (stacksz),\ (buffer),\ (control)\ \}}}
+\DoxyCodeLine{00421\ \textcolor{preprocessor}{\#else\ }\textcolor{comment}{//configSUPPORT\_STATIC\_ALLOCATION\ ==\ 0}}
+\DoxyCodeLine{00422\ }
+\DoxyCodeLine{00423\ \textcolor{preprocessor}{\#define\ osThreadDef(name,\ thread,\ priority,\ instances,\ stacksz)\ \ \(\backslash\)}}
+\DoxyCodeLine{00424\ \textcolor{preprocessor}{const\ osThreadDef\_t\ os\_thread\_def\_\#\#name\ =\ \(\backslash\)}}
+\DoxyCodeLine{00425\ \textcolor{preprocessor}{\{\ \#name,\ (thread),\ (priority),\ (instances),\ (stacksz)\}}}
+\DoxyCodeLine{00426\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00427\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00428\ }
+\DoxyCodeLine{00433\ \textcolor{preprocessor}{\#define\ osThread(name)\ \ \(\backslash\)}}
+\DoxyCodeLine{00434\ \textcolor{preprocessor}{\&os\_thread\_def\_\#\#name}}
+\DoxyCodeLine{00435\ }
+\DoxyCodeLine{00441\ osThreadId\ osThreadCreate\ (\textcolor{keyword}{const}\ osThreadDef\_t\ *thread\_def,\ \textcolor{keywordtype}{void}\ *argument);}
+\DoxyCodeLine{00442\ }
+\DoxyCodeLine{00446\ osThreadId\ osThreadGetId\ (\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00447\ }
+\DoxyCodeLine{00452\ osStatus\ osThreadTerminate\ (osThreadId\ thread\_id);}
+\DoxyCodeLine{00453\ }
+\DoxyCodeLine{00457\ osStatus\ osThreadYield\ (\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00458\ }
+\DoxyCodeLine{00464\ osStatus\ osThreadSetPriority\ (osThreadId\ thread\_id,\ osPriority\ priority);}
+\DoxyCodeLine{00465\ }
+\DoxyCodeLine{00470\ osPriority\ osThreadGetPriority\ (osThreadId\ thread\_id);}
+\DoxyCodeLine{00471\ }
+\DoxyCodeLine{00472\ }
+\DoxyCodeLine{00473\ \textcolor{comment}{//\ \ ====\ Generic\ Wait\ Functions\ ====}}
+\DoxyCodeLine{00474\ }
+\DoxyCodeLine{00478\ osStatus\ osDelay\ (uint32\_t\ millisec);}
+\DoxyCodeLine{00479\ }
+\DoxyCodeLine{00480\ \textcolor{preprocessor}{\#if\ (defined\ (osFeature\_Wait)\ \ \&\&\ \ (osFeature\_Wait\ !=\ 0))\ \ \ \ \ }\textcolor{comment}{//\ Generic\ Wait\ available}}
+\DoxyCodeLine{00481\ }
+\DoxyCodeLine{00486\ \mbox{\hyperlink{structos_event}{osEvent}}\ osWait\ (uint32\_t\ millisec);}
+\DoxyCodeLine{00487\ }
+\DoxyCodeLine{00488\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ Generic\ Wait\ available}}
+\DoxyCodeLine{00489\ }
+\DoxyCodeLine{00490\ }
+\DoxyCodeLine{00491\ \textcolor{comment}{//\ \ ====\ Timer\ Management\ Functions\ ====}}
+\DoxyCodeLine{00497\ \textcolor{preprocessor}{\#if\ defined\ (osObjectsExternal)\ \ }\textcolor{comment}{//\ object\ is\ external}}
+\DoxyCodeLine{00498\ \textcolor{preprocessor}{\#define\ osTimerDef(name,\ function)\ \ \(\backslash\)}}
+\DoxyCodeLine{00499\ \textcolor{preprocessor}{extern\ const\ osTimerDef\_t\ os\_timer\_def\_\#\#name}}
+\DoxyCodeLine{00500\ \textcolor{preprocessor}{\#else\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\textcolor{comment}{//\ define\ the\ object}}
+\DoxyCodeLine{00501\ }
+\DoxyCodeLine{00502\ \textcolor{preprocessor}{\#if(\ configSUPPORT\_STATIC\_ALLOCATION\ ==\ 1\ )\ }}
+\DoxyCodeLine{00503\ \textcolor{preprocessor}{\#define\ osTimerDef(name,\ function)\ \ \(\backslash\)}}
+\DoxyCodeLine{00504\ \textcolor{preprocessor}{const\ osTimerDef\_t\ os\_timer\_def\_\#\#name\ =\ \(\backslash\)}}
+\DoxyCodeLine{00505\ \textcolor{preprocessor}{\{\ (function),\ NULL\ \}}}
+\DoxyCodeLine{00506\ }
+\DoxyCodeLine{00507\ \textcolor{preprocessor}{\#define\ osTimerStaticDef(name,\ function,\ control)\ \ \(\backslash\)}}
+\DoxyCodeLine{00508\ \textcolor{preprocessor}{const\ osTimerDef\_t\ os\_timer\_def\_\#\#name\ =\ \(\backslash\)}}
+\DoxyCodeLine{00509\ \textcolor{preprocessor}{\{\ (function),\ (control)\ \}}}
+\DoxyCodeLine{00510\ \textcolor{preprocessor}{\#else\ }\textcolor{comment}{//configSUPPORT\_STATIC\_ALLOCATION\ ==\ 0}}
+\DoxyCodeLine{00511\ \textcolor{preprocessor}{\#define\ osTimerDef(name,\ function)\ \ \(\backslash\)}}
+\DoxyCodeLine{00512\ \textcolor{preprocessor}{const\ osTimerDef\_t\ os\_timer\_def\_\#\#name\ =\ \(\backslash\)}}
+\DoxyCodeLine{00513\ \textcolor{preprocessor}{\{\ (function)\ \}}}
+\DoxyCodeLine{00514\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00515\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00516\ }
+\DoxyCodeLine{00521\ \textcolor{preprocessor}{\#define\ osTimer(name)\ \(\backslash\)}}
+\DoxyCodeLine{00522\ \textcolor{preprocessor}{\&os\_timer\_def\_\#\#name}}
+\DoxyCodeLine{00523\ }
+\DoxyCodeLine{00530\ osTimerId\ osTimerCreate\ (\textcolor{keyword}{const}\ osTimerDef\_t\ *timer\_def,\ os\_timer\_type\ type,\ \textcolor{keywordtype}{void}\ *argument);}
+\DoxyCodeLine{00531\ }
+\DoxyCodeLine{00537\ osStatus\ osTimerStart\ (osTimerId\ timer\_id,\ uint32\_t\ millisec);}
+\DoxyCodeLine{00538\ }
+\DoxyCodeLine{00543\ osStatus\ osTimerStop\ (osTimerId\ timer\_id);}
+\DoxyCodeLine{00544\ }
+\DoxyCodeLine{00549\ osStatus\ osTimerDelete\ (osTimerId\ timer\_id);}
+\DoxyCodeLine{00550\ }
+\DoxyCodeLine{00551\ }
+\DoxyCodeLine{00552\ \textcolor{comment}{//\ \ ====\ Signal\ Management\ ====}}
+\DoxyCodeLine{00553\ }
+\DoxyCodeLine{00559\ int32\_t\ osSignalSet\ (osThreadId\ thread\_id,\ int32\_t\ signals);}
+\DoxyCodeLine{00560\ }
+\DoxyCodeLine{00566\ int32\_t\ osSignalClear\ (osThreadId\ thread\_id,\ int32\_t\ signals);}
+\DoxyCodeLine{00567\ }
+\DoxyCodeLine{00573\ \mbox{\hyperlink{structos_event}{osEvent}}\ osSignalWait\ (int32\_t\ signals,\ uint32\_t\ millisec);}
+\DoxyCodeLine{00574\ }
+\DoxyCodeLine{00575\ }
+\DoxyCodeLine{00576\ \textcolor{comment}{//\ \ ====\ Mutex\ Management\ ====}}
+\DoxyCodeLine{00577\ }
+\DoxyCodeLine{00582\ \textcolor{preprocessor}{\#if\ defined\ (osObjectsExternal)\ \ }\textcolor{comment}{//\ object\ is\ external}}
+\DoxyCodeLine{00583\ \textcolor{preprocessor}{\#define\ osMutexDef(name)\ \ \(\backslash\)}}
+\DoxyCodeLine{00584\ \textcolor{preprocessor}{extern\ const\ osMutexDef\_t\ os\_mutex\_def\_\#\#name}}
+\DoxyCodeLine{00585\ \textcolor{preprocessor}{\#else\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\textcolor{comment}{//\ define\ the\ object}}
+\DoxyCodeLine{00586\ }
+\DoxyCodeLine{00587\ \textcolor{preprocessor}{\#if(\ configSUPPORT\_STATIC\_ALLOCATION\ ==\ 1\ )}}
+\DoxyCodeLine{00588\ \textcolor{preprocessor}{\#define\ osMutexDef(name)\ \ \(\backslash\)}}
+\DoxyCodeLine{00589\ \textcolor{preprocessor}{const\ osMutexDef\_t\ os\_mutex\_def\_\#\#name\ =\ \{\ 0,\ NULL\ \}}}
+\DoxyCodeLine{00590\ }
+\DoxyCodeLine{00591\ \textcolor{preprocessor}{\#define\ osMutexStaticDef(name,\ control)\ \ \(\backslash\)}}
+\DoxyCodeLine{00592\ \textcolor{preprocessor}{const\ osMutexDef\_t\ os\_mutex\_def\_\#\#name\ =\ \{\ 0,\ (control)\ \}}}
+\DoxyCodeLine{00593\ \textcolor{preprocessor}{\#else\ }\textcolor{comment}{//configSUPPORT\_STATIC\_ALLOCATION\ ==\ 0}}
+\DoxyCodeLine{00594\ \textcolor{preprocessor}{\#define\ osMutexDef(name)\ \ \(\backslash\)}}
+\DoxyCodeLine{00595\ \textcolor{preprocessor}{const\ osMutexDef\_t\ os\_mutex\_def\_\#\#name\ =\ \{\ 0\ \}}}
+\DoxyCodeLine{00596\ }
+\DoxyCodeLine{00597\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00598\ }
+\DoxyCodeLine{00599\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00600\ }
+\DoxyCodeLine{00605\ \textcolor{preprocessor}{\#define\ osMutex(name)\ \ \(\backslash\)}}
+\DoxyCodeLine{00606\ \textcolor{preprocessor}{\&os\_mutex\_def\_\#\#name}}
+\DoxyCodeLine{00607\ }
+\DoxyCodeLine{00612\ osMutexId\ osMutexCreate\ (\textcolor{keyword}{const}\ osMutexDef\_t\ *mutex\_def);}
+\DoxyCodeLine{00613\ }
+\DoxyCodeLine{00619\ osStatus\ osMutexWait\ (osMutexId\ mutex\_id,\ uint32\_t\ millisec);}
+\DoxyCodeLine{00620\ }
+\DoxyCodeLine{00625\ osStatus\ osMutexRelease\ (osMutexId\ mutex\_id);}
+\DoxyCodeLine{00626\ }
+\DoxyCodeLine{00631\ osStatus\ osMutexDelete\ (osMutexId\ mutex\_id);}
+\DoxyCodeLine{00632\ }
+\DoxyCodeLine{00633\ }
+\DoxyCodeLine{00634\ \textcolor{comment}{//\ \ ====\ Semaphore\ Management\ Functions\ ====}}
+\DoxyCodeLine{00635\ }
+\DoxyCodeLine{00636\ \textcolor{preprocessor}{\#if\ (defined\ (osFeature\_Semaphore)\ \ \&\&\ \ (osFeature\_Semaphore\ !=\ 0))\ \ \ \ \ }\textcolor{comment}{//\ Semaphore\ available}}
+\DoxyCodeLine{00637\ }
+\DoxyCodeLine{00642\ \textcolor{preprocessor}{\#if\ defined\ (osObjectsExternal)\ \ }\textcolor{comment}{//\ object\ is\ external}}
+\DoxyCodeLine{00643\ \textcolor{preprocessor}{\#define\ osSemaphoreDef(name)\ \ \(\backslash\)}}
+\DoxyCodeLine{00644\ \textcolor{preprocessor}{extern\ const\ osSemaphoreDef\_t\ os\_semaphore\_def\_\#\#name}}
+\DoxyCodeLine{00645\ \textcolor{preprocessor}{\#else\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\textcolor{comment}{//\ define\ the\ object}}
+\DoxyCodeLine{00646\ }
+\DoxyCodeLine{00647\ \textcolor{preprocessor}{\#if(\ configSUPPORT\_STATIC\_ALLOCATION\ ==\ 1\ )}}
+\DoxyCodeLine{00648\ \textcolor{preprocessor}{\#define\ osSemaphoreDef(name)\ \ \(\backslash\)}}
+\DoxyCodeLine{00649\ \textcolor{preprocessor}{const\ osSemaphoreDef\_t\ os\_semaphore\_def\_\#\#name\ =\ \{\ 0,\ NULL\ \}}}
+\DoxyCodeLine{00650\ }
+\DoxyCodeLine{00651\ \textcolor{preprocessor}{\#define\ osSemaphoreStaticDef(name,\ control)\ \ \(\backslash\)}}
+\DoxyCodeLine{00652\ \textcolor{preprocessor}{const\ osSemaphoreDef\_t\ os\_semaphore\_def\_\#\#name\ =\ \{\ 0,\ (control)\ \}}}
+\DoxyCodeLine{00653\ }
+\DoxyCodeLine{00654\ \textcolor{preprocessor}{\#else\ }\textcolor{comment}{//configSUPPORT\_STATIC\_ALLOCATION\ ==\ 0}}
+\DoxyCodeLine{00655\ \textcolor{preprocessor}{\#define\ osSemaphoreDef(name)\ \ \(\backslash\)}}
+\DoxyCodeLine{00656\ \textcolor{preprocessor}{const\ osSemaphoreDef\_t\ os\_semaphore\_def\_\#\#name\ =\ \{\ 0\ \}}}
+\DoxyCodeLine{00657\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00658\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00659\ }
+\DoxyCodeLine{00664\ \textcolor{preprocessor}{\#define\ osSemaphore(name)\ \ \(\backslash\)}}
+\DoxyCodeLine{00665\ \textcolor{preprocessor}{\&os\_semaphore\_def\_\#\#name}}
+\DoxyCodeLine{00666\ }
+\DoxyCodeLine{00672\ osSemaphoreId\ osSemaphoreCreate\ (\textcolor{keyword}{const}\ osSemaphoreDef\_t\ *semaphore\_def,\ int32\_t\ count);}
+\DoxyCodeLine{00673\ }
+\DoxyCodeLine{00679\ int32\_t\ osSemaphoreWait\ (osSemaphoreId\ semaphore\_id,\ uint32\_t\ millisec);}
+\DoxyCodeLine{00680\ }
+\DoxyCodeLine{00685\ osStatus\ osSemaphoreRelease\ (osSemaphoreId\ semaphore\_id);}
+\DoxyCodeLine{00686\ }
+\DoxyCodeLine{00691\ osStatus\ osSemaphoreDelete\ (osSemaphoreId\ semaphore\_id);}
+\DoxyCodeLine{00692\ }
+\DoxyCodeLine{00693\ \textcolor{preprocessor}{\#endif\ \ \ \ \ }\textcolor{comment}{//\ Semaphore\ available}}
+\DoxyCodeLine{00694\ }
+\DoxyCodeLine{00695\ }
+\DoxyCodeLine{00696\ \textcolor{comment}{//\ \ ====\ Memory\ Pool\ Management\ Functions\ ====}}
+\DoxyCodeLine{00697\ }
+\DoxyCodeLine{00698\ \textcolor{preprocessor}{\#if\ (defined\ (osFeature\_Pool)\ \ \&\&\ \ (osFeature\_Pool\ !=\ 0))\ \ }\textcolor{comment}{//\ Memory\ Pool\ Management\ available}}
+\DoxyCodeLine{00699\ }
+\DoxyCodeLine{00706\ \textcolor{preprocessor}{\#if\ defined\ (osObjectsExternal)\ \ }\textcolor{comment}{//\ object\ is\ external}}
+\DoxyCodeLine{00707\ \textcolor{preprocessor}{\#define\ osPoolDef(name,\ no,\ type)\ \ \ \(\backslash\)}}
+\DoxyCodeLine{00708\ \textcolor{preprocessor}{extern\ const\ osPoolDef\_t\ os\_pool\_def\_\#\#name}}
+\DoxyCodeLine{00709\ \textcolor{preprocessor}{\#else\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\textcolor{comment}{//\ define\ the\ object}}
+\DoxyCodeLine{00710\ \textcolor{preprocessor}{\#define\ osPoolDef(name,\ no,\ type)\ \ \ \(\backslash\)}}
+\DoxyCodeLine{00711\ \textcolor{preprocessor}{const\ osPoolDef\_t\ os\_pool\_def\_\#\#name\ =\ \(\backslash\)}}
+\DoxyCodeLine{00712\ \textcolor{preprocessor}{\{\ (no),\ sizeof(type),\ NULL\ \}}}
+\DoxyCodeLine{00713\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00714\ }
+\DoxyCodeLine{00719\ \textcolor{preprocessor}{\#define\ osPool(name)\ \(\backslash\)}}
+\DoxyCodeLine{00720\ \textcolor{preprocessor}{\&os\_pool\_def\_\#\#name}}
+\DoxyCodeLine{00721\ }
+\DoxyCodeLine{00726\ osPoolId\ osPoolCreate\ (\textcolor{keyword}{const}\ osPoolDef\_t\ *pool\_def);}
+\DoxyCodeLine{00727\ }
+\DoxyCodeLine{00732\ \textcolor{keywordtype}{void}\ *osPoolAlloc\ (osPoolId\ pool\_id);}
+\DoxyCodeLine{00733\ }
+\DoxyCodeLine{00738\ \textcolor{keywordtype}{void}\ *osPoolCAlloc\ (osPoolId\ pool\_id);}
+\DoxyCodeLine{00739\ }
+\DoxyCodeLine{00745\ osStatus\ osPoolFree\ (osPoolId\ pool\_id,\ \textcolor{keywordtype}{void}\ *block);}
+\DoxyCodeLine{00746\ }
+\DoxyCodeLine{00747\ \textcolor{preprocessor}{\#endif\ \ \ }\textcolor{comment}{//\ Memory\ Pool\ Management\ available}}
+\DoxyCodeLine{00748\ }
+\DoxyCodeLine{00749\ }
+\DoxyCodeLine{00750\ \textcolor{comment}{//\ \ ====\ Message\ Queue\ Management\ Functions\ ====}}
+\DoxyCodeLine{00751\ }
+\DoxyCodeLine{00752\ \textcolor{preprocessor}{\#if\ (defined\ (osFeature\_MessageQ)\ \ \&\&\ \ (osFeature\_MessageQ\ !=\ 0))\ \ \ \ \ }\textcolor{comment}{//\ Message\ Queues\ available}}
+\DoxyCodeLine{00753\ }
+\DoxyCodeLine{00760\ \textcolor{preprocessor}{\#if\ defined\ (osObjectsExternal)\ \ }\textcolor{comment}{//\ object\ is\ external}}
+\DoxyCodeLine{00761\ \textcolor{preprocessor}{\#define\ osMessageQDef(name,\ queue\_sz,\ type)\ \ \ \(\backslash\)}}
+\DoxyCodeLine{00762\ \textcolor{preprocessor}{extern\ const\ osMessageQDef\_t\ os\_messageQ\_def\_\#\#name}}
+\DoxyCodeLine{00763\ \textcolor{preprocessor}{\#else\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\textcolor{comment}{//\ define\ the\ object}}
+\DoxyCodeLine{00764\ \textcolor{preprocessor}{\#if(\ configSUPPORT\_STATIC\_ALLOCATION\ ==\ 1\ )}}
+\DoxyCodeLine{00765\ \textcolor{preprocessor}{\#define\ osMessageQDef(name,\ queue\_sz,\ type)\ \ \ \(\backslash\)}}
+\DoxyCodeLine{00766\ \textcolor{preprocessor}{const\ osMessageQDef\_t\ os\_messageQ\_def\_\#\#name\ =\ \(\backslash\)}}
+\DoxyCodeLine{00767\ \textcolor{preprocessor}{\{\ (queue\_sz),\ sizeof\ (type),\ NULL,\ NULL\ \ \}}}
+\DoxyCodeLine{00768\ }
+\DoxyCodeLine{00769\ \textcolor{preprocessor}{\#define\ osMessageQStaticDef(name,\ queue\_sz,\ type,\ buffer,\ control)\ \ \ \(\backslash\)}}
+\DoxyCodeLine{00770\ \textcolor{preprocessor}{const\ osMessageQDef\_t\ os\_messageQ\_def\_\#\#name\ =\ \(\backslash\)}}
+\DoxyCodeLine{00771\ \textcolor{preprocessor}{\{\ (queue\_sz),\ sizeof\ (type)\ ,\ (buffer),\ (control)\}}}
+\DoxyCodeLine{00772\ \textcolor{preprocessor}{\#else\ }\textcolor{comment}{//configSUPPORT\_STATIC\_ALLOCATION\ ==\ 1}}
+\DoxyCodeLine{00773\ \textcolor{preprocessor}{\#define\ osMessageQDef(name,\ queue\_sz,\ type)\ \ \ \(\backslash\)}}
+\DoxyCodeLine{00774\ \textcolor{preprocessor}{const\ osMessageQDef\_t\ os\_messageQ\_def\_\#\#name\ =\ \(\backslash\)}}
+\DoxyCodeLine{00775\ \textcolor{preprocessor}{\{\ (queue\_sz),\ sizeof\ (type)\ \}}}
+\DoxyCodeLine{00776\ }
+\DoxyCodeLine{00777\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00778\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00779\ }
+\DoxyCodeLine{00784\ \textcolor{preprocessor}{\#define\ osMessageQ(name)\ \(\backslash\)}}
+\DoxyCodeLine{00785\ \textcolor{preprocessor}{\&os\_messageQ\_def\_\#\#name}}
+\DoxyCodeLine{00786\ }
+\DoxyCodeLine{00792\ osMessageQId\ osMessageCreate\ (\textcolor{keyword}{const}\ osMessageQDef\_t\ *queue\_def,\ osThreadId\ thread\_id);}
+\DoxyCodeLine{00793\ }
+\DoxyCodeLine{00800\ osStatus\ osMessagePut\ (osMessageQId\ queue\_id,\ uint32\_t\ info,\ uint32\_t\ millisec);}
+\DoxyCodeLine{00801\ }
+\DoxyCodeLine{00807\ \mbox{\hyperlink{structos_event}{osEvent}}\ osMessageGet\ (osMessageQId\ queue\_id,\ uint32\_t\ millisec);}
+\DoxyCodeLine{00808\ }
+\DoxyCodeLine{00809\ \textcolor{preprocessor}{\#endif\ \ \ \ \ }\textcolor{comment}{//\ Message\ Queues\ available}}
+\DoxyCodeLine{00810\ }
+\DoxyCodeLine{00811\ }
+\DoxyCodeLine{00812\ \textcolor{comment}{//\ \ ====\ Mail\ Queue\ Management\ Functions\ ====}}
+\DoxyCodeLine{00813\ }
+\DoxyCodeLine{00814\ \textcolor{preprocessor}{\#if\ (defined\ (osFeature\_MailQ)\ \ \&\&\ \ (osFeature\_MailQ\ !=\ 0))\ \ \ \ \ }\textcolor{comment}{//\ Mail\ Queues\ available}}
+\DoxyCodeLine{00815\ }
+\DoxyCodeLine{00822\ \textcolor{preprocessor}{\#if\ defined\ (osObjectsExternal)\ \ }\textcolor{comment}{//\ object\ is\ external}}
+\DoxyCodeLine{00823\ \textcolor{preprocessor}{\#define\ osMailQDef(name,\ queue\_sz,\ type)\ \(\backslash\)}}
+\DoxyCodeLine{00824\ \textcolor{preprocessor}{extern\ struct\ os\_mailQ\_cb\ *os\_mailQ\_cb\_\#\#name\ \(\backslash\)}}
+\DoxyCodeLine{00825\ \textcolor{preprocessor}{extern\ osMailQDef\_t\ os\_mailQ\_def\_\#\#name}}
+\DoxyCodeLine{00826\ \textcolor{preprocessor}{\#else\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }\textcolor{comment}{//\ define\ the\ object}}
+\DoxyCodeLine{00827\ \textcolor{preprocessor}{\#define\ osMailQDef(name,\ queue\_sz,\ type)\ \(\backslash\)}}
+\DoxyCodeLine{00828\ \textcolor{preprocessor}{struct\ os\_mailQ\_cb\ *os\_mailQ\_cb\_\#\#name;\ \(\backslash\)}}
+\DoxyCodeLine{00829\ \textcolor{preprocessor}{const\ osMailQDef\_t\ os\_mailQ\_def\_\#\#name\ =\ \ \(\backslash\)}}
+\DoxyCodeLine{00830\ \textcolor{preprocessor}{\{\ (queue\_sz),\ sizeof\ (type),\ (\&os\_mailQ\_cb\_\#\#name)\ \}}}
+\DoxyCodeLine{00831\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00832\ }
+\DoxyCodeLine{00837\ \textcolor{preprocessor}{\#define\ osMailQ(name)\ \ \(\backslash\)}}
+\DoxyCodeLine{00838\ \textcolor{preprocessor}{\&os\_mailQ\_def\_\#\#name}}
+\DoxyCodeLine{00839\ }
+\DoxyCodeLine{00845\ osMailQId\ osMailCreate\ (\textcolor{keyword}{const}\ osMailQDef\_t\ *queue\_def,\ osThreadId\ thread\_id);}
+\DoxyCodeLine{00846\ }
+\DoxyCodeLine{00852\ \textcolor{keywordtype}{void}\ *osMailAlloc\ (osMailQId\ queue\_id,\ uint32\_t\ millisec);}
+\DoxyCodeLine{00853\ }
+\DoxyCodeLine{00859\ \textcolor{keywordtype}{void}\ *osMailCAlloc\ (osMailQId\ queue\_id,\ uint32\_t\ millisec);}
+\DoxyCodeLine{00860\ }
+\DoxyCodeLine{00866\ osStatus\ osMailPut\ (osMailQId\ queue\_id,\ \textcolor{keywordtype}{void}\ *mail);}
+\DoxyCodeLine{00867\ }
+\DoxyCodeLine{00873\ \mbox{\hyperlink{structos_event}{osEvent}}\ osMailGet\ (osMailQId\ queue\_id,\ uint32\_t\ millisec);}
+\DoxyCodeLine{00874\ }
+\DoxyCodeLine{00880\ osStatus\ osMailFree\ (osMailQId\ queue\_id,\ \textcolor{keywordtype}{void}\ *mail);}
+\DoxyCodeLine{00881\ }
+\DoxyCodeLine{00882\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ Mail\ Queues\ available}}
+\DoxyCodeLine{00883\ }
+\DoxyCodeLine{00884\ \textcolor{comment}{/***************************\ Additional\ specific\ APIs\ to\ Free\ RTOS\ ************/}}
+\DoxyCodeLine{00890\ \textcolor{keywordtype}{void}\ osSystickHandler(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00891\ }
+\DoxyCodeLine{00892\ \textcolor{preprocessor}{\#if\ (\ INCLUDE\_eTaskGetState\ ==\ 1\ )}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00898\ osThreadState\ osThreadGetState(osThreadId\ thread\_id);}
+\DoxyCodeLine{00899\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ INCLUDE\_eTaskGetState\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00900\ }
+\DoxyCodeLine{00901\ \textcolor{preprocessor}{\#if\ (\ INCLUDE\_eTaskGetState\ ==\ 1\ )}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00907\ }
+\DoxyCodeLine{00908\ osStatus\ osThreadIsSuspended(osThreadId\ thread\_id);}
+\DoxyCodeLine{00909\ }
+\DoxyCodeLine{00910\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ INCLUDE\_eTaskGetState\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00911\ }
+\DoxyCodeLine{00917\ osStatus\ osThreadSuspend\ (osThreadId\ thread\_id);}
+\DoxyCodeLine{00918\ }
+\DoxyCodeLine{00924\ osStatus\ osThreadResume\ (osThreadId\ thread\_id);}
+\DoxyCodeLine{00925\ }
+\DoxyCodeLine{00930\ osStatus\ osThreadSuspendAll\ (\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00931\ }
+\DoxyCodeLine{00936\ osStatus\ osThreadResumeAll\ (\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00937\ }
+\DoxyCodeLine{00946\ osStatus\ osDelayUntil\ (uint32\_t\ *PreviousWakeTime,\ uint32\_t\ millisec);}
+\DoxyCodeLine{00947\ }
+\DoxyCodeLine{00953\ osStatus\ osAbortDelay(osThreadId\ thread\_id);}
+\DoxyCodeLine{00954\ }
+\DoxyCodeLine{00962\ osStatus\ osThreadList\ (uint8\_t\ *buffer);}
+\DoxyCodeLine{00963\ }
+\DoxyCodeLine{00970\ \mbox{\hyperlink{structos_event}{osEvent}}\ osMessagePeek\ (osMessageQId\ queue\_id,\ uint32\_t\ millisec);}
+\DoxyCodeLine{00971\ }
+\DoxyCodeLine{00977\ uint32\_t\ osMessageWaiting(osMessageQId\ queue\_id);}
+\DoxyCodeLine{00978\ }
+\DoxyCodeLine{00984\ uint32\_t\ osMessageAvailableSpace(osMessageQId\ queue\_id);}
+\DoxyCodeLine{00985\ }
+\DoxyCodeLine{00991\ osStatus\ osMessageDelete\ (osMessageQId\ queue\_id);}
+\DoxyCodeLine{00992\ }
+\DoxyCodeLine{00998\ osMutexId\ osRecursiveMutexCreate\ (\textcolor{keyword}{const}\ osMutexDef\_t\ *mutex\_def);}
+\DoxyCodeLine{00999\ }
+\DoxyCodeLine{01005\ osStatus\ osRecursiveMutexRelease\ (osMutexId\ mutex\_id);}
+\DoxyCodeLine{01006\ }
+\DoxyCodeLine{01013\ osStatus\ osRecursiveMutexWait\ (osMutexId\ mutex\_id,\ uint32\_t\ millisec);}
+\DoxyCodeLine{01014\ }
+\DoxyCodeLine{01020\ uint32\_t\ osSemaphoreGetCount(osSemaphoreId\ semaphore\_id);}
+\DoxyCodeLine{01021\ }
+\DoxyCodeLine{01022\ \textcolor{preprocessor}{\#ifdef\ \ \_\_cplusplus}}
+\DoxyCodeLine{01023\ \}}
+\DoxyCodeLine{01024\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{01025\ }
+\DoxyCodeLine{01026\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ \_CMSIS\_OS\_H}}
+
+\end{DoxyCode}

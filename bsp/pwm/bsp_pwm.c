@@ -1,3 +1,19 @@
+/**
+ * @file bsp_pwm.c
+ * @brief PWM驱动
+ * @author TuxMonkey (nqx2004@gmail.com)
+ * @version 1.0
+ * @date 2025-07-08
+ * 
+ * @copyright Copyright (c) 2025  DLMU-C.ONE
+ * 
+ * @par 修改日志:
+ * <table>
+ * <tr><th>Date       <th>Version <th>Author  <th>Description
+ * <tr><td>2025-07-08 <td>1.0     <td>TuxMonkey     <td>内容
+ * </table>
+ */
+
 #include "bsp_pwm.h"
 #include "stdlib.h"
 #include "memory.h"
@@ -23,6 +39,13 @@ void HAL_TIM_PWM_PulseFinishedCallback(TIM_HandleTypeDef *htim)
         }
     }
 }
+
+/**
+ * @brief 注册一个PWM实例
+ *
+ * @param config PWM初始化配置
+ * @return PWMInstance* 返回注册的PWM实例指针
+ */
 
 PWMInstance *PWMRegister(PWM_Init_Config_s *config)
 {

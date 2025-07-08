@@ -1,0 +1,65 @@
+\doxysection{detect\+\_\+task.\+h}
+\hypertarget{detect__task_8h_source}{}\label{detect__task_8h_source}\index{C:/Users/ASUS/Desktop/dm-\/ctrlH7-\/balance-\/9025test/TasksInc/detect\_task.h@{C:/Users/ASUS/Desktop/dm-\/ctrlH7-\/balance-\/9025test/TasksInc/detect\_task.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00052\ \ \ }
+\DoxyCodeLine{00053\ \textcolor{preprocessor}{\#ifndef\ DETECT\_TASK\_H}}
+\DoxyCodeLine{00054\ \textcolor{preprocessor}{\#define\ DETECT\_TASK\_H}}
+\DoxyCodeLine{00055\ \textcolor{preprocessor}{\#include\ "{}struct\_typedef.h"{}}}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00058\ \textcolor{preprocessor}{\#define\ DETECT\_TASK\_INIT\_TIME\ 57}}
+\DoxyCodeLine{00059\ \textcolor{preprocessor}{\#define\ DETECT\_CONTROL\_TIME\ 10}}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00061\ \textcolor{comment}{//错误码以及对应设备顺序}}
+\DoxyCodeLine{00062\ \textcolor{keyword}{enum}\ errorList}
+\DoxyCodeLine{00063\ \{}
+\DoxyCodeLine{00064\ \ \ \ \ DBUS\_TOE\ =\ 0,}
+\DoxyCodeLine{00065\ \ \ \ \ CHASSIS\_MOTOR1\_TOE,}
+\DoxyCodeLine{00066\ \ \ \ \ CHASSIS\_MOTOR2\_TOE,}
+\DoxyCodeLine{00067\ \ \ \ \ CHASSIS\_MOTOR3\_TOE,}
+\DoxyCodeLine{00068\ \ \ \ \ CHASSIS\_MOTOR4\_TOE,}
+\DoxyCodeLine{00069\ \ \ \ \ YAW\_GIMBAL\_MOTOR\_TOE,}
+\DoxyCodeLine{00070\ \ \ \ \ PITCH\_GIMBAL\_MOTOR\_TOE,}
+\DoxyCodeLine{00071\ \ \ \ \ TRIGGER\_MOTOR\_TOE,}
+\DoxyCodeLine{00072\ \ \ \ \ BOARD\_GYRO\_TOE,}
+\DoxyCodeLine{00073\ \ \ \ \ BOARD\_ACCEL\_TOE,}
+\DoxyCodeLine{00074\ \ \ \ \ BOARD\_MAG\_TOE,}
+\DoxyCodeLine{00075\ \ \ \ \ REFEREE\_TOE,}
+\DoxyCodeLine{00076\ \ \ \ \ ERROR\_LIST\_LENGHT,}
+\DoxyCodeLine{00077\ \};}
+\DoxyCodeLine{00078\ }
+\DoxyCodeLine{00079\ \textcolor{keyword}{typedef}\ \_\_packed\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00080\ \{}
+\DoxyCodeLine{00081\ \ \ \ \ uint32\_t\ new\_time;}
+\DoxyCodeLine{00082\ \ \ \ \ uint32\_t\ last\_time;}
+\DoxyCodeLine{00083\ \ \ \ \ uint32\_t\ lost\_time;}
+\DoxyCodeLine{00084\ \ \ \ \ uint32\_t\ work\_time;}
+\DoxyCodeLine{00085\ \ \ \ \ uint16\_t\ set\_offline\_time\ :\ 12;}
+\DoxyCodeLine{00086\ \ \ \ \ uint16\_t\ set\_online\_time\ :\ 12;}
+\DoxyCodeLine{00087\ \ \ \ \ uint8\_t\ enable\ :\ 1;}
+\DoxyCodeLine{00088\ \ \ \ \ uint8\_t\ priority\ :\ 4;}
+\DoxyCodeLine{00089\ \ \ \ \ uint8\_t\ error\_exist\ :\ 1;}
+\DoxyCodeLine{00090\ \ \ \ \ uint8\_t\ is\_lost\ :\ 1;}
+\DoxyCodeLine{00091\ \ \ \ \ uint8\_t\ data\_is\_error\ :\ 1;}
+\DoxyCodeLine{00092\ }
+\DoxyCodeLine{00093\ \ \ \ \ fp32\ frequency;}
+\DoxyCodeLine{00094\ \ \ \ \ bool\_t\ (*data\_is\_error\_fun)(void);}
+\DoxyCodeLine{00095\ \ \ \ \ void\ (*solve\_lost\_fun)(void);}
+\DoxyCodeLine{00096\ \ \ \ \ void\ (*solve\_data\_error\_fun)(void);}
+\DoxyCodeLine{00097\ \}\ error\_t;}
+\DoxyCodeLine{00098\ }
+\DoxyCodeLine{00099\ }
+\DoxyCodeLine{00110\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{void}\ detect\_task(\textcolor{keywordtype}{void}\ \textcolor{keyword}{const}\ *pvParameters);}
+\DoxyCodeLine{00111\ }
+\DoxyCodeLine{00122\ \textcolor{keyword}{extern}\ bool\_t\ toe\_is\_error(uint8\_t\ err);}
+\DoxyCodeLine{00123\ }
+\DoxyCodeLine{00134\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{void}\ detect\_hook(uint8\_t\ toe);}
+\DoxyCodeLine{00135\ }
+\DoxyCodeLine{00141\ }
+\DoxyCodeLine{00147\ \textcolor{keyword}{extern}\ \textcolor{keyword}{const}\ error\_t\ *get\_error\_list\_point(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00148\ }
+\DoxyCodeLine{00149\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

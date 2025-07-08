@@ -1,0 +1,299 @@
+\doxysection{support\+\_\+functions.\+h}
+\hypertarget{support__functions_8h_source}{}\label{support__functions_8h_source}\index{C:/Users/ASUS/Desktop/dm-\/ctrlH7-\/balance-\/9025test/Middlewares/ST/ARM/DSP/Include/dsp/support\_functions.h@{C:/Users/ASUS/Desktop/dm-\/ctrlH7-\/balance-\/9025test/Middlewares/ST/ARM/DSP/Include/dsp/support\_functions.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/******************************************************************************}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ *\ @file\ \ \ \ \ support\_functions.h}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ *\ @brief\ \ \ \ Public\ header\ file\ for\ CMSIS\ DSP\ Library}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ *\ @version\ \ V1.10.1}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ *\ @date\ \ \ \ \ 18\ August\ 2022}}
+\DoxyCodeLine{00006\ \textcolor{comment}{\ *\ Target\ Processor:\ Cortex-\/M\ and\ Cortex-\/A\ cores}}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ ******************************************************************************/}}
+\DoxyCodeLine{00008\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00009\ \textcolor{comment}{\ *\ Copyright\ (c)\ 2010-\/2020\ Arm\ Limited\ or\ its\ affiliates.\ All\ rights\ reserved.}}
+\DoxyCodeLine{00010\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00011\ \textcolor{comment}{\ *\ SPDX-\/License-\/Identifier:\ Apache-\/2.0}}
+\DoxyCodeLine{00012\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ *\ Licensed\ under\ the\ Apache\ License,\ Version\ 2.0\ (the\ License);\ you\ may}}
+\DoxyCodeLine{00014\ \textcolor{comment}{\ *\ not\ use\ this\ file\ except\ in\ compliance\ with\ the\ License.}}
+\DoxyCodeLine{00015\ \textcolor{comment}{\ *\ You\ may\ obtain\ a\ copy\ of\ the\ License\ at}}
+\DoxyCodeLine{00016\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00017\ \textcolor{comment}{\ *\ www.apache.org/licenses/LICENSE-\/2.0}}
+\DoxyCodeLine{00018\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00019\ \textcolor{comment}{\ *\ Unless\ required\ by\ applicable\ law\ or\ agreed\ to\ in\ writing,\ software}}
+\DoxyCodeLine{00020\ \textcolor{comment}{\ *\ distributed\ under\ the\ License\ is\ distributed\ on\ an\ AS\ IS\ BASIS,\ WITHOUT}}
+\DoxyCodeLine{00021\ \textcolor{comment}{\ *\ WARRANTIES\ OR\ CONDITIONS\ OF\ ANY\ KIND,\ either\ express\ or\ implied.}}
+\DoxyCodeLine{00022\ \textcolor{comment}{\ *\ See\ the\ License\ for\ the\ specific\ language\ governing\ permissions\ and}}
+\DoxyCodeLine{00023\ \textcolor{comment}{\ *\ limitations\ under\ the\ License.}}
+\DoxyCodeLine{00024\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \ }
+\DoxyCodeLine{00027\ \textcolor{preprocessor}{\#ifndef\ \_SUPPORT\_FUNCTIONS\_H\_}}
+\DoxyCodeLine{00028\ \textcolor{preprocessor}{\#define\ \_SUPPORT\_FUNCTIONS\_H\_}}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \textcolor{preprocessor}{\#include\ "{}arm\_math\_types.h"{}}}
+\DoxyCodeLine{00031\ \textcolor{preprocessor}{\#include\ "{}arm\_math\_memory.h"{}}}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \textcolor{preprocessor}{\#include\ "{}dsp/none.h"{}}}
+\DoxyCodeLine{00034\ \textcolor{preprocessor}{\#include\ "{}dsp/utils.h"{}}}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \textcolor{preprocessor}{\#ifdef\ \ \ \_\_cplusplus}}
+\DoxyCodeLine{00037\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}}
+\DoxyCodeLine{00038\ \{}
+\DoxyCodeLine{00039\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00052\ \ \ \textcolor{keywordtype}{void}\ arm\_f64\_to\_float(}
+\DoxyCodeLine{00053\ \ \ \textcolor{keyword}{const}\ float64\_t\ *\ pSrc,}
+\DoxyCodeLine{00054\ \ \ \ \ \ \ \ \ float32\_t\ *\ pDst,}
+\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ uint32\_t\ blockSize);}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00063\ \ \ \textcolor{keywordtype}{void}\ arm\_f64\_to\_q31(}
+\DoxyCodeLine{00064\ \ \ \textcolor{keyword}{const}\ float64\_t\ *\ pSrc,}
+\DoxyCodeLine{00065\ \ \ \ \ \ \ \ \ q31\_t\ *\ pDst,}
+\DoxyCodeLine{00066\ \ \ \ \ \ \ \ \ uint32\_t\ blockSize);}
+\DoxyCodeLine{00067\ }
+\DoxyCodeLine{00074\ \ \ \textcolor{keywordtype}{void}\ arm\_f64\_to\_q15(}
+\DoxyCodeLine{00075\ \ \ \textcolor{keyword}{const}\ float64\_t\ *\ pSrc,}
+\DoxyCodeLine{00076\ \ \ \ \ \ \ \ \ q15\_t\ *\ pDst,}
+\DoxyCodeLine{00077\ \ \ \ \ \ \ \ \ uint32\_t\ blockSize);}
+\DoxyCodeLine{00078\ }
+\DoxyCodeLine{00085\ \ \ \textcolor{keywordtype}{void}\ arm\_f64\_to\_q7(}
+\DoxyCodeLine{00086\ \ \ \textcolor{keyword}{const}\ float64\_t\ *\ pSrc,}
+\DoxyCodeLine{00087\ \ \ \ \ \ \ \ \ q7\_t\ *\ pDst,}
+\DoxyCodeLine{00088\ \ \ \ \ \ \ \ \ uint32\_t\ blockSize);}
+\DoxyCodeLine{00089\ }
+\DoxyCodeLine{00090\ }
+\DoxyCodeLine{00091\ }
+\DoxyCodeLine{00098\ \ \ \textcolor{keywordtype}{void}\ arm\_float\_to\_f64(}
+\DoxyCodeLine{00099\ \ \ \textcolor{keyword}{const}\ float32\_t\ *\ pSrc,}
+\DoxyCodeLine{00100\ \ \ \ \ \ \ \ \ float64\_t\ *\ pDst,}
+\DoxyCodeLine{00101\ \ \ \ \ \ \ \ \ uint32\_t\ blockSize);}
+\DoxyCodeLine{00102\ }
+\DoxyCodeLine{00109\ \ \ \textcolor{keywordtype}{void}\ arm\_float\_to\_q31(}
+\DoxyCodeLine{00110\ \ \ \textcolor{keyword}{const}\ float32\_t\ *\ pSrc,}
+\DoxyCodeLine{00111\ \ \ \ \ \ \ \ \ q31\_t\ *\ pDst,}
+\DoxyCodeLine{00112\ \ \ \ \ \ \ \ \ uint32\_t\ blockSize);}
+\DoxyCodeLine{00113\ }
+\DoxyCodeLine{00114\ }
+\DoxyCodeLine{00121\ \ \ \textcolor{keywordtype}{void}\ arm\_float\_to\_q15(}
+\DoxyCodeLine{00122\ \ \ \textcolor{keyword}{const}\ float32\_t\ *\ pSrc,}
+\DoxyCodeLine{00123\ \ \ \ \ \ \ \ \ q15\_t\ *\ pDst,}
+\DoxyCodeLine{00124\ \ \ \ \ \ \ \ \ uint32\_t\ blockSize);}
+\DoxyCodeLine{00125\ }
+\DoxyCodeLine{00126\ }
+\DoxyCodeLine{00133\ \ \ \textcolor{keywordtype}{void}\ arm\_float\_to\_q7(}
+\DoxyCodeLine{00134\ \ \ \textcolor{keyword}{const}\ float32\_t\ *\ pSrc,}
+\DoxyCodeLine{00135\ \ \ \ \ \ \ \ \ q7\_t\ *\ pDst,}
+\DoxyCodeLine{00136\ \ \ \ \ \ \ \ \ uint32\_t\ blockSize);}
+\DoxyCodeLine{00137\ }
+\DoxyCodeLine{00144\ \textcolor{keywordtype}{void}\ arm\_q31\_to\_f64(}
+\DoxyCodeLine{00145\ \textcolor{keyword}{const}\ q31\_t\ *\ pSrc,}
+\DoxyCodeLine{00146\ \ \ \ \ \ \ float64\_t\ *\ pDst,}
+\DoxyCodeLine{00147\ \ \ \ \ \ \ uint32\_t\ blockSize);}
+\DoxyCodeLine{00148\ }
+\DoxyCodeLine{00155\ \ \ \textcolor{keywordtype}{void}\ arm\_q31\_to\_float(}
+\DoxyCodeLine{00156\ \ \ \textcolor{keyword}{const}\ q31\_t\ *\ pSrc,}
+\DoxyCodeLine{00157\ \ \ \ \ \ \ \ \ float32\_t\ *\ pDst,}
+\DoxyCodeLine{00158\ \ \ \ \ \ \ \ \ uint32\_t\ blockSize);}
+\DoxyCodeLine{00159\ }
+\DoxyCodeLine{00160\ }
+\DoxyCodeLine{00167\ \ \ \textcolor{keywordtype}{void}\ arm\_q31\_to\_q15(}
+\DoxyCodeLine{00168\ \ \ \textcolor{keyword}{const}\ q31\_t\ *\ pSrc,}
+\DoxyCodeLine{00169\ \ \ \ \ \ \ \ \ q15\_t\ *\ pDst,}
+\DoxyCodeLine{00170\ \ \ \ \ \ \ \ \ uint32\_t\ blockSize);}
+\DoxyCodeLine{00171\ }
+\DoxyCodeLine{00172\ }
+\DoxyCodeLine{00179\ \ \ \textcolor{keywordtype}{void}\ arm\_q31\_to\_q7(}
+\DoxyCodeLine{00180\ \ \ \textcolor{keyword}{const}\ q31\_t\ *\ pSrc,}
+\DoxyCodeLine{00181\ \ \ \ \ \ \ \ \ q7\_t\ *\ pDst,}
+\DoxyCodeLine{00182\ \ \ \ \ \ \ \ \ uint32\_t\ blockSize);}
+\DoxyCodeLine{00183\ }
+\DoxyCodeLine{00190\ \textcolor{keywordtype}{void}\ arm\_q15\_to\_f64(}
+\DoxyCodeLine{00191\ \textcolor{keyword}{const}\ q15\_t\ *\ pSrc,}
+\DoxyCodeLine{00192\ \ \ \ \ \ \ float64\_t\ *\ pDst,}
+\DoxyCodeLine{00193\ \ \ \ \ \ \ uint32\_t\ blockSize);}
+\DoxyCodeLine{00194\ }
+\DoxyCodeLine{00201\ \ \ \textcolor{keywordtype}{void}\ arm\_q15\_to\_float(}
+\DoxyCodeLine{00202\ \ \ \textcolor{keyword}{const}\ q15\_t\ *\ pSrc,}
+\DoxyCodeLine{00203\ \ \ \ \ \ \ \ \ float32\_t\ *\ pDst,}
+\DoxyCodeLine{00204\ \ \ \ \ \ \ \ \ uint32\_t\ blockSize);}
+\DoxyCodeLine{00205\ }
+\DoxyCodeLine{00206\ }
+\DoxyCodeLine{00213\ \ \ \textcolor{keywordtype}{void}\ arm\_q15\_to\_q31(}
+\DoxyCodeLine{00214\ \ \ \textcolor{keyword}{const}\ q15\_t\ *\ pSrc,}
+\DoxyCodeLine{00215\ \ \ \ \ \ \ \ \ q31\_t\ *\ pDst,}
+\DoxyCodeLine{00216\ \ \ \ \ \ \ \ \ uint32\_t\ blockSize);}
+\DoxyCodeLine{00217\ }
+\DoxyCodeLine{00218\ }
+\DoxyCodeLine{00225\ \ \ \textcolor{keywordtype}{void}\ arm\_q15\_to\_q7(}
+\DoxyCodeLine{00226\ \ \ \textcolor{keyword}{const}\ q15\_t\ *\ pSrc,}
+\DoxyCodeLine{00227\ \ \ \ \ \ \ \ \ q7\_t\ *\ pDst,}
+\DoxyCodeLine{00228\ \ \ \ \ \ \ \ \ uint32\_t\ blockSize);}
+\DoxyCodeLine{00229\ }
+\DoxyCodeLine{00236\ \textcolor{keywordtype}{void}\ arm\_q7\_to\_f64(}
+\DoxyCodeLine{00237\ \textcolor{keyword}{const}\ q7\_t\ *\ pSrc,}
+\DoxyCodeLine{00238\ \ \ \ \ \ \ float64\_t\ *\ pDst,}
+\DoxyCodeLine{00239\ \ \ \ \ \ \ uint32\_t\ blockSize);}
+\DoxyCodeLine{00240\ }
+\DoxyCodeLine{00247\ \ \ \textcolor{keywordtype}{void}\ arm\_q7\_to\_float(}
+\DoxyCodeLine{00248\ \ \ \textcolor{keyword}{const}\ q7\_t\ *\ pSrc,}
+\DoxyCodeLine{00249\ \ \ \ \ \ \ \ \ float32\_t\ *\ pDst,}
+\DoxyCodeLine{00250\ \ \ \ \ \ \ \ \ uint32\_t\ blockSize);}
+\DoxyCodeLine{00251\ }
+\DoxyCodeLine{00252\ }
+\DoxyCodeLine{00259\ \ \ \textcolor{keywordtype}{void}\ arm\_q7\_to\_q31(}
+\DoxyCodeLine{00260\ \ \ \textcolor{keyword}{const}\ q7\_t\ *\ pSrc,}
+\DoxyCodeLine{00261\ \ \ \ \ \ \ \ \ q31\_t\ *\ pDst,}
+\DoxyCodeLine{00262\ \ \ \ \ \ \ \ \ uint32\_t\ blockSize);}
+\DoxyCodeLine{00263\ }
+\DoxyCodeLine{00264\ }
+\DoxyCodeLine{00271\ \ \ \textcolor{keywordtype}{void}\ arm\_q7\_to\_q15(}
+\DoxyCodeLine{00272\ \ \ \textcolor{keyword}{const}\ q7\_t\ *\ pSrc,}
+\DoxyCodeLine{00273\ \ \ \ \ \ \ \ \ q15\_t\ *\ pDst,}
+\DoxyCodeLine{00274\ \ \ \ \ \ \ \ \ uint32\_t\ blockSize);}
+\DoxyCodeLine{00275\ }
+\DoxyCodeLine{00276\ }
+\DoxyCodeLine{00277\ }
+\DoxyCodeLine{00278\ }
+\DoxyCodeLine{00279\ \ \ }
+\DoxyCodeLine{00283\ \ \ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00284\ \ \ \{}
+\DoxyCodeLine{00285\ \ \ \ \ ARM\_SORT\_BITONIC\ \ \ =\ 0,}
+\DoxyCodeLine{00287\ \ \ \ \ ARM\_SORT\_BUBBLE\ \ \ \ =\ 1,}
+\DoxyCodeLine{00289\ \ \ \ \ ARM\_SORT\_HEAP\ \ \ \ \ \ =\ 2,}
+\DoxyCodeLine{00291\ \ \ \ \ ARM\_SORT\_INSERTION\ =\ 3,}
+\DoxyCodeLine{00293\ \ \ \ \ ARM\_SORT\_QUICK\ \ \ \ \ =\ 4,}
+\DoxyCodeLine{00295\ \ \ \ \ ARM\_SORT\_SELECTION\ =\ 5}
+\DoxyCodeLine{00297\ \ \ \}\ arm\_sort\_alg;}
+\DoxyCodeLine{00298\ }
+\DoxyCodeLine{00302\ \ \ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00303\ \ \ \{}
+\DoxyCodeLine{00304\ \ \ \ \ ARM\_SORT\_DESCENDING\ =\ 0,}
+\DoxyCodeLine{00306\ \ \ \ \ ARM\_SORT\_ASCENDING\ =\ 1}
+\DoxyCodeLine{00308\ \ \ \}\ arm\_sort\_dir;}
+\DoxyCodeLine{00309\ }
+\DoxyCodeLine{00313\ \ \ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ \ \ \ \ \ \ \ \ \ \ \ }}
+\DoxyCodeLine{00314\ \ \ \{}
+\DoxyCodeLine{00315\ \ \ \ \ arm\_sort\_alg\ alg;\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00316\ \ \ \ \ arm\_sort\_dir\ dir;\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00317\ \ \ \}\ \mbox{\hyperlink{structarm__sort__instance__f32}{arm\_sort\_instance\_f32}};\ \ }
+\DoxyCodeLine{00318\ }
+\DoxyCodeLine{00325\ \ \ \textcolor{keywordtype}{void}\ arm\_sort\_f32(}
+\DoxyCodeLine{00326\ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{structarm__sort__instance__f32}{arm\_sort\_instance\_f32}}\ *\ S,\ }
+\DoxyCodeLine{00327\ \ \ \ \ \ \ \ \ \ \ float32\_t\ *\ pSrc,\ }
+\DoxyCodeLine{00328\ \ \ \ \ \ \ \ \ \ \ float32\_t\ *\ pDst,\ }
+\DoxyCodeLine{00329\ \ \ \ \ \ \ \ \ \ \ uint32\_t\ blockSize);}
+\DoxyCodeLine{00330\ }
+\DoxyCodeLine{00336\ \ \ \textcolor{keywordtype}{void}\ arm\_sort\_init\_f32(}
+\DoxyCodeLine{00337\ \ \ \ \ \mbox{\hyperlink{structarm__sort__instance__f32}{arm\_sort\_instance\_f32}}\ *\ S,\ }
+\DoxyCodeLine{00338\ \ \ \ \ arm\_sort\_alg\ alg,\ }
+\DoxyCodeLine{00339\ \ \ \ \ arm\_sort\_dir\ dir);\ }
+\DoxyCodeLine{00340\ }
+\DoxyCodeLine{00344\ \ \ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ \ \ \ \ \ \ \ \ \ \ \ }}
+\DoxyCodeLine{00345\ \ \ \{}
+\DoxyCodeLine{00346\ \ \ \ \ arm\_sort\_dir\ dir;\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00347\ \ \ \ \ float32\_t\ *\ buffer;\ \ \ \ \ \ }
+\DoxyCodeLine{00348\ \ \ \}\ \mbox{\hyperlink{structarm__merge__sort__instance__f32}{arm\_merge\_sort\_instance\_f32}};\ \ }
+\DoxyCodeLine{00349\ }
+\DoxyCodeLine{00356\ \ \ \textcolor{keywordtype}{void}\ arm\_merge\_sort\_f32(}
+\DoxyCodeLine{00357\ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{structarm__merge__sort__instance__f32}{arm\_merge\_sort\_instance\_f32}}\ *\ S,}
+\DoxyCodeLine{00358\ \ \ \ \ \ \ \ \ \ \ float32\_t\ *pSrc,}
+\DoxyCodeLine{00359\ \ \ \ \ \ \ \ \ \ \ float32\_t\ *pDst,}
+\DoxyCodeLine{00360\ \ \ \ \ \ \ \ \ \ \ uint32\_t\ blockSize);}
+\DoxyCodeLine{00361\ }
+\DoxyCodeLine{00367\ \ \ \textcolor{keywordtype}{void}\ arm\_merge\_sort\_init\_f32(}
+\DoxyCodeLine{00368\ \ \ \ \ \mbox{\hyperlink{structarm__merge__sort__instance__f32}{arm\_merge\_sort\_instance\_f32}}\ *\ S,}
+\DoxyCodeLine{00369\ \ \ \ \ arm\_sort\_dir\ dir,}
+\DoxyCodeLine{00370\ \ \ \ \ float32\_t\ *\ buffer);}
+\DoxyCodeLine{00371\ }
+\DoxyCodeLine{00372\ \ }
+\DoxyCodeLine{00373\ \ }
+\DoxyCodeLine{00380\ \ \ \textcolor{keywordtype}{void}\ arm\_copy\_f32(}
+\DoxyCodeLine{00381\ \ \ \textcolor{keyword}{const}\ float32\_t\ *\ pSrc,}
+\DoxyCodeLine{00382\ \ \ \ \ \ \ \ \ float32\_t\ *\ pDst,}
+\DoxyCodeLine{00383\ \ \ \ \ \ \ \ \ uint32\_t\ blockSize);}
+\DoxyCodeLine{00384\ }
+\DoxyCodeLine{00385\ \ }
+\DoxyCodeLine{00386\ \ }
+\DoxyCodeLine{00393\ \ \ \textcolor{keywordtype}{void}\ arm\_copy\_f64(}
+\DoxyCodeLine{00394\ \ \ \textcolor{keyword}{const}\ float64\_t\ *\ pSrc,}
+\DoxyCodeLine{00395\ \ \ \ \ \ \ \ \ float64\_t\ *\ pDst,}
+\DoxyCodeLine{00396\ \ \ \ \ \ \ \ \ uint32\_t\ blockSize);}
+\DoxyCodeLine{00397\ }
+\DoxyCodeLine{00398\ }
+\DoxyCodeLine{00399\ }
+\DoxyCodeLine{00406\ \ \ \textcolor{keywordtype}{void}\ arm\_copy\_q7(}
+\DoxyCodeLine{00407\ \ \ \textcolor{keyword}{const}\ q7\_t\ *\ pSrc,}
+\DoxyCodeLine{00408\ \ \ \ \ \ \ \ \ q7\_t\ *\ pDst,}
+\DoxyCodeLine{00409\ \ \ \ \ \ \ \ \ uint32\_t\ blockSize);}
+\DoxyCodeLine{00410\ }
+\DoxyCodeLine{00411\ }
+\DoxyCodeLine{00418\ \ \ \textcolor{keywordtype}{void}\ arm\_copy\_q15(}
+\DoxyCodeLine{00419\ \ \ \textcolor{keyword}{const}\ q15\_t\ *\ pSrc,}
+\DoxyCodeLine{00420\ \ \ \ \ \ \ \ \ q15\_t\ *\ pDst,}
+\DoxyCodeLine{00421\ \ \ \ \ \ \ \ \ uint32\_t\ blockSize);}
+\DoxyCodeLine{00422\ }
+\DoxyCodeLine{00423\ }
+\DoxyCodeLine{00430\ \ \ \textcolor{keywordtype}{void}\ arm\_copy\_q31(}
+\DoxyCodeLine{00431\ \ \ \textcolor{keyword}{const}\ q31\_t\ *\ pSrc,}
+\DoxyCodeLine{00432\ \ \ \ \ \ \ \ \ q31\_t\ *\ pDst,}
+\DoxyCodeLine{00433\ \ \ \ \ \ \ \ \ uint32\_t\ blockSize);}
+\DoxyCodeLine{00434\ }
+\DoxyCodeLine{00435\ }
+\DoxyCodeLine{00442\ \ \ \textcolor{keywordtype}{void}\ arm\_fill\_f32(}
+\DoxyCodeLine{00443\ \ \ \ \ \ \ \ \ float32\_t\ value,}
+\DoxyCodeLine{00444\ \ \ \ \ \ \ \ \ float32\_t\ *\ pDst,}
+\DoxyCodeLine{00445\ \ \ \ \ \ \ \ \ uint32\_t\ blockSize);}
+\DoxyCodeLine{00446\ }
+\DoxyCodeLine{00447\ }
+\DoxyCodeLine{00454\ \ \ \textcolor{keywordtype}{void}\ arm\_fill\_f64(}
+\DoxyCodeLine{00455\ \ \ \ \ \ \ \ \ float64\_t\ value,}
+\DoxyCodeLine{00456\ \ \ \ \ \ \ \ \ float64\_t\ *\ pDst,}
+\DoxyCodeLine{00457\ \ \ \ \ \ \ \ \ uint32\_t\ blockSize);}
+\DoxyCodeLine{00458\ }
+\DoxyCodeLine{00459\ }
+\DoxyCodeLine{00466\ \ \ \textcolor{keywordtype}{void}\ arm\_fill\_q7(}
+\DoxyCodeLine{00467\ \ \ \ \ \ \ \ \ q7\_t\ value,}
+\DoxyCodeLine{00468\ \ \ \ \ \ \ \ \ q7\_t\ *\ pDst,}
+\DoxyCodeLine{00469\ \ \ \ \ \ \ \ \ uint32\_t\ blockSize);}
+\DoxyCodeLine{00470\ }
+\DoxyCodeLine{00471\ }
+\DoxyCodeLine{00478\ \ \ \textcolor{keywordtype}{void}\ arm\_fill\_q15(}
+\DoxyCodeLine{00479\ \ \ \ \ \ \ \ \ q15\_t\ value,}
+\DoxyCodeLine{00480\ \ \ \ \ \ \ \ \ q15\_t\ *\ pDst,}
+\DoxyCodeLine{00481\ \ \ \ \ \ \ \ \ uint32\_t\ blockSize);}
+\DoxyCodeLine{00482\ }
+\DoxyCodeLine{00483\ }
+\DoxyCodeLine{00490\ \ \ \textcolor{keywordtype}{void}\ arm\_fill\_q31(}
+\DoxyCodeLine{00491\ \ \ \ \ \ \ \ \ q31\_t\ value,}
+\DoxyCodeLine{00492\ \ \ \ \ \ \ \ \ q31\_t\ *\ pDst,}
+\DoxyCodeLine{00493\ \ \ \ \ \ \ \ \ uint32\_t\ blockSize);}
+\DoxyCodeLine{00494\ }
+\DoxyCodeLine{00495\ }
+\DoxyCodeLine{00496\ }
+\DoxyCodeLine{00497\ }
+\DoxyCodeLine{00498\ }
+\DoxyCodeLine{00499\ }
+\DoxyCodeLine{00500\ }
+\DoxyCodeLine{00511\ float32\_t\ arm\_weighted\_sum\_f32(\textcolor{keyword}{const}\ float32\_t\ *in}
+\DoxyCodeLine{00512\ \ \ ,\ \textcolor{keyword}{const}\ float32\_t\ *weigths}
+\DoxyCodeLine{00513\ \ \ ,\ uint32\_t\ blockSize);}
+\DoxyCodeLine{00514\ }
+\DoxyCodeLine{00515\ }
+\DoxyCodeLine{00528\ \textcolor{keywordtype}{void}\ arm\_barycenter\_f32(\textcolor{keyword}{const}\ float32\_t\ *in}
+\DoxyCodeLine{00529\ \ \ ,\ \textcolor{keyword}{const}\ float32\_t\ *weights}
+\DoxyCodeLine{00530\ \ \ ,\ float32\_t\ *out}
+\DoxyCodeLine{00531\ \ \ ,\ uint32\_t\ nbVectors}
+\DoxyCodeLine{00532\ \ \ ,\ uint32\_t\ vecDim);}
+\DoxyCodeLine{00533\ }
+\DoxyCodeLine{00534\ }
+\DoxyCodeLine{00535\ }
+\DoxyCodeLine{00536\ \textcolor{preprocessor}{\#ifdef\ \ \ \_\_cplusplus}}
+\DoxyCodeLine{00537\ \}}
+\DoxyCodeLine{00538\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00539\ }
+\DoxyCodeLine{00540\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ ifndef\ \_SUPPORT\_FUNCTIONS\_H\_\ */}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

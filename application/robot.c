@@ -1,3 +1,19 @@
+/**
+ * @file robot.c
+ * @brief 
+ * @author TuxMonkey (nqx2004@gmail.com)
+ * @version 1.0
+ * @date 2025-07-08
+ * 
+ * @copyright Copyright (c) 2025  DLMU-C.ONE
+ * 
+ * @par 修改日志:
+ * <table>
+ * <tr><th>Date       <th>Version <th>Author  <th>Description
+ * <tr><td>2025-07-08 <td>1.0     <td>TuxMonkey     <td>内容
+ * </table>
+ */
+
 #include "bsp_init.h"
 #include "robot.h"
 // #include "robot_def.h"
@@ -19,6 +35,14 @@
 // #include "robot_cmd.h"
 // #endif
 
+/**
+ * @brief 机器人初始化函数
+ * 
+ * @note 该函数在系统启动时调用,用于初始化机器人各个模块
+ * 
+ * @attention 请不要在初始化过程中使用中断和延时函数！
+ * 若必须,则只允许使用DWT_Delay()
+ */
 
 void RobotInit()
 {  

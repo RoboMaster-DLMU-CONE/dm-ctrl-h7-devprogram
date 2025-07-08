@@ -1,0 +1,24 @@
+\doxysection{bsp\+\_\+init.\+h}
+\hypertarget{bsp__init_8h_source}{}\label{bsp__init_8h_source}\index{C:/Users/ASUS/Desktop/dm-\/ctrlH7-\/balance-\/9025test/bsp/bsp\_init.h@{C:/Users/ASUS/Desktop/dm-\/ctrlH7-\/balance-\/9025test/bsp/bsp\_init.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ BSP\_INIT\_h}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ BSP\_INIT\_h}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}bsp\_init.h"{}}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}bsp\_log.h"{}}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{bsp__dwt_8h}{bsp\_dwt.h}}"{}}}
+\DoxyCodeLine{00007\ \textcolor{comment}{//\ \#include\ "{}bsp\_usb.h"{}}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00015\ \textcolor{comment}{//\ }}
+\DoxyCodeLine{00016\ \textcolor{keywordtype}{void}\ BSPInit()}
+\DoxyCodeLine{00017\ \{}
+\DoxyCodeLine{00018\ \ \ \ \ \mbox{\hyperlink{bsp__dwt_8c_a80bda377ca5cef73b03e7211b1fa18b9}{DWT\_Init}}(480);\textcolor{comment}{//修改这里以适配喵板cpufreq}}
+\DoxyCodeLine{00019\ \ \ \ \ BSPLogInit();}
+\DoxyCodeLine{00020\ \}}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ !BSP\_INIT\_h}}
+\DoxyCodeLine{00024\ }
+
+\end{DoxyCode}
