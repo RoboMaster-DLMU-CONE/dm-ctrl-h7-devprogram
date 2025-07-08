@@ -1,0 +1,336 @@
+\doxysection{SEGGER\+\_\+\+SYSVIEW\+\_\+\+Free\+RTOS.\+h}
+\hypertarget{_s_e_g_g_e_r___s_y_s_v_i_e_w___free_r_t_o_s_8h_source}{}\label{_s_e_g_g_e_r___s_y_s_v_i_e_w___free_r_t_o_s_8h_source}\index{C:/Users/ASUS/Desktop/dm-\/ctrlH7-\/balance-\/9025test/Middlewares/Third\_Party/SEGGER/OS/SEGGER\_SYSVIEW\_FreeRTOS.h@{C:/Users/ASUS/Desktop/dm-\/ctrlH7-\/balance-\/9025test/Middlewares/Third\_Party/SEGGER/OS/SEGGER\_SYSVIEW\_FreeRTOS.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*********************************************************************}}
+\DoxyCodeLine{00002\ \textcolor{comment}{*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SEGGER\ Microcontroller\ GmbH\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00003\ \textcolor{comment}{*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ The\ Embedded\ Experts\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00004\ \textcolor{comment}{**********************************************************************}}
+\DoxyCodeLine{00005\ \textcolor{comment}{*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00006\ \textcolor{comment}{*\ \ \ \ \ \ \ \ \ \ \ \ (c)\ 1995\ -\/\ 2019\ SEGGER\ Microcontroller\ GmbH\ \ \ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00007\ \textcolor{comment}{*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00008\ \textcolor{comment}{*\ \ \ \ \ \ \ www.segger.com\ \ \ \ \ Support:\ support@segger.com\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00009\ \textcolor{comment}{*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00010\ \textcolor{comment}{**********************************************************************}}
+\DoxyCodeLine{00011\ \textcolor{comment}{*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00012\ \textcolor{comment}{*\ \ \ \ \ \ \ SEGGER\ SystemView\ *\ Real-\/time\ application\ analysis\ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00013\ \textcolor{comment}{*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00014\ \textcolor{comment}{**********************************************************************}}
+\DoxyCodeLine{00015\ \textcolor{comment}{*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00016\ \textcolor{comment}{*\ All\ rights\ reserved.\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00017\ \textcolor{comment}{*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00018\ \textcolor{comment}{*\ SEGGER\ strongly\ recommends\ to\ not\ make\ any\ changes\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00019\ \textcolor{comment}{*\ to\ or\ modify\ the\ source\ code\ of\ this\ software\ in\ order\ to\ stay\ \ \ \ \ *}}
+\DoxyCodeLine{00020\ \textcolor{comment}{*\ compatible\ with\ the\ SystemView\ and\ RTT\ protocol,\ and\ J-\/Link.\ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00021\ \textcolor{comment}{*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00022\ \textcolor{comment}{*\ Redistribution\ and\ use\ in\ source\ and\ binary\ forms,\ with\ or\ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00023\ \textcolor{comment}{*\ without\ modification,\ are\ permitted\ provided\ that\ the\ following\ \ \ \ *}}
+\DoxyCodeLine{00024\ \textcolor{comment}{*\ condition\ is\ met:\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00025\ \textcolor{comment}{*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00026\ \textcolor{comment}{*\ o\ Redistributions\ of\ source\ code\ must\ retain\ the\ above\ copyright\ \ \ *}}
+\DoxyCodeLine{00027\ \textcolor{comment}{*\ \ \ notice,\ this\ condition\ and\ the\ following\ disclaimer.\ \ \ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00028\ \textcolor{comment}{*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00029\ \textcolor{comment}{*\ THIS\ SOFTWARE\ IS\ PROVIDED\ BY\ THE\ COPYRIGHT\ HOLDERS\ AND\ \ \ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00030\ \textcolor{comment}{*\ CONTRIBUTORS\ "{}AS\ IS"{}\ AND\ ANY\ EXPRESS\ OR\ IMPLIED\ WARRANTIES,\ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00031\ \textcolor{comment}{*\ INCLUDING,\ BUT\ NOT\ LIMITED\ TO,\ THE\ IMPLIED\ WARRANTIES\ OF\ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00032\ \textcolor{comment}{*\ MERCHANTABILITY\ AND\ FITNESS\ FOR\ A\ PARTICULAR\ PURPOSE\ ARE\ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00033\ \textcolor{comment}{*\ DISCLAIMED.\ IN\ NO\ EVENT\ SHALL\ SEGGER\ Microcontroller\ BE\ LIABLE\ FOR\ *}}
+\DoxyCodeLine{00034\ \textcolor{comment}{*\ ANY\ DIRECT,\ INDIRECT,\ INCIDENTAL,\ SPECIAL,\ EXEMPLARY,\ OR\ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00035\ \textcolor{comment}{*\ CONSEQUENTIAL\ DAMAGES\ (INCLUDING,\ BUT\ NOT\ LIMITED\ TO,\ PROCUREMENT\ \ *}}
+\DoxyCodeLine{00036\ \textcolor{comment}{*\ OF\ SUBSTITUTE\ GOODS\ OR\ SERVICES;\ LOSS\ OF\ USE,\ DATA,\ OR\ PROFITS;\ \ \ \ *}}
+\DoxyCodeLine{00037\ \textcolor{comment}{*\ OR\ BUSINESS\ INTERRUPTION)\ HOWEVER\ CAUSED\ AND\ ON\ ANY\ THEORY\ OF\ \ \ \ \ \ *}}
+\DoxyCodeLine{00038\ \textcolor{comment}{*\ LIABILITY,\ WHETHER\ IN\ CONTRACT,\ STRICT\ LIABILITY,\ OR\ TORT\ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00039\ \textcolor{comment}{*\ (INCLUDING\ NEGLIGENCE\ OR\ OTHERWISE)\ ARISING\ IN\ ANY\ WAY\ OUT\ OF\ THE\ \ *}}
+\DoxyCodeLine{00040\ \textcolor{comment}{*\ USE\ OF\ THIS\ SOFTWARE,\ EVEN\ IF\ ADVISED\ OF\ THE\ POSSIBILITY\ OF\ SUCH\ \ \ *}}
+\DoxyCodeLine{00041\ \textcolor{comment}{*\ DAMAGE.\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00042\ \textcolor{comment}{*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00043\ \textcolor{comment}{**********************************************************************}}
+\DoxyCodeLine{00044\ \textcolor{comment}{*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00045\ \textcolor{comment}{*\ \ \ \ \ \ \ SystemView\ version:\ V3.12\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00046\ \textcolor{comment}{*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00047\ \textcolor{comment}{**********************************************************************}}
+\DoxyCodeLine{00048\ \textcolor{comment}{-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ END-\/OF-\/HEADER\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00049\ \textcolor{comment}{}}
+\DoxyCodeLine{00050\ \textcolor{comment}{File\ \ \ \ :\ SEGGER\_SYSVIEW\_FreeRTOS.h}}
+\DoxyCodeLine{00051\ \textcolor{comment}{Purpose\ :\ Interface\ between\ FreeRTOS\ and\ SystemView.}}
+\DoxyCodeLine{00052\ \textcolor{comment}{Revision:\ \$Rev:\ 7745\ \$}}
+\DoxyCodeLine{00053\ \textcolor{comment}{}}
+\DoxyCodeLine{00054\ \textcolor{comment}{Notes:}}
+\DoxyCodeLine{00055\ \textcolor{comment}{\ \ (1)\ Include\ this\ file\ at\ the\ end\ of\ FreeRTOSConfig.h}}
+\DoxyCodeLine{00056\ \textcolor{comment}{*/}}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00058\ \textcolor{preprocessor}{\#ifndef\ SYSVIEW\_FREERTOS\_H}}
+\DoxyCodeLine{00059\ \textcolor{preprocessor}{\#define\ SYSVIEW\_FREERTOS\_H}}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00061\ \textcolor{preprocessor}{\#include\ "{}SEGGER\_SYSVIEW.h"{}}}
+\DoxyCodeLine{00062\ }
+\DoxyCodeLine{00063\ \textcolor{comment}{/*********************************************************************}}
+\DoxyCodeLine{00064\ \textcolor{comment}{*}}
+\DoxyCodeLine{00065\ \textcolor{comment}{*\ \ \ \ \ \ \ Defines,\ configurable}}
+\DoxyCodeLine{00066\ \textcolor{comment}{*}}
+\DoxyCodeLine{00067\ \textcolor{comment}{**********************************************************************}}
+\DoxyCodeLine{00068\ \textcolor{comment}{*/}}
+\DoxyCodeLine{00069\ \textcolor{preprocessor}{\#ifndef\ portSTACK\_GROWTH}}
+\DoxyCodeLine{00070\ \textcolor{preprocessor}{\ \ \#define\ portSTACK\_GROWTH\ \ \ \ \ \ \ \ \ \ \ \ \ \ (\ -\/1\ )}}
+\DoxyCodeLine{00071\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00072\ }
+\DoxyCodeLine{00073\ \textcolor{preprocessor}{\#define\ SYSVIEW\_FREERTOS\_MAX\_NOF\_TASKS\ \ 8}}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00075\ \textcolor{comment}{/*********************************************************************}}
+\DoxyCodeLine{00076\ \textcolor{comment}{*}}
+\DoxyCodeLine{00077\ \textcolor{comment}{*\ \ \ \ \ \ \ Defines,\ fixed}}
+\DoxyCodeLine{00078\ \textcolor{comment}{*}}
+\DoxyCodeLine{00079\ \textcolor{comment}{**********************************************************************}}
+\DoxyCodeLine{00080\ \textcolor{comment}{*/}}
+\DoxyCodeLine{00081\ \textcolor{preprocessor}{\#define\ apiID\_OFFSET\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (32u)}}
+\DoxyCodeLine{00082\ }
+\DoxyCodeLine{00083\ \textcolor{preprocessor}{\#define\ apiID\_VTASKALLOCATEMPUREGIONS\ \ \ \ \ \ \ \ \ \ \ \ \ (1u)}}
+\DoxyCodeLine{00084\ \textcolor{preprocessor}{\#define\ apiID\_VTASKDELETE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (2u)}}
+\DoxyCodeLine{00085\ \textcolor{preprocessor}{\#define\ apiID\_VTASKDELAY\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (3u)}}
+\DoxyCodeLine{00086\ \textcolor{preprocessor}{\#define\ apiID\_VTASKDELAYUNTIL\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (4u)}}
+\DoxyCodeLine{00087\ \textcolor{preprocessor}{\#define\ apiID\_UXTASKPRIORITYGET\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (5u)}}
+\DoxyCodeLine{00088\ \textcolor{preprocessor}{\#define\ apiID\_UXTASKPRIORITYGETFROMISR\ \ \ \ \ \ \ \ \ \ \ \ (6u)}}
+\DoxyCodeLine{00089\ \textcolor{preprocessor}{\#define\ apiID\_ETASKGETSTATE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (7u)}}
+\DoxyCodeLine{00090\ \textcolor{preprocessor}{\#define\ apiID\_VTASKPRIORITYSET\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (8u)}}
+\DoxyCodeLine{00091\ \textcolor{preprocessor}{\#define\ apiID\_VTASKSUSPEND\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (9u)}}
+\DoxyCodeLine{00092\ \textcolor{preprocessor}{\#define\ apiID\_VTASKRESUME\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (10u)}}
+\DoxyCodeLine{00093\ \textcolor{preprocessor}{\#define\ apiID\_XTASKRESUMEFROMISR\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (11u)}}
+\DoxyCodeLine{00094\ \textcolor{preprocessor}{\#define\ apiID\_VTASKSTARTSCHEDULER\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (12u)}}
+\DoxyCodeLine{00095\ \textcolor{preprocessor}{\#define\ apiID\_VTASKENDSCHEDULER\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (13u)}}
+\DoxyCodeLine{00096\ \textcolor{preprocessor}{\#define\ apiID\_VTASKSUSPENDALL\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (14u)}}
+\DoxyCodeLine{00097\ \textcolor{preprocessor}{\#define\ apiID\_XTASKRESUMEALL\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (15u)}}
+\DoxyCodeLine{00098\ \textcolor{preprocessor}{\#define\ apiID\_XTASKGETTICKCOUNT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (16u)}}
+\DoxyCodeLine{00099\ \textcolor{preprocessor}{\#define\ apiID\_XTASKGETTICKCOUNTFROMISR\ \ \ \ \ \ \ \ \ \ \ \ (17u)}}
+\DoxyCodeLine{00100\ \textcolor{preprocessor}{\#define\ apiID\_UXTASKGETNUMBEROFTASKS\ \ \ \ \ \ \ \ \ \ \ \ \ \ (18u)}}
+\DoxyCodeLine{00101\ \textcolor{preprocessor}{\#define\ apiID\_PCTASKGETTASKNAME\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (19u)}}
+\DoxyCodeLine{00102\ \textcolor{preprocessor}{\#define\ apiID\_UXTASKGETSTACKHIGHWATERMARK\ \ \ \ \ \ \ \ \ (20u)}}
+\DoxyCodeLine{00103\ \textcolor{preprocessor}{\#define\ apiID\_VTASKSETAPPLICATIONTASKTAG\ \ \ \ \ \ \ \ \ \ (21u)}}
+\DoxyCodeLine{00104\ \textcolor{preprocessor}{\#define\ apiID\_XTASKGETAPPLICATIONTASKTAG\ \ \ \ \ \ \ \ \ \ (22u)}}
+\DoxyCodeLine{00105\ \textcolor{preprocessor}{\#define\ apiID\_VTASKSETTHREADLOCALSTORAGEPOINTER\ \ \ (23u)}}
+\DoxyCodeLine{00106\ \textcolor{preprocessor}{\#define\ apiID\_PVTASKGETTHREADLOCALSTORAGEPOINTER\ \ (24u)}}
+\DoxyCodeLine{00107\ \textcolor{preprocessor}{\#define\ apiID\_XTASKCALLAPPLICATIONTASKHOOK\ \ \ \ \ \ \ \ (25u)}}
+\DoxyCodeLine{00108\ \textcolor{preprocessor}{\#define\ apiID\_XTASKGETIDLETASKHANDLE\ \ \ \ \ \ \ \ \ \ \ \ \ \ (26u)}}
+\DoxyCodeLine{00109\ \textcolor{preprocessor}{\#define\ apiID\_UXTASKGETSYSTEMSTATE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (27u)}}
+\DoxyCodeLine{00110\ \textcolor{preprocessor}{\#define\ apiID\_VTASKLIST\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (28u)}}
+\DoxyCodeLine{00111\ \textcolor{preprocessor}{\#define\ apiID\_VTASKGETRUNTIMESTATS\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (29u)}}
+\DoxyCodeLine{00112\ \textcolor{preprocessor}{\#define\ apiID\_XTASKGENERICNOTIFY\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (30u)}}
+\DoxyCodeLine{00113\ \textcolor{preprocessor}{\#define\ apiID\_XTASKGENERICNOTIFYFROMISR\ \ \ \ \ \ \ \ \ \ \ (31u)}}
+\DoxyCodeLine{00114\ \textcolor{preprocessor}{\#define\ apiID\_XTASKNOTIFYWAIT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (32u)}}
+\DoxyCodeLine{00115\ \textcolor{preprocessor}{\#define\ apiID\_VTASKNOTIFYGIVEFROMISR\ \ \ \ \ \ \ \ \ \ \ \ \ \ (33u)}}
+\DoxyCodeLine{00116\ \textcolor{preprocessor}{\#define\ apiID\_ULTASKNOTIFYTAKE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (34u)}}
+\DoxyCodeLine{00117\ \textcolor{preprocessor}{\#define\ apiID\_XTASKNOTIFYSTATECLEAR\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (35u)}}
+\DoxyCodeLine{00118\ \textcolor{preprocessor}{\#define\ apiID\_XTASKGETCURRENTTASKHANDLE\ \ \ \ \ \ \ \ \ \ \ (36u)}}
+\DoxyCodeLine{00119\ \textcolor{preprocessor}{\#define\ apiID\_VTASKSETTIMEOUTSTATE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (37u)}}
+\DoxyCodeLine{00120\ \textcolor{preprocessor}{\#define\ apiID\_XTASKCHECKFORTIMEOUT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (38u)}}
+\DoxyCodeLine{00121\ \textcolor{preprocessor}{\#define\ apiID\_VTASKMISSEDYIELD\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (39u)}}
+\DoxyCodeLine{00122\ \textcolor{preprocessor}{\#define\ apiID\_XTASKGETSCHEDULERSTATE\ \ \ \ \ \ \ \ \ \ \ \ \ \ (40u)}}
+\DoxyCodeLine{00123\ \textcolor{preprocessor}{\#define\ apiID\_VTASKPRIORITYINHERIT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (41u)}}
+\DoxyCodeLine{00124\ \textcolor{preprocessor}{\#define\ apiID\_XTASKPRIORITYDISINHERIT\ \ \ \ \ \ \ \ \ \ \ \ \ (42u)}}
+\DoxyCodeLine{00125\ \textcolor{preprocessor}{\#define\ apiID\_XTASKGENERICCREATE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (43u)}}
+\DoxyCodeLine{00126\ \textcolor{preprocessor}{\#define\ apiID\_UXTASKGETTASKNUMBER\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (44u)}}
+\DoxyCodeLine{00127\ \textcolor{preprocessor}{\#define\ apiID\_VTASKSETTASKNUMBER\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (45u)}}
+\DoxyCodeLine{00128\ \textcolor{preprocessor}{\#define\ apiID\_VTASKSTEPTICK\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (46u)}}
+\DoxyCodeLine{00129\ \textcolor{preprocessor}{\#define\ apiID\_ETASKCONFIRMSLEEPMODESTATUS\ \ \ \ \ \ \ \ \ (47u)}}
+\DoxyCodeLine{00130\ \textcolor{preprocessor}{\#define\ apiID\_XTIMERCREATE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (48u)}}
+\DoxyCodeLine{00131\ \textcolor{preprocessor}{\#define\ apiID\_PVTIMERGETTIMERID\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (49u)}}
+\DoxyCodeLine{00132\ \textcolor{preprocessor}{\#define\ apiID\_VTIMERSETTIMERID\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (50u)}}
+\DoxyCodeLine{00133\ \textcolor{preprocessor}{\#define\ apiID\_XTIMERISTIMERACTIVE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (51u)}}
+\DoxyCodeLine{00134\ \textcolor{preprocessor}{\#define\ apiID\_XTIMERGETTIMERDAEMONTASKHANDLE\ \ \ \ \ \ (52u)}}
+\DoxyCodeLine{00135\ \textcolor{preprocessor}{\#define\ apiID\_XTIMERPENDFUNCTIONCALLFROMISR\ \ \ \ \ \ \ (53u)}}
+\DoxyCodeLine{00136\ \textcolor{preprocessor}{\#define\ apiID\_XTIMERPENDFUNCTIONCALL\ \ \ \ \ \ \ \ \ \ \ \ \ \ (54u)}}
+\DoxyCodeLine{00137\ \textcolor{preprocessor}{\#define\ apiID\_PCTIMERGETTIMERNAME\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (55u)}}
+\DoxyCodeLine{00138\ \textcolor{preprocessor}{\#define\ apiID\_XTIMERCREATETIMERTASK\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (56u)}}
+\DoxyCodeLine{00139\ \textcolor{preprocessor}{\#define\ apiID\_XTIMERGENERICCOMMAND\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (57u)}}
+\DoxyCodeLine{00140\ \textcolor{preprocessor}{\#define\ apiID\_XQUEUEGENERICSEND\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (58u)}}
+\DoxyCodeLine{00141\ \textcolor{preprocessor}{\#define\ apiID\_XQUEUEPEEKFROMISR\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (59u)}}
+\DoxyCodeLine{00142\ \textcolor{preprocessor}{\#define\ apiID\_XQUEUEGENERICRECEIVE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (60u)}}
+\DoxyCodeLine{00143\ \textcolor{preprocessor}{\#define\ apiID\_UXQUEUEMESSAGESWAITING\ \ \ \ \ \ \ \ \ \ \ \ \ \ (61u)}}
+\DoxyCodeLine{00144\ \textcolor{preprocessor}{\#define\ apiID\_UXQUEUESPACESAVAILABLE\ \ \ \ \ \ \ \ \ \ \ \ \ \ (62u)}}
+\DoxyCodeLine{00145\ \textcolor{preprocessor}{\#define\ apiID\_VQUEUEDELETE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (63u)}}
+\DoxyCodeLine{00146\ \textcolor{preprocessor}{\#define\ apiID\_XQUEUEGENERICSENDFROMISR\ \ \ \ \ \ \ \ \ \ \ \ (64u)}}
+\DoxyCodeLine{00147\ \textcolor{preprocessor}{\#define\ apiID\_XQUEUEGIVEFROMISR\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (65u)}}
+\DoxyCodeLine{00148\ \textcolor{preprocessor}{\#define\ apiID\_XQUEUERECEIVEFROMISR\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (66u)}}
+\DoxyCodeLine{00149\ \textcolor{preprocessor}{\#define\ apiID\_XQUEUEISQUEUEEMPTYFROMISR\ \ \ \ \ \ \ \ \ \ \ (67u)}}
+\DoxyCodeLine{00150\ \textcolor{preprocessor}{\#define\ apiID\_XQUEUEISQUEUEFULLFROMISR\ \ \ \ \ \ \ \ \ \ \ \ (68u)}}
+\DoxyCodeLine{00151\ \textcolor{preprocessor}{\#define\ apiID\_UXQUEUEMESSAGESWAITINGFROMISR\ \ \ \ \ \ \ (69u)}}
+\DoxyCodeLine{00152\ \textcolor{preprocessor}{\#define\ apiID\_XQUEUEALTGENERICSEND\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (70u)}}
+\DoxyCodeLine{00153\ \textcolor{preprocessor}{\#define\ apiID\_XQUEUEALTGENERICRECEIVE\ \ \ \ \ \ \ \ \ \ \ \ \ (71u)}}
+\DoxyCodeLine{00154\ \textcolor{preprocessor}{\#define\ apiID\_XQUEUECRSENDFROMISR\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (72u)}}
+\DoxyCodeLine{00155\ \textcolor{preprocessor}{\#define\ apiID\_XQUEUECRRECEIVEFROMISR\ \ \ \ \ \ \ \ \ \ \ \ \ \ (73u)}}
+\DoxyCodeLine{00156\ \textcolor{preprocessor}{\#define\ apiID\_XQUEUECRSEND\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (74u)}}
+\DoxyCodeLine{00157\ \textcolor{preprocessor}{\#define\ apiID\_XQUEUECRRECEIVE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (75u)}}
+\DoxyCodeLine{00158\ \textcolor{preprocessor}{\#define\ apiID\_XQUEUECREATEMUTEX\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (76u)}}
+\DoxyCodeLine{00159\ \textcolor{preprocessor}{\#define\ apiID\_XQUEUECREATECOUNTINGSEMAPHORE\ \ \ \ \ \ \ (77u)}}
+\DoxyCodeLine{00160\ \textcolor{preprocessor}{\#define\ apiID\_XQUEUEGETMUTEXHOLDER\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (78u)}}
+\DoxyCodeLine{00161\ \textcolor{preprocessor}{\#define\ apiID\_XQUEUETAKEMUTEXRECURSIVE\ \ \ \ \ \ \ \ \ \ \ \ (79u)}}
+\DoxyCodeLine{00162\ \textcolor{preprocessor}{\#define\ apiID\_XQUEUEGIVEMUTEXRECURSIVE\ \ \ \ \ \ \ \ \ \ \ \ (80u)}}
+\DoxyCodeLine{00163\ \textcolor{preprocessor}{\#define\ apiID\_VQUEUEADDTOREGISTRY\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (81u)}}
+\DoxyCodeLine{00164\ \textcolor{preprocessor}{\#define\ apiID\_VQUEUEUNREGISTERQUEUE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (82u)}}
+\DoxyCodeLine{00165\ \textcolor{preprocessor}{\#define\ apiID\_XQUEUEGENERICCREATE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (83u)}}
+\DoxyCodeLine{00166\ \textcolor{preprocessor}{\#define\ apiID\_XQUEUECREATESET\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (84u)}}
+\DoxyCodeLine{00167\ \textcolor{preprocessor}{\#define\ apiID\_XQUEUEADDTOSET\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (85u)}}
+\DoxyCodeLine{00168\ \textcolor{preprocessor}{\#define\ apiID\_XQUEUEREMOVEFROMSET\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (86u)}}
+\DoxyCodeLine{00169\ \textcolor{preprocessor}{\#define\ apiID\_XQUEUESELECTFROMSET\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (87u)}}
+\DoxyCodeLine{00170\ \textcolor{preprocessor}{\#define\ apiID\_XQUEUESELECTFROMSETFROMISR\ \ \ \ \ \ \ \ \ \ (88u)}}
+\DoxyCodeLine{00171\ \textcolor{preprocessor}{\#define\ apiID\_XQUEUEGENERICRESET\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (89u)}}
+\DoxyCodeLine{00172\ \textcolor{preprocessor}{\#define\ apiID\_VLISTINITIALISE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (90u)}}
+\DoxyCodeLine{00173\ \textcolor{preprocessor}{\#define\ apiID\_VLISTINITIALISEITEM\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (91u)}}
+\DoxyCodeLine{00174\ \textcolor{preprocessor}{\#define\ apiID\_VLISTINSERT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (92u)}}
+\DoxyCodeLine{00175\ \textcolor{preprocessor}{\#define\ apiID\_VLISTINSERTEND\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (93u)}}
+\DoxyCodeLine{00176\ \textcolor{preprocessor}{\#define\ apiID\_UXLISTREMOVE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (94u)}}
+\DoxyCodeLine{00177\ \textcolor{preprocessor}{\#define\ apiID\_XEVENTGROUPCREATE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (95u)}}
+\DoxyCodeLine{00178\ \textcolor{preprocessor}{\#define\ apiID\_XEVENTGROUPWAITBITS\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (96u)}}
+\DoxyCodeLine{00179\ \textcolor{preprocessor}{\#define\ apiID\_XEVENTGROUPCLEARBITS\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (97u)}}
+\DoxyCodeLine{00180\ \textcolor{preprocessor}{\#define\ apiID\_XEVENTGROUPCLEARBITSFROMISR\ \ \ \ \ \ \ \ \ (98u)}}
+\DoxyCodeLine{00181\ \textcolor{preprocessor}{\#define\ apiID\_XEVENTGROUPSETBITS\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (99u)}}
+\DoxyCodeLine{00182\ \textcolor{preprocessor}{\#define\ apiID\_XEVENTGROUPSETBITSFROMISR\ \ \ \ \ \ \ \ \ \ \ (100u)}}
+\DoxyCodeLine{00183\ \textcolor{preprocessor}{\#define\ apiID\_XEVENTGROUPSYNC\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (101u)}}
+\DoxyCodeLine{00184\ \textcolor{preprocessor}{\#define\ apiID\_XEVENTGROUPGETBITSFROMISR\ \ \ \ \ \ \ \ \ \ \ (102u)}}
+\DoxyCodeLine{00185\ \textcolor{preprocessor}{\#define\ apiID\_VEVENTGROUPDELETE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (103u)}}
+\DoxyCodeLine{00186\ \textcolor{preprocessor}{\#define\ apiID\_UXEVENTGROUPGETNUMBER\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (104u)}}
+\DoxyCodeLine{00187\ \textcolor{preprocessor}{\#define\ apiID\_XSTREAMBUFFERCREATE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (105u)}}
+\DoxyCodeLine{00188\ \textcolor{preprocessor}{\#define\ apiID\_VSTREAMBUFFERDELETE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (106u)}}
+\DoxyCodeLine{00189\ \textcolor{preprocessor}{\#define\ apiID\_XSTREAMBUFFERRESET\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (107u)}}
+\DoxyCodeLine{00190\ \textcolor{preprocessor}{\#define\ apiID\_XSTREAMBUFFERSEND\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (108u)}}
+\DoxyCodeLine{00191\ \textcolor{preprocessor}{\#define\ apiID\_XSTREAMBUFFERSENDFROMISR\ \ \ \ \ \ \ \ \ \ \ \ (109u)}}
+\DoxyCodeLine{00192\ \textcolor{preprocessor}{\#define\ apiID\_XSTREAMBUFFERRECEIVE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (110u)}}
+\DoxyCodeLine{00193\ \textcolor{preprocessor}{\#define\ apiID\_XSTREAMBUFFERRECEIVEFROMISR\ \ \ \ \ \ \ \ \ (111u)}}
+\DoxyCodeLine{00194\ }
+\DoxyCodeLine{00195\ \textcolor{preprocessor}{\#define\ traceTASK\_NOTIFY\_TAKE()\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SEGGER\_SYSVIEW\_RecordU32x2(apiID\_OFFSET\ +\ apiID\_ULTASKNOTIFYTAKE,\ xClearCountOnExit,\ xTicksToWait)}}
+\DoxyCodeLine{00196\ \textcolor{preprocessor}{\#define\ traceTASK\_DELAY()\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SEGGER\_SYSVIEW\_RecordU32\ \ (apiID\_OFFSET\ +\ apiID\_VTASKDELAY,\ xTicksToDelay)}}
+\DoxyCodeLine{00197\ \textcolor{preprocessor}{\#define\ traceTASK\_DELAY\_UNTIL(xTimeToWake)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SEGGER\_SYSVIEW\_RecordVoid\ (apiID\_OFFSET\ +\ apiID\_VTASKDELAYUNTIL)}}
+\DoxyCodeLine{00198\ \textcolor{preprocessor}{\#define\ traceTASK\_NOTIFY\_GIVE\_FROM\_ISR()\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SEGGER\_SYSVIEW\_RecordU32x2(apiID\_OFFSET\ +\ apiID\_VTASKNOTIFYGIVEFROMISR,\ SEGGER\_SYSVIEW\_ShrinkId((U32)pxTCB),\ (U32)pxHigherPriorityTaskWoken)}}
+\DoxyCodeLine{00199\ \textcolor{preprocessor}{\#define\ traceTASK\_PRIORITY\_INHERIT(\ pxTCB,\ uxPriority\ )\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SEGGER\_SYSVIEW\_RecordU32\ \ (apiID\_OFFSET\ +\ apiID\_VTASKPRIORITYINHERIT,\ (U32)pxMutexHolder)}}
+\DoxyCodeLine{00200\ \textcolor{preprocessor}{\#define\ traceTASK\_RESUME(\ pxTCB\ )\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SEGGER\_SYSVIEW\_RecordU32\ \ (apiID\_OFFSET\ +\ apiID\_VTASKRESUME,\ SEGGER\_SYSVIEW\_ShrinkId((U32)pxTCB))}}
+\DoxyCodeLine{00201\ \textcolor{preprocessor}{\#define\ traceINCREASE\_TICK\_COUNT(\ xTicksToJump\ )\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SEGGER\_SYSVIEW\_RecordU32\ \ (apiID\_OFFSET\ +\ apiID\_VTASKSTEPTICK,\ xTicksToJump)}}
+\DoxyCodeLine{00202\ \textcolor{preprocessor}{\#define\ traceTASK\_SUSPEND(\ pxTCB\ )\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SEGGER\_SYSVIEW\_RecordU32\ \ (apiID\_OFFSET\ +\ apiID\_VTASKSUSPEND,\ SEGGER\_SYSVIEW\_ShrinkId((U32)pxTCB))}}
+\DoxyCodeLine{00203\ \textcolor{preprocessor}{\#define\ traceTASK\_PRIORITY\_DISINHERIT(\ pxTCB,\ uxBasePriority\ )\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SEGGER\_SYSVIEW\_RecordU32\ \ (apiID\_OFFSET\ +\ apiID\_XTASKPRIORITYDISINHERIT,\ (U32)pxMutexHolder)}}
+\DoxyCodeLine{00204\ \textcolor{preprocessor}{\#define\ traceTASK\_RESUME\_FROM\_ISR(\ pxTCB\ )\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SEGGER\_SYSVIEW\_RecordU32\ \ (apiID\_OFFSET\ +\ apiID\_XTASKRESUMEFROMISR,\ SEGGER\_SYSVIEW\_ShrinkId((U32)pxTCB))}}
+\DoxyCodeLine{00205\ \textcolor{preprocessor}{\#define\ traceTASK\_NOTIFY()\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SEGGER\_SYSVIEW\_RecordU32x4(apiID\_OFFSET\ +\ apiID\_XTASKGENERICNOTIFY,\ SEGGER\_SYSVIEW\_ShrinkId((U32)pxTCB),\ ulValue,\ eAction,\ (U32)pulPreviousNotificationValue)}}
+\DoxyCodeLine{00206\ \textcolor{preprocessor}{\#define\ traceTASK\_NOTIFY\_FROM\_ISR()\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SEGGER\_SYSVIEW\_RecordU32x5(apiID\_OFFSET\ +\ apiID\_XTASKGENERICNOTIFYFROMISR,\ SEGGER\_SYSVIEW\_ShrinkId((U32)pxTCB),\ ulValue,\ eAction,\ (U32)pulPreviousNotificationValue,\ (U32)pxHigherPriorityTaskWoken)}}
+\DoxyCodeLine{00207\ \textcolor{preprocessor}{\#define\ traceTASK\_NOTIFY\_WAIT()\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SEGGER\_SYSVIEW\_RecordU32x4(apiID\_OFFSET\ +\ apiID\_XTASKNOTIFYWAIT,\ ulBitsToClearOnEntry,\ ulBitsToClearOnExit,\ (U32)pulNotificationValue,\ xTicksToWait)}}
+\DoxyCodeLine{00208\ }
+\DoxyCodeLine{00209\ \textcolor{preprocessor}{\#define\ traceQUEUE\_CREATE(\ pxNewQueue\ )\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SEGGER\_SYSVIEW\_RecordU32x3(apiID\_OFFSET\ +\ apiID\_XQUEUEGENERICCREATE,\ uxQueueLength,\ uxItemSize,\ ucQueueType)}}
+\DoxyCodeLine{00210\ \textcolor{preprocessor}{\#define\ traceQUEUE\_DELETE(\ pxQueue\ )\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SEGGER\_SYSVIEW\_RecordU32\ \ (apiID\_OFFSET\ +\ apiID\_VQUEUEDELETE,\ SEGGER\_SYSVIEW\_ShrinkId((U32)pxQueue))}}
+\DoxyCodeLine{00211\ \textcolor{preprocessor}{\#define\ traceQUEUE\_PEEK(\ pxQueue\ )\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SEGGER\_SYSVIEW\_RecordU32x4(apiID\_OFFSET\ +\ apiID\_XQUEUEGENERICRECEIVE,\ SEGGER\_SYSVIEW\_ShrinkId((U32)pxQueue),\ SEGGER\_SYSVIEW\_ShrinkId((U32)pvBuffer),\ xTicksToWait,\ 1)}}
+\DoxyCodeLine{00212\ \textcolor{preprocessor}{\#define\ traceQUEUE\_PEEK\_FROM\_ISR(\ pxQueue\ )\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SEGGER\_SYSVIEW\_RecordU32x2(apiID\_OFFSET\ +\ apiID\_XQUEUEPEEKFROMISR,\ SEGGER\_SYSVIEW\_ShrinkId((U32)pxQueue),\ SEGGER\_SYSVIEW\_ShrinkId((U32)pvBuffer))}}
+\DoxyCodeLine{00213\ \textcolor{preprocessor}{\#define\ traceQUEUE\_PEEK\_FROM\_ISR\_FAILED(\ pxQueue\ )\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SEGGER\_SYSVIEW\_RecordU32x2(apiID\_OFFSET\ +\ apiID\_XQUEUEPEEKFROMISR,\ SEGGER\_SYSVIEW\_ShrinkId((U32)pxQueue),\ SEGGER\_SYSVIEW\_ShrinkId((U32)pvBuffer))}}
+\DoxyCodeLine{00214\ \textcolor{preprocessor}{\#define\ traceQUEUE\_RECEIVE(\ pxQueue\ )\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SEGGER\_SYSVIEW\_RecordU32x4(apiID\_OFFSET\ +\ apiID\_XQUEUEGENERICRECEIVE,\ SEGGER\_SYSVIEW\_ShrinkId((U32)pxQueue),\ SEGGER\_SYSVIEW\_ShrinkId((U32)0),\ xTicksToWait,\ 1)}}
+\DoxyCodeLine{00215\ \textcolor{preprocessor}{\#define\ traceQUEUE\_RECEIVE\_FAILED(\ pxQueue\ )\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SEGGER\_SYSVIEW\_RecordU32x4(apiID\_OFFSET\ +\ apiID\_XQUEUEGENERICRECEIVE,\ SEGGER\_SYSVIEW\_ShrinkId((U32)pxQueue),\ SEGGER\_SYSVIEW\_ShrinkId((U32)0),\ xTicksToWait,\ 1)}}
+\DoxyCodeLine{00216\ \textcolor{preprocessor}{\#define\ traceQUEUE\_SEMAPHORE\_RECEIVE(\ pxQueue\ )\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SEGGER\_SYSVIEW\_RecordU32x4(apiID\_OFFSET\ +\ apiID\_XQUEUEGENERICRECEIVE,\ SEGGER\_SYSVIEW\_ShrinkId((U32)pxQueue),\ SEGGER\_SYSVIEW\_ShrinkId((U32)0),\ xTicksToWait,\ 0)}}
+\DoxyCodeLine{00217\ \textcolor{preprocessor}{\#define\ traceQUEUE\_RECEIVE\_FROM\_ISR(\ pxQueue\ )\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SEGGER\_SYSVIEW\_RecordU32x3(apiID\_OFFSET\ +\ apiID\_XQUEUERECEIVEFROMISR,\ SEGGER\_SYSVIEW\_ShrinkId((U32)pxQueue),\ SEGGER\_SYSVIEW\_ShrinkId((U32)pvBuffer),\ (U32)pxHigherPriorityTaskWoken)}}
+\DoxyCodeLine{00218\ \textcolor{preprocessor}{\#define\ traceQUEUE\_RECEIVE\_FROM\_ISR\_FAILED(\ pxQueue\ )\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SEGGER\_SYSVIEW\_RecordU32x3(apiID\_OFFSET\ +\ apiID\_XQUEUERECEIVEFROMISR,\ SEGGER\_SYSVIEW\_ShrinkId((U32)pxQueue),\ SEGGER\_SYSVIEW\_ShrinkId((U32)pvBuffer),\ (U32)pxHigherPriorityTaskWoken)}}
+\DoxyCodeLine{00219\ \textcolor{preprocessor}{\#define\ traceQUEUE\_REGISTRY\_ADD(\ xQueue,\ pcQueueName\ )\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SEGGER\_SYSVIEW\_RecordU32x2(apiID\_OFFSET\ +\ apiID\_VQUEUEADDTOREGISTRY,\ SEGGER\_SYSVIEW\_ShrinkId((U32)xQueue),\ (U32)pcQueueName)}}
+\DoxyCodeLine{00220\ \textcolor{preprocessor}{\#if\ (\ configUSE\_QUEUE\_SETS\ !=\ 1\ )}}
+\DoxyCodeLine{00221\ \textcolor{preprocessor}{\ \ \#define\ traceQUEUE\_SEND(\ pxQueue\ )\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SEGGER\_SYSVIEW\_RecordU32x4(apiID\_OFFSET\ +\ apiID\_XQUEUEGENERICSEND,\ SEGGER\_SYSVIEW\_ShrinkId((U32)pxQueue),\ (U32)pvItemToQueue,\ xTicksToWait,\ xCopyPosition)}}
+\DoxyCodeLine{00222\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00223\ \textcolor{preprocessor}{\ \ \#define\ traceQUEUE\_SEND(\ pxQueue\ )\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SEGGER\_SYSVIEW\_RecordU32x4(apiID\_OFFSET\ +\ apiID\_XQUEUEGENERICSEND,\ SEGGER\_SYSVIEW\_ShrinkId((U32)pxQueue),\ 0u,\ 0u,\ xCopyPosition)}}
+\DoxyCodeLine{00224\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00225\ \textcolor{preprocessor}{\#define\ traceQUEUE\_SEND\_FAILED(\ pxQueue\ )\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SEGGER\_SYSVIEW\_RecordU32x4(apiID\_OFFSET\ +\ apiID\_XQUEUEGENERICSEND,\ SEGGER\_SYSVIEW\_ShrinkId((U32)pxQueue),\ (U32)pvItemToQueue,\ xTicksToWait,\ xCopyPosition)}}
+\DoxyCodeLine{00226\ \textcolor{preprocessor}{\#define\ traceQUEUE\_SEND\_FROM\_ISR(\ pxQueue\ )\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SEGGER\_SYSVIEW\_RecordU32x2(apiID\_OFFSET\ +\ apiID\_XQUEUEGENERICSENDFROMISR,\ SEGGER\_SYSVIEW\_ShrinkId((U32)pxQueue),\ (U32)pxHigherPriorityTaskWoken)}}
+\DoxyCodeLine{00227\ \textcolor{preprocessor}{\#define\ traceQUEUE\_SEND\_FROM\_ISR\_FAILED(\ pxQueue\ )\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SEGGER\_SYSVIEW\_RecordU32x2(apiID\_OFFSET\ +\ apiID\_XQUEUEGENERICSENDFROMISR,\ SEGGER\_SYSVIEW\_ShrinkId((U32)pxQueue),\ (U32)pxHigherPriorityTaskWoken)}}
+\DoxyCodeLine{00228\ \textcolor{preprocessor}{\#define\ traceSTREAM\_BUFFER\_CREATE(\ pxStreamBuffer,\ xIsMessageBuffer\ )\ \ \ \ \ \ \ \ \ \ \ SEGGER\_SYSVIEW\_RecordU32x2(apiID\_OFFSET\ +\ apiID\_XSTREAMBUFFERCREATE,\ (U32)xIsMessageBuffer,\ (U32)pxStreamBuffer)}}
+\DoxyCodeLine{00229\ \textcolor{preprocessor}{\#define\ traceSTREAM\_BUFFER\_CREATE\_FAILED(\ xIsMessageBuffer\ )\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SEGGER\_SYSVIEW\_RecordU32x2(apiID\_OFFSET\ +\ apiID\_XSTREAMBUFFERCREATE,\ (U32)xIsMessageBuffer,\ 0u)}}
+\DoxyCodeLine{00230\ \textcolor{preprocessor}{\#define\ traceSTREAM\_BUFFER\_DELETE(\ xStreamBuffer\ )\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SEGGER\_SYSVIEW\_RecordU32\ \ (apiID\_OFFSET\ +\ apiID\_VSTREAMBUFFERDELETE,\ (U32)xStreamBuffer)}}
+\DoxyCodeLine{00231\ \textcolor{preprocessor}{\#define\ traceSTREAM\_BUFFER\_RESET(\ xStreamBuffer\ )\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SEGGER\_SYSVIEW\_RecordU32\ \ (apiID\_OFFSET\ +\ apiID\_XSTREAMBUFFERRESET,\ (U32)xStreamBuffer)}}
+\DoxyCodeLine{00232\ \textcolor{preprocessor}{\#define\ traceSTREAM\_BUFFER\_SEND(\ xStreamBuffer,\ xBytesSent\ )\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SEGGER\_SYSVIEW\_RecordU32x2(apiID\_OFFSET\ +\ apiID\_XSTREAMBUFFERSEND,\ (U32)xStreamBuffer,\ (U32)xBytesSent)}}
+\DoxyCodeLine{00233\ \textcolor{preprocessor}{\#define\ traceSTREAM\_BUFFER\_SEND\_FAILED(\ xStreamBuffer\ )\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SEGGER\_SYSVIEW\_RecordU32x2(apiID\_OFFSET\ +\ apiID\_XSTREAMBUFFERSEND,\ (U32)xStreamBuffer,\ 0u)}}
+\DoxyCodeLine{00234\ \textcolor{preprocessor}{\#define\ traceSTREAM\_BUFFER\_SEND\_FROM\_ISR(\ xStreamBuffer,\ xBytesSent\ )\ \ \ \ \ \ \ \ \ \ \ SEGGER\_SYSVIEW\_RecordU32x2(apiID\_OFFSET\ +\ apiID\_XSTREAMBUFFERSENDFROMISR,\ (U32)xStreamBuffer,\ (U32)xBytesSent)}}
+\DoxyCodeLine{00235\ \textcolor{preprocessor}{\#define\ traceSTREAM\_BUFFER\_RECEIVE(\ xStreamBuffer,\ xReceivedLength\ )\ \ \ \ \ \ \ \ \ \ \ \ SEGGER\_SYSVIEW\_RecordU32x2(apiID\_OFFSET\ +\ apiID\_XSTREAMBUFFERRECEIVE,\ (U32)xStreamBuffer,\ (U32)xReceivedLength)}}
+\DoxyCodeLine{00236\ \textcolor{preprocessor}{\#define\ traceSTREAM\_BUFFER\_RECEIVE\_FAILED(\ xStreamBuffer\ )\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SEGGER\_SYSVIEW\_RecordU32x2(apiID\_OFFSET\ +\ apiID\_XSTREAMBUFFERRECEIVE,\ (U32)xStreamBuffer,\ 0u)}}
+\DoxyCodeLine{00237\ \textcolor{preprocessor}{\#define\ traceSTREAM\_BUFFER\_RECEIVE\_FROM\_ISR(\ xStreamBuffer,\ xReceivedLength\ )\ \ \ SEGGER\_SYSVIEW\_RecordU32x2(apiID\_OFFSET\ +\ apiID\_XSTREAMBUFFERRECEIVEFROMISR,\ (U32)xStreamBuffer,\ (U32)xReceivedLength)}}
+\DoxyCodeLine{00238\ }
+\DoxyCodeLine{00239\ }
+\DoxyCodeLine{00240\ \textcolor{preprocessor}{\#define\ traceTASK\_DELETE(\ pxTCB\ )\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00241\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SEGGER\_SYSVIEW\_RecordU32(apiID\_OFFSET\ +\ apiID\_VTASKDELETE,\ SEGGER\_SYSVIEW\_ShrinkId((U32)pxTCB));\ \ \(\backslash\)}}
+\DoxyCodeLine{00242\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SYSVIEW\_DeleteTask((U32)pxTCB);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00243\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}}
+\DoxyCodeLine{00244\ }
+\DoxyCodeLine{00245\ }
+\DoxyCodeLine{00246\ \textcolor{preprocessor}{\#if(\ portSTACK\_GROWTH\ <\ 0\ )}}
+\DoxyCodeLine{00247\ \textcolor{preprocessor}{\#define\ traceTASK\_CREATE(pxNewTCB)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ if\ (pxNewTCB\ !=\ NULL)\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00248\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SEGGER\_SYSVIEW\_OnTaskCreate((U32)pxNewTCB);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00249\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SYSVIEW\_AddTask((U32)pxNewTCB,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00250\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&(pxNewTCB-\/>pcTaskName[0]),\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00251\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ pxNewTCB-\/>uxPriority,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00252\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (U32)pxNewTCB-\/>pxStack,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00253\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ((U32)pxNewTCB-\/>pxTopOfStack\ -\/\ (U32)pxNewTCB-\/>pxStack)\ \(\backslash\)}}
+\DoxyCodeLine{00254\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ );\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00255\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}}
+\DoxyCodeLine{00256\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00257\ \textcolor{preprocessor}{\#define\ traceTASK\_CREATE(pxNewTCB)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ if\ (pxNewTCB\ !=\ NULL)\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00258\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SEGGER\_SYSVIEW\_OnTaskCreate((U32)pxNewTCB);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00259\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SYSVIEW\_AddTask((U32)pxNewTCB,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00260\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&(pxNewTCB-\/>pcTaskName[0]),\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00261\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ pxNewTCB-\/>uxPriority,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00262\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (U32)pxNewTCB-\/>pxStack,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00263\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (U32)(pxNewTCB-\/>pxStack-\/pxNewTCB-\/>pxTopOfStack)\ \ \ \(\backslash\)}}
+\DoxyCodeLine{00264\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ );\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00265\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}}
+\DoxyCodeLine{00266\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00267\ \textcolor{preprocessor}{\#define\ traceTASK\_PRIORITY\_SET(pxTask,\ uxNewPriority)\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00268\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SEGGER\_SYSVIEW\_RecordU32x2(apiID\_OFFSET+apiID\_VTASKPRIORITYSET,\ \(\backslash\)}}
+\DoxyCodeLine{00269\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SEGGER\_SYSVIEW\_ShrinkId((U32)pxTCB),\ \(\backslash\)}}
+\DoxyCodeLine{00270\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uxNewPriority\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00271\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ );\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00272\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SYSVIEW\_UpdateTask((U32)pxTask,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00273\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&(pxTask-\/>pcTaskName[0]),\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00274\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uxNewPriority,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00275\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (U32)pxTask-\/>pxStack,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00276\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00277\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ );\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00278\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}}
+\DoxyCodeLine{00279\ \textcolor{comment}{//}}
+\DoxyCodeLine{00280\ \textcolor{comment}{//\ Define\ INCLUDE\_xTaskGetIdleTaskHandle\ as\ 1\ in\ FreeRTOSConfig.h\ to\ allow\ identification\ of\ Idle\ state.}}
+\DoxyCodeLine{00281\ \textcolor{comment}{//}}
+\DoxyCodeLine{00282\ \textcolor{preprocessor}{\#if\ (\ INCLUDE\_xTaskGetIdleTaskHandle\ ==\ 1\ )}}
+\DoxyCodeLine{00283\ \textcolor{preprocessor}{\ \ \#define\ traceTASK\_SWITCHED\_IN()\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ if(prvGetTCBFromHandle(NULL)\ ==\ xIdleTaskHandle)\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00284\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SEGGER\_SYSVIEW\_OnIdle();\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00285\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}\ else\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00286\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SEGGER\_SYSVIEW\_OnTaskStartExec((U32)pxCurrentTCB);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00287\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}}
+\DoxyCodeLine{00288\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00289\ \textcolor{preprocessor}{\ \ \#define\ traceTASK\_SWITCHED\_IN()\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00290\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ if\ (memcmp(pxCurrentTCB-\/>pcTaskName,\ "{}IDLE"{},\ 5)\ !=\ 0)\ \{\ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00291\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SEGGER\_SYSVIEW\_OnTaskStartExec((U32)pxCurrentTCB);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00292\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}\ else\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00293\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SEGGER\_SYSVIEW\_OnIdle();\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00294\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00295\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}}
+\DoxyCodeLine{00296\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00297\ }
+\DoxyCodeLine{00298\ \textcolor{preprocessor}{\#define\ traceMOVED\_TASK\_TO\_READY\_STATE(pxTCB)\ \ \ \ \ \ \ SEGGER\_SYSVIEW\_OnTaskStartReady((U32)pxTCB)}}
+\DoxyCodeLine{00299\ \textcolor{preprocessor}{\#define\ traceREADDED\_TASK\_TO\_READY\_STATE(pxTCB)\ \ \ \ \ }}
+\DoxyCodeLine{00300\ }
+\DoxyCodeLine{00301\ \textcolor{preprocessor}{\#define\ traceMOVED\_TASK\_TO\_DELAYED\_LIST()\ \ \ \ \ \ \ \ \ \ \ SEGGER\_SYSVIEW\_OnTaskStopReady((U32)pxCurrentTCB,\ \ (1u\ <<\ 2))}}
+\DoxyCodeLine{00302\ \textcolor{preprocessor}{\#define\ traceMOVED\_TASK\_TO\_OVERFLOW\_DELAYED\_LIST()\ \ SEGGER\_SYSVIEW\_OnTaskStopReady((U32)pxCurrentTCB,\ \ (1u\ <<\ 2))}}
+\DoxyCodeLine{00303\ \textcolor{preprocessor}{\#define\ traceMOVED\_TASK\_TO\_SUSPENDED\_LIST(pxTCB)\ \ \ \ SEGGER\_SYSVIEW\_OnTaskStopReady((U32)pxTCB,\ \ \ \ \ \ \ \ \ ((3u\ <<\ 3)\ |\ 3))}}
+\DoxyCodeLine{00304\ }
+\DoxyCodeLine{00305\ }
+\DoxyCodeLine{00306\ \textcolor{preprocessor}{\#define\ traceISR\_EXIT\_TO\_SCHEDULER()\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SEGGER\_SYSVIEW\_RecordExitISRToScheduler()}}
+\DoxyCodeLine{00307\ \textcolor{preprocessor}{\#define\ traceISR\_EXIT()\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SEGGER\_SYSVIEW\_RecordExitISR()}}
+\DoxyCodeLine{00308\ \textcolor{preprocessor}{\#define\ traceISR\_ENTER()\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SEGGER\_SYSVIEW\_RecordEnterISR()}}
+\DoxyCodeLine{00309\ }
+\DoxyCodeLine{00310\ \textcolor{comment}{/*********************************************************************}}
+\DoxyCodeLine{00311\ \textcolor{comment}{*}}
+\DoxyCodeLine{00312\ \textcolor{comment}{*\ \ \ \ \ \ \ API\ functions}}
+\DoxyCodeLine{00313\ \textcolor{comment}{*}}
+\DoxyCodeLine{00314\ \textcolor{comment}{**********************************************************************}}
+\DoxyCodeLine{00315\ \textcolor{comment}{*/}}
+\DoxyCodeLine{00316\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00317\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \{}
+\DoxyCodeLine{00318\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00319\ \textcolor{keywordtype}{void}\ SYSVIEW\_AddTask\ \ \ \ \ \ (U32\ xHandle,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ pcTaskName,\ \textcolor{keywordtype}{unsigned}\ uxCurrentPriority,\ U32\ \ pxStack,\ \textcolor{keywordtype}{unsigned}\ uStackHighWaterMark);}
+\DoxyCodeLine{00320\ \textcolor{keywordtype}{void}\ SYSVIEW\_UpdateTask\ \ \ (U32\ xHandle,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ pcTaskName,\ \textcolor{keywordtype}{unsigned}\ uxCurrentPriority,\ U32\ pxStack,\ \textcolor{keywordtype}{unsigned}\ uStackHighWaterMark);}
+\DoxyCodeLine{00321\ \textcolor{keywordtype}{void}\ SYSVIEW\_DeleteTask\ \ \ (U32\ xHandle);}
+\DoxyCodeLine{00322\ \textcolor{keywordtype}{void}\ SYSVIEW\_SendTaskInfo\ (U32\ TaskID,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ sName,\ \textcolor{keywordtype}{unsigned}\ Prio,\ U32\ StackBase,\ \textcolor{keywordtype}{unsigned}\ StackSize);}
+\DoxyCodeLine{00323\ }
+\DoxyCodeLine{00324\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00325\ \}}
+\DoxyCodeLine{00326\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00327\ }
+\DoxyCodeLine{00328\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00329\ }
+\DoxyCodeLine{00330\ \textcolor{comment}{/***************************\ End\ of\ file\ ****************************/}}
+
+\end{DoxyCode}

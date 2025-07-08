@@ -1,0 +1,25 @@
+var struct_s_p_i___init_type_def =
+[
+    [ "BaudRatePrescaler", "struct_s_p_i___init_type_def.html#a1d553f90738cb633a9298d2b4d306fde", null ],
+    [ "CLKPhase", "struct_s_p_i___init_type_def.html#ab21a458209f2588f49a2353c56f62625", null ],
+    [ "CLKPolarity", "struct_s_p_i___init_type_def.html#a96922c7ff9e589ebd9611fc4ab730454", null ],
+    [ "CRCCalculation", "struct_s_p_i___init_type_def.html#a3472de9bd9247c1d97312aff7e58e385", null ],
+    [ "CRCLength", "struct_s_p_i___init_type_def.html#ade3815f539adcdeba866ab26a5f59c99", null ],
+    [ "CRCPolynomial", "struct_s_p_i___init_type_def.html#abdaf3ccbfa4ef68cc81fd32f29baa678", null ],
+    [ "DataSize", "struct_s_p_i___init_type_def.html#a24b7835dd877e1c4e55236303fa3387f", null ],
+    [ "Direction", "struct_s_p_i___init_type_def.html#ae5c132f597c806d7a1fe316023b36867", null ],
+    [ "FifoThreshold", "struct_s_p_i___init_type_def.html#a736486f4bfe259356bf825d8b8c848bb", null ],
+    [ "FirstBit", "struct_s_p_i___init_type_def.html#a8c541d8863cb62a3212b9381b5cba447", null ],
+    [ "IOSwap", "struct_s_p_i___init_type_def.html#afa49766f8a69a21f3e866fb38770b75f", null ],
+    [ "MasterInterDataIdleness", "struct_s_p_i___init_type_def.html#aa46bb96cca3eec52a44926a388dbeaf9", null ],
+    [ "MasterKeepIOState", "struct_s_p_i___init_type_def.html#a2353869659f9840f31d800e012961850", null ],
+    [ "MasterReceiverAutoSusp", "struct_s_p_i___init_type_def.html#a142a178fe24816713e6f787424b7da46", null ],
+    [ "MasterSSIdleness", "struct_s_p_i___init_type_def.html#a1ba4e509384f19be9854adea27a454fa", null ],
+    [ "Mode", "struct_s_p_i___init_type_def.html#a5247eb0463437c9980a9d4a5300b50a5", null ],
+    [ "NSS", "struct_s_p_i___init_type_def.html#aed541d17808213ac6f90ac7deb2bec5f", null ],
+    [ "NSSPMode", "struct_s_p_i___init_type_def.html#aab94c82883ea08f33ef383efe30347eb", null ],
+    [ "NSSPolarity", "struct_s_p_i___init_type_def.html#ade84e3b4f320066c60d10eccd02ae1e5", null ],
+    [ "RxCRCInitializationPattern", "struct_s_p_i___init_type_def.html#a0288b29c4c3c41fc06605fcee9d4c100", null ],
+    [ "TIMode", "struct_s_p_i___init_type_def.html#a60db7e87bb66775df6213e4006dfd876", null ],
+    [ "TxCRCInitializationPattern", "struct_s_p_i___init_type_def.html#acddf0a9e873f8c9a05c9901f648e5920", null ]
+];

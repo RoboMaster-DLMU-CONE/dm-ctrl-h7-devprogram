@@ -1,0 +1,178 @@
+\doxysection{SEGGER\+\_\+\+SYSVIEW\+\_\+\+Conf\+Defaults.\+h}
+\hypertarget{_s_e_g_g_e_r___s_y_s_v_i_e_w___conf_defaults_8h_source}{}\label{_s_e_g_g_e_r___s_y_s_v_i_e_w___conf_defaults_8h_source}\index{C:/Users/ASUS/Desktop/dm-\/ctrlH7-\/balance-\/9025test/Middlewares/Third\_Party/SEGGER/SEGGER/SEGGER\_SYSVIEW\_ConfDefaults.h@{C:/Users/ASUS/Desktop/dm-\/ctrlH7-\/balance-\/9025test/Middlewares/Third\_Party/SEGGER/SEGGER/SEGGER\_SYSVIEW\_ConfDefaults.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*********************************************************************}}
+\DoxyCodeLine{00002\ \textcolor{comment}{*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SEGGER\ Microcontroller\ GmbH\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00003\ \textcolor{comment}{*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ The\ Embedded\ Experts\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00004\ \textcolor{comment}{**********************************************************************}}
+\DoxyCodeLine{00005\ \textcolor{comment}{*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00006\ \textcolor{comment}{*\ \ \ \ \ \ \ \ \ \ \ \ (c)\ 1995\ -\/\ 2019\ SEGGER\ Microcontroller\ GmbH\ \ \ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00007\ \textcolor{comment}{*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00008\ \textcolor{comment}{*\ \ \ \ \ \ \ www.segger.com\ \ \ \ \ Support:\ support@segger.com\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00009\ \textcolor{comment}{*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00010\ \textcolor{comment}{**********************************************************************}}
+\DoxyCodeLine{00011\ \textcolor{comment}{*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00012\ \textcolor{comment}{*\ \ \ \ \ \ \ SEGGER\ SystemView\ *\ Real-\/time\ application\ analysis\ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00013\ \textcolor{comment}{*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00014\ \textcolor{comment}{**********************************************************************}}
+\DoxyCodeLine{00015\ \textcolor{comment}{*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00016\ \textcolor{comment}{*\ All\ rights\ reserved.\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00017\ \textcolor{comment}{*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00018\ \textcolor{comment}{*\ SEGGER\ strongly\ recommends\ to\ not\ make\ any\ changes\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00019\ \textcolor{comment}{*\ to\ or\ modify\ the\ source\ code\ of\ this\ software\ in\ order\ to\ stay\ \ \ \ \ *}}
+\DoxyCodeLine{00020\ \textcolor{comment}{*\ compatible\ with\ the\ SystemView\ and\ RTT\ protocol,\ and\ J-\/Link.\ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00021\ \textcolor{comment}{*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00022\ \textcolor{comment}{*\ Redistribution\ and\ use\ in\ source\ and\ binary\ forms,\ with\ or\ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00023\ \textcolor{comment}{*\ without\ modification,\ are\ permitted\ provided\ that\ the\ following\ \ \ \ *}}
+\DoxyCodeLine{00024\ \textcolor{comment}{*\ condition\ is\ met:\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00025\ \textcolor{comment}{*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00026\ \textcolor{comment}{*\ o\ Redistributions\ of\ source\ code\ must\ retain\ the\ above\ copyright\ \ \ *}}
+\DoxyCodeLine{00027\ \textcolor{comment}{*\ \ \ notice,\ this\ condition\ and\ the\ following\ disclaimer.\ \ \ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00028\ \textcolor{comment}{*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00029\ \textcolor{comment}{*\ THIS\ SOFTWARE\ IS\ PROVIDED\ BY\ THE\ COPYRIGHT\ HOLDERS\ AND\ \ \ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00030\ \textcolor{comment}{*\ CONTRIBUTORS\ "{}AS\ IS"{}\ AND\ ANY\ EXPRESS\ OR\ IMPLIED\ WARRANTIES,\ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00031\ \textcolor{comment}{*\ INCLUDING,\ BUT\ NOT\ LIMITED\ TO,\ THE\ IMPLIED\ WARRANTIES\ OF\ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00032\ \textcolor{comment}{*\ MERCHANTABILITY\ AND\ FITNESS\ FOR\ A\ PARTICULAR\ PURPOSE\ ARE\ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00033\ \textcolor{comment}{*\ DISCLAIMED.\ IN\ NO\ EVENT\ SHALL\ SEGGER\ Microcontroller\ BE\ LIABLE\ FOR\ *}}
+\DoxyCodeLine{00034\ \textcolor{comment}{*\ ANY\ DIRECT,\ INDIRECT,\ INCIDENTAL,\ SPECIAL,\ EXEMPLARY,\ OR\ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00035\ \textcolor{comment}{*\ CONSEQUENTIAL\ DAMAGES\ (INCLUDING,\ BUT\ NOT\ LIMITED\ TO,\ PROCUREMENT\ \ *}}
+\DoxyCodeLine{00036\ \textcolor{comment}{*\ OF\ SUBSTITUTE\ GOODS\ OR\ SERVICES;\ LOSS\ OF\ USE,\ DATA,\ OR\ PROFITS;\ \ \ \ *}}
+\DoxyCodeLine{00037\ \textcolor{comment}{*\ OR\ BUSINESS\ INTERRUPTION)\ HOWEVER\ CAUSED\ AND\ ON\ ANY\ THEORY\ OF\ \ \ \ \ \ *}}
+\DoxyCodeLine{00038\ \textcolor{comment}{*\ LIABILITY,\ WHETHER\ IN\ CONTRACT,\ STRICT\ LIABILITY,\ OR\ TORT\ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00039\ \textcolor{comment}{*\ (INCLUDING\ NEGLIGENCE\ OR\ OTHERWISE)\ ARISING\ IN\ ANY\ WAY\ OUT\ OF\ THE\ \ *}}
+\DoxyCodeLine{00040\ \textcolor{comment}{*\ USE\ OF\ THIS\ SOFTWARE,\ EVEN\ IF\ ADVISED\ OF\ THE\ POSSIBILITY\ OF\ SUCH\ \ \ *}}
+\DoxyCodeLine{00041\ \textcolor{comment}{*\ DAMAGE.\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00042\ \textcolor{comment}{*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00043\ \textcolor{comment}{**********************************************************************}}
+\DoxyCodeLine{00044\ \textcolor{comment}{*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00045\ \textcolor{comment}{*\ \ \ \ \ \ \ SystemView\ version:\ V3.12\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00046\ \textcolor{comment}{*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00047\ \textcolor{comment}{**********************************************************************}}
+\DoxyCodeLine{00048\ \textcolor{comment}{-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ END-\/OF-\/HEADER\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00049\ \textcolor{comment}{File\ \ \ \ :\ SEGGER\_SYSVIEW\_ConfDefaults.h}}
+\DoxyCodeLine{00050\ \textcolor{comment}{Purpose\ :\ Defines\ defaults\ for\ configurable\ defines\ used\ in}}
+\DoxyCodeLine{00051\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ \ SEGGER\ SystemView.}}
+\DoxyCodeLine{00052\ \textcolor{comment}{Revision:\ \$Rev:\ 9599\ \$}}
+\DoxyCodeLine{00053\ \textcolor{comment}{*/}}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ \textcolor{preprocessor}{\#ifndef\ SEGGER\_SYSVIEW\_CONFDEFAULTS\_H}}
+\DoxyCodeLine{00056\ \textcolor{preprocessor}{\#define\ SEGGER\_SYSVIEW\_CONFDEFAULTS\_H}}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00058\ \textcolor{comment}{/*********************************************************************}}
+\DoxyCodeLine{00059\ \textcolor{comment}{*}}
+\DoxyCodeLine{00060\ \textcolor{comment}{*\ \ \ \ \ \ \ \#include\ Section}}
+\DoxyCodeLine{00061\ \textcolor{comment}{*}}
+\DoxyCodeLine{00062\ \textcolor{comment}{**********************************************************************}}
+\DoxyCodeLine{00063\ \textcolor{comment}{*/}}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00065\ \textcolor{preprocessor}{\#include\ "{}SEGGER\_SYSVIEW\_Conf.h"{}}}
+\DoxyCodeLine{00066\ \textcolor{preprocessor}{\#include\ "{}SEGGER\_RTT\_Conf.h"{}}}
+\DoxyCodeLine{00067\ }
+\DoxyCodeLine{00068\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00069\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \{}
+\DoxyCodeLine{00070\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00071\ }
+\DoxyCodeLine{00072\ \textcolor{comment}{/*********************************************************************}}
+\DoxyCodeLine{00073\ \textcolor{comment}{*}}
+\DoxyCodeLine{00074\ \textcolor{comment}{*\ \ \ \ \ \ \ Configuration\ defaults}}
+\DoxyCodeLine{00075\ \textcolor{comment}{*}}
+\DoxyCodeLine{00076\ \textcolor{comment}{**********************************************************************}}
+\DoxyCodeLine{00077\ \textcolor{comment}{*/}}
+\DoxyCodeLine{00078\ }
+\DoxyCodeLine{00079\ \textcolor{comment}{//\ Number\ of\ bytes\ that\ SystemView\ uses\ for\ a\ buffer.}}
+\DoxyCodeLine{00080\ \textcolor{preprocessor}{\#ifndef\ \ \ SEGGER\_SYSVIEW\_RTT\_BUFFER\_SIZE}}
+\DoxyCodeLine{00081\ \textcolor{preprocessor}{\ \ \#define\ SEGGER\_SYSVIEW\_RTT\_BUFFER\_SIZE\ \ \ \ 1024}}
+\DoxyCodeLine{00082\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00083\ }
+\DoxyCodeLine{00084\ \textcolor{comment}{//\ The\ RTT\ channel\ that\ SystemView\ will\ use.}}
+\DoxyCodeLine{00085\ \textcolor{preprocessor}{\#ifndef\ \ \ SEGGER\_SYSVIEW\_RTT\_CHANNEL}}
+\DoxyCodeLine{00086\ \textcolor{preprocessor}{\ \ \#define\ SEGGER\_SYSVIEW\_RTT\_CHANNEL\ \ \ \ \ \ \ \ 0}}
+\DoxyCodeLine{00087\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00088\ \textcolor{comment}{//\ Sanity\ check\ of\ RTT\ channel}}
+\DoxyCodeLine{00089\ \textcolor{preprocessor}{\#if\ (SEGGER\_SYSVIEW\_RTT\_CHANNEL\ ==\ 0)\ \&\&\ (SEGGER\_RTT\_MAX\_NUM\_UP\_BUFFERS\ <\ 2)}}
+\DoxyCodeLine{00090\ \textcolor{preprocessor}{\ \ \#error\ "{}SEGGER\_RTT\_MAX\_NUM\_UP\_BUFFERS\ in\ SEGGER\_RTT\_Conf.h\ has\ to\ be\ >\ 1!"{}}}
+\DoxyCodeLine{00091\ \textcolor{preprocessor}{\#elif\ (SEGGER\_SYSVIEW\_RTT\_CHANNEL\ >=\ SEGGER\_RTT\_MAX\_NUM\_UP\_BUFFERS)}}
+\DoxyCodeLine{00092\ \textcolor{preprocessor}{\ \ \#error\ "{}SEGGER\_RTT\_MAX\_NUM\_UP\_BUFFERS\ \ in\ SEGGER\_RTT\_Conf.h\ has\ to\ be\ >\ SEGGER\_SYSVIEW\_RTT\_CHANNEL!"{}}}
+\DoxyCodeLine{00093\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00094\ }
+\DoxyCodeLine{00095\ \textcolor{comment}{//\ Place\ the\ SystemView\ buffer\ into\ its\ own/the\ RTT\ section}}
+\DoxyCodeLine{00096\ \textcolor{preprocessor}{\#if\ !(defined\ SEGGER\_SYSVIEW\_BUFFER\_SECTION)\ \&\&\ (defined\ SEGGER\_RTT\_SECTION)}}
+\DoxyCodeLine{00097\ \textcolor{preprocessor}{\ \ \#define\ SEGGER\_SYSVIEW\_BUFFER\_SECTION\ \ \ \ \ \ \ \ \ \ \ \ SEGGER\_RTT\_SECTION}}
+\DoxyCodeLine{00098\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00099\ }
+\DoxyCodeLine{00100\ \textcolor{comment}{//\ Retrieve\ a\ system\ timestamp.\ \ This\ gets\ the\ Cortex-\/M\ cycle\ counter.}}
+\DoxyCodeLine{00101\ \textcolor{preprocessor}{\#ifndef\ \ \ SEGGER\_SYSVIEW\_GET\_TIMESTAMP}}
+\DoxyCodeLine{00102\ \textcolor{preprocessor}{\ \ \#error\ "{}SEGGER\_SYSVIEW\_GET\_TIMESTAMP\ has\ to\ be\ defined\ in\ SEGGER\_SYSVIEW\_Conf.h!"{}}}
+\DoxyCodeLine{00103\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00104\ }
+\DoxyCodeLine{00105\ \textcolor{comment}{//\ Define\ number\ of\ valid\ bits\ low-\/order\ delivered\ by\ clock\ source.}}
+\DoxyCodeLine{00106\ \textcolor{preprocessor}{\#ifndef\ \ \ SEGGER\_SYSVIEW\_TIMESTAMP\_BITS}}
+\DoxyCodeLine{00107\ \textcolor{preprocessor}{\ \ \#define\ SEGGER\_SYSVIEW\_TIMESTAMP\_BITS\ \ \ \ \ 32}}
+\DoxyCodeLine{00108\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00109\ }
+\DoxyCodeLine{00110\ \textcolor{comment}{//\ Lowest\ Id\ reported\ by\ the\ Application.}}
+\DoxyCodeLine{00111\ \textcolor{preprocessor}{\#ifndef\ \ \ SEGGER\_SYSVIEW\_ID\_BASE\ }}
+\DoxyCodeLine{00112\ \textcolor{preprocessor}{\ \ \#define\ SEGGER\_SYSVIEW\_ID\_BASE\ \ \ \ \ \ \ \ \ \ \ \ 0}}
+\DoxyCodeLine{00113\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00114\ }
+\DoxyCodeLine{00115\ \textcolor{comment}{//\ Number\ of\ bits\ to\ shift\ Ids\ to\ save\ bandwidth}}
+\DoxyCodeLine{00116\ \textcolor{preprocessor}{\#ifndef\ \ \ SEGGER\_SYSVIEW\_ID\_SHIFT}}
+\DoxyCodeLine{00117\ \textcolor{preprocessor}{\ \ \#define\ SEGGER\_SYSVIEW\_ID\_SHIFT\ \ \ \ \ \ \ \ \ \ \ 0}}
+\DoxyCodeLine{00118\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00119\ }
+\DoxyCodeLine{00120\ \textcolor{preprocessor}{\#ifndef\ \ \ SEGGER\_SYSVIEW\_GET\_INTERRUPT\_ID}}
+\DoxyCodeLine{00121\ \textcolor{preprocessor}{\ \ \#error\ "{}SEGGER\_SYSVIEW\_GET\_INTERRUPT\_ID\ has\ to\ be\ defined\ in\ SEGGER\_SYSVIEW\_Conf.h!"{}}}
+\DoxyCodeLine{00122\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00123\ }
+\DoxyCodeLine{00124\ \textcolor{preprocessor}{\#ifndef\ \ \ SEGGER\_SYSVIEW\_MAX\_ARGUMENTS}}
+\DoxyCodeLine{00125\ \textcolor{preprocessor}{\ \ \#define\ SEGGER\_SYSVIEW\_MAX\_ARGUMENTS\ \ \ \ \ \ 16}}
+\DoxyCodeLine{00126\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00127\ }
+\DoxyCodeLine{00128\ \textcolor{preprocessor}{\#ifndef\ \ \ SEGGER\_SYSVIEW\_MAX\_STRING\_LEN}}
+\DoxyCodeLine{00129\ \textcolor{preprocessor}{\ \ \#define\ SEGGER\_SYSVIEW\_MAX\_STRING\_LEN\ \ \ \ \ 128}}
+\DoxyCodeLine{00130\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00131\ }
+\DoxyCodeLine{00132\ \textcolor{preprocessor}{\#ifndef\ \ \ SEGGER\_SYSVIEW\_PRINTF\_IMPLICIT\_FORMAT}}
+\DoxyCodeLine{00133\ \textcolor{preprocessor}{\ \ \#define\ SEGGER\_SYSVIEW\_PRINTF\_IMPLICIT\_FORMAT\ 0}}
+\DoxyCodeLine{00134\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00135\ }
+\DoxyCodeLine{00136\ \textcolor{comment}{//\ Use\ a\ static\ buffer\ instead\ of\ a\ buffer\ on\ the\ stack\ for\ packets}}
+\DoxyCodeLine{00137\ \textcolor{preprocessor}{\#ifndef\ \ \ SEGGER\_SYSVIEW\_USE\_STATIC\_BUFFER}}
+\DoxyCodeLine{00138\ \textcolor{preprocessor}{\ \ \#define\ SEGGER\_SYSVIEW\_USE\_STATIC\_BUFFER\ \ 1}}
+\DoxyCodeLine{00139\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00140\ }
+\DoxyCodeLine{00141\ \textcolor{comment}{//\ Maximum\ packet\ size\ used\ by\ SystemView\ for\ the\ static\ buffer}}
+\DoxyCodeLine{00142\ \textcolor{preprocessor}{\#ifndef\ \ \ SEGGER\_SYSVIEW\_MAX\_PACKET\_SIZE}}
+\DoxyCodeLine{00143\ \textcolor{preprocessor}{\ \ \#define\ SEGGER\_SYSVIEW\_MAX\_PACKET\_SIZE\ \ \ SEGGER\_SYSVIEW\_INFO\_SIZE\ +\ SEGGER\_SYSVIEW\_MAX\_STRING\_LEN\ +\ 2\ *\ SEGGER\_SYSVIEW\_QUANTA\_U32\ +\ SEGGER\_SYSVIEW\_MAX\_ARGUMENTS\ *\ SEGGER\_SYSVIEW\_QUANTA\_U32}}
+\DoxyCodeLine{00144\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00145\ }
+\DoxyCodeLine{00146\ \textcolor{comment}{//\ Use\ post-\/mortem\ analysis\ instead\ of\ real-\/time\ analysis}}
+\DoxyCodeLine{00147\ \textcolor{preprocessor}{\#ifndef\ \ \ SEGGER\_SYSVIEW\_POST\_MORTEM\_MODE}}
+\DoxyCodeLine{00148\ \textcolor{preprocessor}{\ \ \#define\ SEGGER\_SYSVIEW\_POST\_MORTEM\_MODE\ \ \ 0}}
+\DoxyCodeLine{00149\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00150\ }
+\DoxyCodeLine{00151\ \textcolor{comment}{//\ Configure\ how\ frequently\ syncronization\ is\ sent}}
+\DoxyCodeLine{00152\ \textcolor{preprocessor}{\#ifndef\ \ \ SEGGER\_SYSVIEW\_SYNC\_PERIOD\_SHIFT}}
+\DoxyCodeLine{00153\ \textcolor{preprocessor}{\ \ \#define\ SEGGER\_SYSVIEW\_SYNC\_PERIOD\_SHIFT\ \ 8}}
+\DoxyCodeLine{00154\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00155\ }
+\DoxyCodeLine{00156\ \textcolor{comment}{//\ Lock\ SystemView\ (nestable)}}
+\DoxyCodeLine{00157\ \textcolor{preprocessor}{\#ifndef\ \ \ SEGGER\_SYSVIEW\_LOCK}}
+\DoxyCodeLine{00158\ \textcolor{preprocessor}{\ \ \#define\ SEGGER\_SYSVIEW\_LOCK()\ \ \ \ \ \ \ \ \ \ \ \ \ SEGGER\_RTT\_LOCK()}}
+\DoxyCodeLine{00159\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00160\ }
+\DoxyCodeLine{00161\ \textcolor{comment}{//\ Unlock\ SystemView\ (nestable)}}
+\DoxyCodeLine{00162\ \textcolor{preprocessor}{\#ifndef\ \ \ SEGGER\_SYSVIEW\_UNLOCK}}
+\DoxyCodeLine{00163\ \textcolor{preprocessor}{\ \ \#define\ SEGGER\_SYSVIEW\_UNLOCK()\ \ \ \ \ \ \ \ \ \ \ SEGGER\_RTT\_UNLOCK()}}
+\DoxyCodeLine{00164\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00165\ }
+\DoxyCodeLine{00166\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00167\ \}}
+\DoxyCodeLine{00168\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00169\ }
+\DoxyCodeLine{00170\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00171\ }
+\DoxyCodeLine{00172\ \textcolor{comment}{/***************************\ End\ of\ file\ ****************************/}}
+
+\end{DoxyCode}

@@ -1,0 +1,26 @@
+var struct_d_b_g_m_c_u___type_def =
+[
+    [ "APB1HFZ1", "struct_d_b_g_m_c_u___type_def.html#aec754f328723263fec5e157d06720128", null ],
+    [ "APB1LFZ1", "struct_d_b_g_m_c_u___type_def.html#ade78d6c1b3af2409a6b3a7f7ccc62db3", null ],
+    [ "APB2FZ1", "struct_d_b_g_m_c_u___type_def.html#a1da46d5c89c571f80d2976cd3cabaa52", null ],
+    [ "APB3FZ1", "struct_d_b_g_m_c_u___type_def.html#a49a2f06534a2aa7c963e33fb819ed717", null ],
+    [ "APB4FZ1", "struct_d_b_g_m_c_u___type_def.html#a11a649a39dcd7c14e9d08c02fdf23188", null ],
+    [ "CIDR0", "struct_d_b_g_m_c_u___type_def.html#a4251fb34556fa52aaded20acdfa3c09e", null ],
+    [ "CIDR1", "struct_d_b_g_m_c_u___type_def.html#a929f2d4e6fa1f7d8acf7a85f60d729aa", null ],
+    [ "CIDR2", "struct_d_b_g_m_c_u___type_def.html#a899def83ae7e50fd889b0ff3a7200b87", null ],
+    [ "CIDR3", "struct_d_b_g_m_c_u___type_def.html#aa0c05391c70942f7b6d70d9a7669fff1", null ],
+    [ "CR", "struct_d_b_g_m_c_u___type_def.html#a15981828f2b915d38570cf6684e99a53", null ],
+    [ "IDCODE", "struct_d_b_g_m_c_u___type_def.html#a0cc3561c124d06bb57dfa855e43ed99f", null ],
+    [ "PIDR0", "struct_d_b_g_m_c_u___type_def.html#aedbef06ecb7be4c8924830b0dfe80524", null ],
+    [ "PIDR1", "struct_d_b_g_m_c_u___type_def.html#aa9b45376515ccd8f0b1849c52ef9c11d", null ],
+    [ "PIDR2", "struct_d_b_g_m_c_u___type_def.html#a880d3a2e95aa53ef8f16e34db183d4f7", null ],
+    [ "PIDR3", "struct_d_b_g_m_c_u___type_def.html#af167e600bc8005e14aeb850fa2be7780", null ],
+    [ "PIDR4", "struct_d_b_g_m_c_u___type_def.html#a0b0b1c1be440af57d3bf196703745cbf", null ],
+    [ "RESERVED10", "struct_d_b_g_m_c_u___type_def.html#afc0bdc356fcf3977d8f53b063155e41b", null ],
+    [ "RESERVED4", "struct_d_b_g_m_c_u___type_def.html#af30b2b29d8a114933db69ce77f6bb8f3", null ],
+    [ "RESERVED5", "struct_d_b_g_m_c_u___type_def.html#a12d302a1277fe4f4c5efecb996a70707", null ],
+    [ "RESERVED6", "struct_d_b_g_m_c_u___type_def.html#ae4670d84a9e3cde5490e47781665c9fc", null ],
+    [ "RESERVED7", "struct_d_b_g_m_c_u___type_def.html#a39b1f573d3b83ad5d6a18e5a632fb530", null ],
+    [ "RESERVED8", "struct_d_b_g_m_c_u___type_def.html#ade14a892a72d72b9414be3de6ad38982", null ],
+    [ "RESERVED9", "struct_d_b_g_m_c_u___type_def.html#a0a70e168bb032f762787ee8c419aae4f", null ]
+];

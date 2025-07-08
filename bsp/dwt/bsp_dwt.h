@@ -1,16 +1,19 @@
 /**
- ******************************************************************************
- * @file	bsp_dwt.h
- * @author  Wang Hongxi
- * @author  modified by NeoZng
- * @version V1.2.0
- * @date    2022/3/8
- * @brief
- ******************************************************************************
- * @attention
- *
- ******************************************************************************
+ * @file bsp_dwt.h
+ * @brief DWT延时 软件延时库头文件
+ * @author TuxMonkey (nqx2004@gmail.com)
+ * @version 1.0
+ * @date 2025-07-08
+ * 
+ * @copyright Copyright (c) 2025  DLMU-C.ONE
+ * 
+ * @par 修改日志:
+ * <table>
+ * <tr><th>Date       <th>Version <th>Author  <th>Description
+ * <tr><td>2025-07-08 <td>1.0     <td>TuxMonkey     <td>内容
+ * </table>
  */
+
 #ifndef _BSP_DWT_H
 #define _BSP_DWT_H
 

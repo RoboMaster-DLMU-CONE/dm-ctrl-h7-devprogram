@@ -1,0 +1,60 @@
+\doxysection{arm\+\_\+fir\+\_\+decimate\+\_\+instance\+\_\+f32 Struct Reference}
+\hypertarget{structarm__fir__decimate__instance__f32}{}\label{structarm__fir__decimate__instance__f32}\index{arm\_fir\_decimate\_instance\_f32@{arm\_fir\_decimate\_instance\_f32}}
+
+
+Instance structure for floating-\/point FIR decimator.  
+
+
+
+
+{\ttfamily \#include $<$arm\+\_\+math.\+h$>$}
+
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+uint8\+\_\+t \mbox{\hyperlink{structarm__fir__decimate__instance__f32_a76a8b2161731638eb3d67f277919f95d}{M}}
+\item 
+uint16\+\_\+t \mbox{\hyperlink{structarm__fir__decimate__instance__f32_a2aa2986129db8affef03ede88dd45a03}{num\+Taps}}
+\item 
+const float32\+\_\+t \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structarm__fir__decimate__instance__f32_a1176bbb7781987429ffbafa7c04aea8b}{p\+Coeffs}}
+\item 
+float32\+\_\+t \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structarm__fir__decimate__instance__f32_a7e6ba7d124401966455d43e18059b20b}{p\+State}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Instance structure for floating-\/point FIR decimator. 
+
+\label{doc-variable-members}
+\Hypertarget{structarm__fir__decimate__instance__f32_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{structarm__fir__decimate__instance__f32_a76a8b2161731638eb3d67f277919f95d}\index{arm\_fir\_decimate\_instance\_f32@{arm\_fir\_decimate\_instance\_f32}!M@{M}}
+\index{M@{M}!arm\_fir\_decimate\_instance\_f32@{arm\_fir\_decimate\_instance\_f32}}
+\doxysubsubsection{\texorpdfstring{M}{M}}
+{\footnotesize\ttfamily \label{structarm__fir__decimate__instance__f32_a76a8b2161731638eb3d67f277919f95d} 
+uint8\+\_\+t arm\+\_\+fir\+\_\+decimate\+\_\+instance\+\_\+f32\+::M}
+
+decimation factor. \Hypertarget{structarm__fir__decimate__instance__f32_a2aa2986129db8affef03ede88dd45a03}\index{arm\_fir\_decimate\_instance\_f32@{arm\_fir\_decimate\_instance\_f32}!numTaps@{numTaps}}
+\index{numTaps@{numTaps}!arm\_fir\_decimate\_instance\_f32@{arm\_fir\_decimate\_instance\_f32}}
+\doxysubsubsection{\texorpdfstring{numTaps}{numTaps}}
+{\footnotesize\ttfamily \label{structarm__fir__decimate__instance__f32_a2aa2986129db8affef03ede88dd45a03} 
+uint16\+\_\+t arm\+\_\+fir\+\_\+decimate\+\_\+instance\+\_\+f32\+::num\+Taps}
+
+number of coefficients in the filter. \Hypertarget{structarm__fir__decimate__instance__f32_a1176bbb7781987429ffbafa7c04aea8b}\index{arm\_fir\_decimate\_instance\_f32@{arm\_fir\_decimate\_instance\_f32}!pCoeffs@{pCoeffs}}
+\index{pCoeffs@{pCoeffs}!arm\_fir\_decimate\_instance\_f32@{arm\_fir\_decimate\_instance\_f32}}
+\doxysubsubsection{\texorpdfstring{pCoeffs}{pCoeffs}}
+{\footnotesize\ttfamily \label{structarm__fir__decimate__instance__f32_a1176bbb7781987429ffbafa7c04aea8b} 
+const float32\+\_\+t \texorpdfstring{$\ast$}{*} arm\+\_\+fir\+\_\+decimate\+\_\+instance\+\_\+f32\+::p\+Coeffs}
+
+points to the coefficient array. The array is of length num\+Taps. \Hypertarget{structarm__fir__decimate__instance__f32_a7e6ba7d124401966455d43e18059b20b}\index{arm\_fir\_decimate\_instance\_f32@{arm\_fir\_decimate\_instance\_f32}!pState@{pState}}
+\index{pState@{pState}!arm\_fir\_decimate\_instance\_f32@{arm\_fir\_decimate\_instance\_f32}}
+\doxysubsubsection{\texorpdfstring{pState}{pState}}
+{\footnotesize\ttfamily \label{structarm__fir__decimate__instance__f32_a7e6ba7d124401966455d43e18059b20b} 
+float32\+\_\+t \texorpdfstring{$\ast$}{*} arm\+\_\+fir\+\_\+decimate\+\_\+instance\+\_\+f32\+::p\+State}
+
+points to the state variable array. The array is of length num\+Taps+block\+Size-\/1. 
+
+The documentation for this struct was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+C\+:/\+Users/\+ASUS/\+Desktop/dm-\/ctrl\+H7-\/balance-\/9025test/\+Middlewares/\+ST/\+ARM/\+DSP/\+Inc/arm\+\_\+math.\+h\item 
+C\+:/\+Users/\+ASUS/\+Desktop/dm-\/ctrl\+H7-\/balance-\/9025test/\+Middlewares/\+ST/\+ARM/\+DSP/\+Include/dsp/filtering\+\_\+functions.\+h\end{DoxyCompactItemize}
