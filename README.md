@@ -7,6 +7,8 @@
 - CAN通信
 - 
 
+motor control task still not inited
+
 #注意事项：
 CubeMX生成时会覆盖portmacro.h文件，请自行修改回带有头文件的版本。
 
