@@ -1,13 +1,19 @@
 /**
  * @file bsp_usart.c
- * @author neozng
- * @brief  串口bsp层的实现
- * @version beta
- * @date 2022-11-01
- *
- * @copyright Copyright (c) 2022
- *
+ * @brief USART驱动实现
+ * @author TuxMonkey (nqx2004@gmail.com)
+ * @version 1.0
+ * @date 2025-07-08
+ * 
+ * @copyright Copyright (c) 2025  DLMU-C.ONE
+ * 
+ * @par 修改日志:
+ * <table>
+ * <tr><th>Date       <th>Version <th>Author  <th>Description
+ * <tr><td>2025-07-08 <td>1.0     <td>TuxMonkey     <td>内容
+ * </table>
  */
+
 #include "bsp_usart.h"
 #include "bsp_log.h"
 #include "stdlib.h"
@@ -35,6 +41,12 @@ void USARTServiceInit(USARTInstance *_instance)
     __HAL_DMA_DISABLE_IT(_instance->usart_handle->hdmarx, DMA_IT_HT);
 }
 
+/**
+ * @brief 注册一个串口实例
+ * @param  init_config      USART初始化配置
+ * @return USARTInstance*   返回注册的USART实例指针
+ */
+
 USARTInstance *USARTRegister(USART_Init_Config_s *init_config)
 {
     if (idx >= DEVICE_USART_CNT) // 超过最大实例数
@@ -59,6 +71,13 @@ USARTInstance *USARTRegister(USART_Init_Config_s *init_config)
 }
 
 /* @todo 当前仅进行了形式上的封装,后续要进一步考虑是否将module的行为与bsp完全分离 */
+/**
+ * @brief 通过USART发送数据
+ * @param  _instance        USART实例指针
+ * @param  send_buf         发送数据缓冲区
+ * @param  send_size        发送数据长度
+ * @param  mode             发送模式
+ */
 void USARTSend(USARTInstance *_instance, uint8_t *send_buf, uint16_t send_size, USART_TRANSFER_MODE mode)
 {
     switch (mode)
@@ -79,6 +98,9 @@ void USARTSend(USARTInstance *_instance, uint8_t *send_buf, uint16_t send_size, 
     }
 }
 
+/**
+ * @brief 检查USART实例是否准备好发送数据
+ */
 /* 串口发送时,gstate会被设为BUSY_TX */
 uint8_t USARTIsReady(USARTInstance *_instance)
 {

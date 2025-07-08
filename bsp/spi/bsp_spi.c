@@ -1,3 +1,19 @@
+/**
+ * @file bsp_spi.c
+ * @brief SPI驱动
+ * @author TuxMonkey (nqx2004@gmail.com)
+ * @version 1.0
+ * @date 2025-07-08
+ * 
+ * @copyright Copyright (c) 2025  DLMU-C.ONE
+ * 
+ * @par 修改日志:
+ * <table>
+ * <tr><th>Date       <th>Version <th>Author  <th>Description
+ * <tr><td>2025-07-08 <td>1.0     <td>TuxMonkey     <td>内容
+ * </table>
+ */
+
 #include "bsp_spi.h"
 #include "memory.h"
 #include "stdlib.h"
@@ -6,6 +22,12 @@
 static SPIInstance *spi_instance[SPI_DEVICE_CNT] = {NULL};
 static uint8_t idx = 0;                         // 配合中断以及初始化
 uint8_t SPIDeviceOnGoing[SPI_DEVICE_CNT] = {1}; // 用于判断当前spi是否正在传输,防止多个模块同时使用一个spi总线 (0: 正在传输, 1: 未传输)
+
+/**
+ * @brief 注册一个SPI实例
+ * @param  conf             SPI初始化配置
+ * @return SPIInstance*    返回注册的SPI实例指针
+ */
 
 SPIInstance *SPIRegister(SPI_Init_Config_s *conf)
 {
@@ -38,6 +60,13 @@ SPIInstance *SPIRegister(SPI_Init_Config_s *conf)
     return instance;
 }
 
+/**
+ * @brief SPI传输函数
+ * @param  spi_ins          SPI实例
+ * @param  ptr_data         数据指针
+ * @param  len              数据长度
+ */
+
 void SPITransmit(SPIInstance *spi_ins, uint8_t *ptr_data, uint8_t len)
 {
     // 拉低片选,开始传输(选中从机)
@@ -61,6 +90,13 @@ void SPITransmit(SPIInstance *spi_ins, uint8_t *ptr_data, uint8_t len)
         break;
     }
 }
+
+/**
+ * @brief SPI接收函数
+ * @param  spi_ins          SPI实例
+ * @param  ptr_data         数据指针
+ * @param  len              数据长度
+ */
 
 void SPIRecv(SPIInstance *spi_ins, uint8_t *ptr_data, uint8_t len)
 {
@@ -88,6 +124,14 @@ void SPIRecv(SPIInstance *spi_ins, uint8_t *ptr_data, uint8_t len)
         break;
     }
 }
+
+/**
+ * @brief SPI双向传输函数
+ * @param  [in] spi_ins          SPI实例
+ * @param  [in] ptr_data_rx      接收数据指针
+ * @param  [in] ptr_data_tx      发送数据指针
+ * @param  [in] len              数据长度
+ */
 
 void SPITransRecv(SPIInstance *spi_ins, uint8_t *ptr_data_rx, uint8_t *ptr_data_tx, uint8_t len)
 {
@@ -135,6 +179,12 @@ void SPITransRecv(SPIInstance *spi_ins, uint8_t *ptr_data_rx, uint8_t *ptr_data_
         break;
     }
 }
+
+/**
+ * @brief SPI设置模式函数
+ * @param  spi_ins          SPI实例
+ * @param  spi_mode         SPI工作模式
+ */
 
 void SPISetMode(SPIInstance *spi_ins, SPI_TXRX_MODE_e spi_mode)
 {

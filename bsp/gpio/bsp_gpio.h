@@ -1,3 +1,19 @@
+/**
+ * @file bsp_gpio.h
+ * @brief 
+ * @author TuxMonkey (nqx2004@gmail.com)
+ * @version 1.0
+ * @date 2025-07-08
+ * 
+ * @copyright Copyright (c) 2025  DLMU-C.ONE
+ * 
+ * @par 修改日志:
+ * <table>
+ * <tr><th>Date       <th>Version <th>Author  <th>Description
+ * <tr><td>2025-07-08 <td>1.0     <td>TuxMonkey     <td>内容
+ * </table>
+ */
+
 #include "gpio.h"
 #include "stdint.h"
 
@@ -62,7 +78,7 @@ GPIOInstance *GPIORegister(GPIO_Init_Config_s *GPIO_config);
  *
  * @param _instance
  */
-void GPIOToggel(GPIOInstance *_instance);
+void GPIOToggle(GPIOInstance *_instance);
 
 /**
  * @brief 设置GPIO电平

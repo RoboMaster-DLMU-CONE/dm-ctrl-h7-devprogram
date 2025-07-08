@@ -1,3 +1,19 @@
+/**
+ * @file bsp_spi.h
+ * @brief SPI驱动头文件
+ * @author TuxMonkey (nqx2004@gmail.com)
+ * @version 1.0
+ * @date 2025-07-08
+ * 
+ * @copyright Copyright (c) 2025  DLMU-C.ONE
+ * 
+ * @par 修改日志:
+ * <table>
+ * <tr><th>Date       <th>Version <th>Author  <th>Description
+ * <tr><td>2025-07-08 <td>1.0     <td>TuxMonkey     <td>内容
+ * </table>
+ */
+
 #include "spi.h"
 #include "stdint.h"
 #include "gpio.h"

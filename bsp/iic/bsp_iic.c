@@ -1,3 +1,20 @@
+/**
+ * @file bsp_iic.c
+ * @brief 
+ * @author TuxMonkey (nqx2004@gmail.com)
+ * @version 1.0
+ * @date 2025-07-08
+ * 
+ * @copyright Copyright (c) 2025  DLMU-C.ONE
+ * 
+ * @par 修改日志:
+ * <table>
+ * <tr><th>Date       <th>Version <th>Author  <th>Description
+ * <tr><td>2025-07-08 <td>1.0     <td>TuxMonkey     <td>内容
+ * </table>
+ */
+
+
 #include "bsp_iic.h"
 #include "memory.h"
 #include "stdlib.h"
@@ -5,6 +22,11 @@
 static uint8_t idx = 0; // 配合中断以及初始化
 static IICInstance *iic_instance[IIC_DEVICE_CNT] = {NULL};
 
+/**
+ * @brief 注册IIC实例
+ * @param  conf             IIC配置结构体
+ * @return IICInstance*    指向新注册的IIC实例
+ */
 IICInstance *IICRegister(IIC_Init_Config_s *conf)
 {
     if (idx >= MX_IIC_SLAVE_CNT) // 超过最大实例数
@@ -25,6 +47,12 @@ IICInstance *IICRegister(IIC_Init_Config_s *conf)
     return instance;
 }
 
+/**
+ * @brief 设置IIC工作模式
+ * @param  [in] iic              IIC实例
+ * @param  [in] mode             工作模式
+ */
+
 void IICSetMode(IICInstance *iic, IIC_Work_Mode_e mode)
 { // HAL自带重入保护,不需要手动终止或等待传输完成
     if (iic->work_mode != mode)
@@ -32,6 +60,14 @@ void IICSetMode(IICInstance *iic, IIC_Work_Mode_e mode)
         iic->work_mode = mode; // 如果不同才需要修改
     }
 }
+
+/**
+ * @brief 发送数据
+ * @param  [in] iic              IIC实例
+ * @param  [in] data             数据
+ * @param  [in] size             数据长度
+ * @param  [in] seq_mode         模式
+ */
 
 void IICTransmit(IICInstance *iic, uint8_t *data, uint16_t size, IIC_Seq_Mode_e seq_mode)
 {
@@ -65,6 +101,15 @@ void IICTransmit(IICInstance *iic, uint8_t *data, uint16_t size, IIC_Seq_Mode_e 
             ; // 未知传输模式, 程序停止
     }
 }
+
+/**
+ * @brief 接收数据
+ * @param  [in] iic              IIC实例
+ * @param  [in] data             数据
+ * @param  [in] size             数据长度
+ * @param  [in] seq_mode         模式
+ * @return void
+ */
 
 void IICReceive(IICInstance *iic, uint8_t *data, uint16_t size, IIC_Seq_Mode_e seq_mode)
 {
@@ -102,6 +147,16 @@ void IICReceive(IICInstance *iic, uint8_t *data, uint16_t size, IIC_Seq_Mode_e s
         break;
     }
 }
+
+/**
+ * @brief 设置IIC内存访问模式
+ * @param  [in] iic              IIC实例
+ * @param  [in] mem_addr         内存地址
+ * @param  [in] data             数据
+ * @param  [in] size             数据长度
+ * @param  [in] mem_mode         内存访问模式
+ * @param  [in] mem8bit_flag    8位内存地址标志
+ */
 
 void IICAccessMem(IICInstance *iic, uint16_t mem_addr, uint8_t *data, uint16_t size, IIC_Mem_Mode_e mem_mode, uint8_t mem8bit_flag)
 {

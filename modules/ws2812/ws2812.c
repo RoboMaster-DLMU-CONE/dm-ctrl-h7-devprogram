@@ -1,8 +1,30 @@
+/**
+ * @file ws2812.c
+ * @brief WS2812 LED driver
+ * @author TuxMonkey (nqx2004@gmail.com)
+ * @version 1.0
+ * @date 2025-07-08
+ * 
+ * @copyright Copyright (c) 2025  DLMU-C.ONE
+ * 
+ * @par 修改日志:
+ * <table>
+ * <tr><th>Date       <th>Version <th>Author  <th>Description
+ * <tr><td>2025-07-08 <td>1.0     <td>TuxMonkey     <td>内容
+ * </table>
+ */
+
 #include "ws2812.h"
 
 #define WS2812_LowLevel    0xC0     // 0码
 #define WS2812_HighLevel   0xF0     // 1码
 
+/**
+ * @brief 
+ * @param  [in] r                My Param doc
+ * @param  [in] g                My Param doc
+ * @param  [in] b                My Param doc
+ */
 void WS2812_Ctrl(uint8_t r, uint8_t g, uint8_t b)
 {
     uint8_t txbuf[24];
