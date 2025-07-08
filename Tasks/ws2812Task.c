@@ -28,7 +28,18 @@ void ws2812Task(void const * argument)
         r=0;g=0;b=255;
         WS2812_Ctrl(r, g, b);
         delay_ticks(1000);
-
+        r=0;g=255;b=255;
+        WS2812_Ctrl(r, g, b);
+        delay_ticks(1000); // 使用延时函数代替osDelay，避免任务切换失败
+        r=255;g=255;b=0;
+        WS2812_Ctrl(r, g, b);
+        delay_ticks(1000);
+        r=255;g=0;b=255;
+        WS2812_Ctrl(r, g, b);
+        delay_ticks(1000);
+        // r=255;g=255;b=255;
+        // WS2812_Ctrl(r, g, b);
+        // delay_ticks(1000);
         // osDelay(1);
         // osDelay(100);
         osDelay(10);//每个任务最后都要写在while里，要不然会导致任务切换失败
