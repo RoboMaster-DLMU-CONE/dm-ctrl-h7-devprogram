@@ -34,26 +34,38 @@ void ws2812Task(void const * argument)
 {
 	while (1)
 	{
-	    // WS2812_Ctrl(r, g, b);
+        
+        //remind for waring
+        r=255;g=255;b=0;//黄色
+        WS2812_Ctrl(r, g, b);
+        delay_ticks(500);
+
+        r=0;g=0;b=0;//归位 因为rtos会一直循环
+        WS2812_Ctrl(r, g, b);
+        delay_ticks(500);
+
+        //
+
+        // WS2812_Ctrl(r, g, b);
         // r++;
         // g += 5;
         // b += 10;
 
-        r=0;g=255;b=0;//绿色
-        WS2812_Ctrl(r, g, b);
-        delay_ticks(500); // 使用延时函数代替osDelay，避免任务切换失败
-        r=0;g=0;b=255;//蓝色
-        WS2812_Ctrl(r, g, b);
-        delay_ticks(500);
-        r=0;g=255;b=255;//青色
-        WS2812_Ctrl(r, g, b);
-        delay_ticks(500);
-        r=255;g=255;b=0;//黄色
-        WS2812_Ctrl(r, g, b);
-        delay_ticks(500);
-        r=255;g=0;b=255;//紫色
-        WS2812_Ctrl(r, g, b);
-        delay_ticks(500);
+        // r=0;g=255;b=0;//绿色
+        // WS2812_Ctrl(r, g, b);
+        // delay_ticks(500); // 使用延时函数代替osDelay，避免任务切换失败
+
+        // r=0;g=0;b=255;//蓝色
+        // WS2812_Ctrl(r, g, b);
+        // delay_ticks(500);
+
+        // r=0;g=255;b=255;//青色
+        // WS2812_Ctrl(r, g, b);
+        // delay_ticks(500);
+
+        // r=255;g=0;b=255;//紫色
+        // WS2812_Ctrl(r, g, b);
+        // delay_ticks(500);
 
         // r=255;g=255;b=255;
         // WS2812_Ctrl(r, g, b);

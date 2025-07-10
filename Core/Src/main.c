@@ -118,8 +118,10 @@ int main(void)
   RobotInit(); // 唯一的初始化函数
   // LOGINFO("[main] SystemInit() and RobotInit() done");
 
+  WS2812_Ctrl(0, 0, 0); // 初始化时的 WS2812 LED灯，红色
   WS2812_Ctrl(255, 0, 0); // 初始化时的 WS2812 LED灯，红色
-  HAL_Delay(300);
+  HAL_Delay(30);
+
   /* USER CODE END 2 */
 
   /* Call init function for freertos objects (in cmsis_os2.c) */
@@ -135,7 +137,7 @@ int main(void)
   while (1)
   {
     /* USER CODE END WHILE */
-
+    
     /* USER CODE BEGIN 3 */
   }
   /* USER CODE END 3 */

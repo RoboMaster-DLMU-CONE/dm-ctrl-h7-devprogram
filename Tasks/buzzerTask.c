@@ -349,11 +349,21 @@ void systemstart_song(void)
 	// delay_ticks(450);
 	// buzzer_note(120,0.5);//高音sol
 	// delay_ticks(550);
-	SongLaoda();
+	// SongLaoda();
+	SongDJI();
 
 	buzzer_off();
 }
 
+void SongDJI(void)
+{
+	buzzer_note(80,0.5);//高音do
+	delay_ticks(450);
+	buzzer_note(90,0.5);//高音re
+	delay_ticks(450);
+	buzzer_note(120,0.5);//高音sol
+	delay_ticks(550);
+}
 
 void buzzerTask(void const * argument)
 {
