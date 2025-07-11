@@ -119,6 +119,7 @@ int main(void)
   // LOGINFO("[main] SystemInit() and RobotInit() done");
 
   WS2812_Ctrl(0, 0, 0); // 初始化时的 WS2812 LED灯，红色
+  HAL_Delay(100);
   WS2812_Ctrl(255, 0, 0); // 初始化时的 WS2812 LED灯，红色
   HAL_Delay(30);
 
