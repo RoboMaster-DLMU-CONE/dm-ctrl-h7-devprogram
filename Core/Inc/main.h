@@ -65,6 +65,8 @@ void Error_Handler(void);
 #define ACC_INT_GPIO_Port GPIOE
 #define GYRO_INT_Pin GPIO_PIN_12
 #define GYRO_INT_GPIO_Port GPIOE
+#define USER_KEY_Pin GPIO_PIN_15
+#define USER_KEY_GPIO_Port GPIOA
 
 /* USER CODE BEGIN Private defines */
 

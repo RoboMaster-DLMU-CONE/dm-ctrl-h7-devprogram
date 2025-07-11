@@ -9,5 +9,13 @@
 
 /*---------------------FUNCTIONS---------------------*/
 void ws2812Task(void const * argument);
+void BlinkYellow(void);
+void BlinkRed(void);
+void BlinkBlue(void);
+void BlinkGreen(void);
+void BlinkWhite(void);
+void BlinkCyan(void);
+void BlinkPurple(void);
+
 
 #endif

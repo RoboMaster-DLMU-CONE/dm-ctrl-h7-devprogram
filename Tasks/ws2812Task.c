@@ -4,9 +4,9 @@
  * @author TuxMonkey (nqx2004@gmail.com)
  * @version 1.0
  * @date 2025-07-08
- * 
+ *
  * @copyright Copyright (c) 2025  DLMU-C.ONE
- * 
+ *
  * @par 修改日志:
  * <table>
  * <tr><th>Date       <th>Version <th>Author  <th>Description
@@ -20,6 +20,8 @@
 #include "tim.h"
 #include "delayticks.h"
 
+#include "robot_def.h"
+
 /*---------------------VARIABLES---------------------*/
 uint8_t r = 0;
 uint8_t g = 0;
@@ -30,19 +32,132 @@ uint8_t b = 0;
  * @brief WS2812 LED control task
  * @param  argument
  */
-void ws2812Task(void const * argument)
+void ws2812Task(void const *argument)
 {
-	while (1)
-	{
-        
-        //remind for waring
-        r=255;g=255;b=0;//黄色
-        WS2812_Ctrl(r, g, b);
-        delay_ticks(500);
+        while (1)
+        {
+                ////Test for mode changes
+                // if(HAL_GPIO_ReadPin(USER_KEY_GPIO_Port, USER_KEY_Pin) == 0) // 读取用户按键状态,可以用于调试或其他功能
+                // {
+                //         delay_ticks(50);
+                //         if(HAL_GPIO_ReadPin(USER_KEY_GPIO_Port, USER_KEY_Pin) == 0)
+                //         {
+                //                 RobotMode ++;
+                //                 if (RobotMode > 5)
+                //                 {
+                //                         RobotMode = 0; // 如果超过最大模式,则重置为0
+                //                 } 
+                //         }
+                // }
+                // else{}
+                
+                switch (RobotMode)
+                {
+                case NORMAL_MODE:
+                        BlinkGreen();
+                        break;
+                case SYS_ERROR_OCCURRED:
+                        BlinkRed();
+                        break;
+                case REMOTE_NOT_CONNECTED:
+                        BlinkYellow();
+                        break;
+                case REMOTE_CONNECTED:
+                        BlinkBlue();
+                        break;
+                case AUTO_SHOOTING_MODE:
+                        BlinkCyan();
+                        break;
+                case IMU_CALIBERATION_MODE:
+                        BlinkPurple();
+                        break;
+                default:
+                        BlinkYellow();
+                }
 
-        r=0;g=0;b=0;//归位 因为rtos会一直循环
-        WS2812_Ctrl(r, g, b);
-        delay_ticks(500);
+                osDelay(10); // 每个任务最后都要写在while里，要不然会导致任务切换失败
+        }
+}
+
+void BlinkYellow(void)
+{
+        r = 255;              // 红色分量
+        g = 255;              // 绿色分量
+        b = 0;                // 蓝色分量
+        WS2812_Ctrl(r, g, b); // 设置为黄色
+        delay_ticks(500);     // 延时500毫秒
+        WS2812_Ctrl(0, 0, 0); // 关闭LED灯
+        delay_ticks(500);     // 延时500毫秒
+}
+
+void BlinkRed(void)
+{
+        r = 255;              // 红色分量
+        g = 0;                // 绿色分量
+        b = 0;                // 蓝色分量
+        WS2812_Ctrl(r, g, b); // 设置为红色
+        delay_ticks(500);     // 延时500毫秒
+        WS2812_Ctrl(0, 0, 0); // 关闭LED灯
+        delay_ticks(500);     // 延时500毫秒
+}
+
+void BlinkGreen(void)
+{
+        r = 0;                // 红色分量
+        g = 255;              // 绿色分量
+        b = 0;                // 蓝色分量
+        WS2812_Ctrl(r, g, b); // 设置为绿色
+        delay_ticks(500);     // 延时500毫秒
+        WS2812_Ctrl(0, 0, 0); // 关闭LED灯
+        delay_ticks(500);     // 延时500毫秒
+}
+
+void BlinkBlue(void)
+{
+        r = 0;                // 红色分量
+        g = 0;                // 绿色分量
+        b = 255;              // 蓝色分量
+        WS2812_Ctrl(r, g, b); // 设置为蓝色
+        delay_ticks(500);     // 延时500毫秒
+        WS2812_Ctrl(0, 0, 0); // 关闭LED灯
+        delay_ticks(500);     // 延时500毫秒
+}
+
+void BlinkWhite(void)
+{
+        r = 255;              // 红色分量
+        g = 255;              // 绿色分量
+        b = 255;              // 蓝色分量
+        WS2812_Ctrl(r, g, b); // 设置为白色
+        delay_ticks(500);     // 延时500毫秒
+        WS2812_Ctrl(0, 0, 0); // 关闭LED灯
+        delay_ticks(500);     // 延时500毫秒
+}
+
+void BlinkCyan(void)
+{
+        r = 0;                // 红色分量
+        g = 255;              // 绿色分量
+        b = 255;              // 蓝色分量
+        WS2812_Ctrl(r, g, b); // 设置为青色
+        delay_ticks(500);     // 延时500毫秒
+        WS2812_Ctrl(0, 0, 0); // 关闭LED灯
+        delay_ticks(500);     // 延时500毫秒
+}
+
+void BlinkPurple(void)
+{
+        r = 255;              // 红色分量
+        g = 0;                // 绿色分量
+        b = 255;              // 蓝色分量
+        WS2812_Ctrl(r, g, b); // 设置为紫色
+        delay_ticks(500);     // 延时500毫秒
+        WS2812_Ctrl(0, 0, 0); // 关闭LED灯
+        delay_ticks(500);     // 延时500毫秒
+}
+
+void PWMControwLed(void)
+{
 
         //
 
@@ -72,9 +187,4 @@ void ws2812Task(void const * argument)
         // delay_ticks(1000);
         // osDelay(1);
         // osDelay(100);
-        osDelay(10);//每个任务最后都要写在while里，要不然会导致任务切换失败
-	}
-	
 }
-      
-    

@@ -16,6 +16,7 @@ GraphedExpression="(QEKF_INS).Roll", DisplayFormat=DISPLAY_FORMAT_DEC, Color=#a0
 GraphedExpression="(QEKF_INS).Pitch", Color=#09a01b
 GraphedExpression="(QEKF_INS).Yaw", Color=#09a087
 OpenDocument="delayticks.c", FilePath="C:/Users/ASUS/Desktop/dm-ctrlH7-balance-9025test/bsp/delayticks.c", Line=0
+OpenDocument="ws2812Task.c", FilePath="C:/Users/ASUS/Desktop/dm-ctrlH7-balance-9025test/Tasks/ws2812Task.c", Line=18
 OpenDocument="main.c", FilePath="C:/Users/ASUS/Desktop/dm-ctrlH7-balance-9025test/Core/Src/main.c", Line=62
 OpenDocument="tasks.c", FilePath="C:/Users/ASUS/Desktop/dm-ctrlH7-balance-9025test/Middlewares/Third_Party/FreeRTOS/Source/tasks.c", Line=2299
 OpenDocument="dji_motor.c", FilePath="C:/Users/ASUS/Desktop/dm-ctrlH7-balance-9025test/modules/motor/DJImotor/dji_motor.c", Line=183
@@ -32,7 +33,7 @@ OpenDocument="controller.c", FilePath="C:/Users/ASUS/Desktop/dm-ctrlH7-balance-9
 OpenDocument="ins_task.h", FilePath="C:/Users/ASUS/Desktop/dm-ctrlH7-balance-9025test/modules/imu/ins_task.h", Line=0
 OpenDocument="BMI088Middleware.c", FilePath="C:/Users/ASUS/Desktop/dm-ctrlH7-balance-9025test/modules/imu/BMI088Middleware.c", Line=0
 OpenDocument="kalman_filter.c", FilePath="C:/Users/ASUS/Desktop/dm-ctrlH7-balance-9025test/modules/algorithm/kalman_filter.c", Line=241
-OpenDocument="ws2812Task.c", FilePath="C:/Users/ASUS/Desktop/dm-ctrlH7-balance-9025test/Tasks/ws2812Task.c", Line=0
+OpenDocument="robot_def.h", FilePath="C:/Users/ASUS/Desktop/dm-ctrlH7-balance-9025test/application/robot_def.h", Line=0
 OpenDocument="stm32h7xx_hal_gpio.c", FilePath="C:/Users/ASUS/Desktop/dm-ctrlH7-balance-9025test/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c", Line=413
 OpenDocument="SEGGER_RTT_printf.c", FilePath="C:/Users/ASUS/Desktop/dm-ctrlH7-balance-9025test/Middlewares/Third_Party/SEGGER/SEGGER/SEGGER_RTT_printf.c", Line=114
 OpenDocument="user_lib.c", FilePath="C:/Users/ASUS/Desktop/dm-ctrlH7-balance-9025test/modules/algorithm/user_lib.c", Line=151
@@ -41,26 +42,26 @@ OpenToolbar="Debug", Floating=0, x=0, y=0
 OpenToolbar="Breakpoints", Floating=0, x=1, y=0
 OpenWindow="Registers 1", DockArea=BOTTOM, x=1, y=0, w=372, h=181, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=0, FilteredItems=[], RefreshRate=1
 OpenWindow="Disassembly", DockArea=BOTTOM, x=2, y=0, w=639, h=181, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=0
-OpenWindow="Break & Tracepoints", DockArea=LEFT, x=0, y=0, w=551, h=339, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=0, VectorCatchIndexMask=0
+OpenWindow="Break & Tracepoints", DockArea=LEFT, x=0, y=0, w=551, h=341, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=0, VectorCatchIndexMask=0
 OpenWindow="Memory 1", DockArea=BOTTOM, x=3, y=0, w=485, h=181, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=0, EditorAddress=0x2000A5D0
-OpenWindow="Global Data", DockArea=RIGHT, x=0, y=1, w=681, h=524, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=0
-OpenWindow="Watched Data 1", DockArea=LEFT, x=0, y=1, w=551, h=380, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=0
+OpenWindow="Global Data", DockArea=RIGHT, x=0, y=1, w=681, h=526, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=0
+OpenWindow="Watched Data 1", DockArea=LEFT, x=0, y=1, w=551, h=378, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=0
 OpenWindow="Functions", DockArea=LEFT, x=0, y=2, w=551, h=354, TabPos=1, TopOfStack=0, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=0
 OpenWindow="Call Graph", DockArea=LEFT, x=0, y=2, w=551, h=354, TabPos=2, TopOfStack=1, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=0
 OpenWindow="Data Sampling", DockArea=BOTTOM, x=0, y=0, w=1061, h=181, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=0, VisibleTab=0, UniformSampleSpacing=0
-OpenWindow="Timeline", DockArea=RIGHT, x=0, y=0, w=681, h=570, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=1, DataPaneShown=1, PowerPaneShown=0, CodePaneShown=0, PinCursor="Cursor Movable", TimePerDiv="1 s / Div", TimeStampFormat="Time", DataGraphDrawAsPoints=0, DataGraphLegendShown=1, DataGraphUniformSampleSpacing=0, DataGraphLegendPosition="427;0", PowerGraphDrawAsPoints=0, PowerGraphLegendShown=0, PowerGraphAvgFilterTime=Off, PowerGraphAvgFilterLen=Off, PowerGraphUniformSampleSpacing=0, PowerGraphLegendPosition="459;-65", CodeGraphLegendShown=0, CodeGraphLegendPosition="475;0"
+OpenWindow="Timeline", DockArea=RIGHT, x=0, y=0, w=681, h=568, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=1, DataPaneShown=1, PowerPaneShown=0, CodePaneShown=0, PinCursor="Cursor Movable", TimePerDiv="1 s / Div", TimeStampFormat="Time", DataGraphDrawAsPoints=0, DataGraphLegendShown=1, DataGraphUniformSampleSpacing=0, DataGraphLegendPosition="427;0", PowerGraphDrawAsPoints=0, PowerGraphLegendShown=0, PowerGraphAvgFilterTime=Off, PowerGraphAvgFilterLen=Off, PowerGraphUniformSampleSpacing=0, PowerGraphLegendPosition="459;0", CodeGraphLegendShown=0, CodeGraphLegendPosition="475;0"
 OpenWindow="Console", DockArea=LEFT, x=0, y=2, w=551, h=354, TabPos=0, TopOfStack=0, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=0
-TableHeader="Call Graph", SortCol="Name", SortOrder="ASCENDING", VisibleCols=["Name";"Stack Total";"Stack Local";"Code Total";"Code Local";"Depth";"Called From"], ColWidths=[384;100;100;100;100;100;118]
 TableHeader="Functions", SortCol="Name", SortOrder="ASCENDING", VisibleCols=["Name";"Address";"Size";"#Insts";"Source"], ColWidths=[1164;100;100;100;100]
 TableHeader="Global Data", SortCol="Name", SortOrder="ASCENDING", VisibleCols=["Name";"Value";"Location";"Size";"Type";"Scope"], ColWidths=[222;130;100;54;95;100]
 TableHeader="Vector Catches", SortCol="None", SortOrder="ASCENDING", VisibleCols=["";"Vector Catch";"Description"], ColWidths=[50;300;500]
 TableHeader="Break & Tracepoints", SortCol="None", SortOrder="ASCENDING", VisibleCols=["";"Type";"Location";"Extras"], ColWidths=[100;100;100;1254]
 TableHeader="Data Sampling Table", SortCol="None", SortOrder="ASCENDING", VisibleCols=["Index";"Time";" (QEKF_INS).Roll";" (QEKF_INS).Pitch";" (QEKF_INS).Yaw"], ColWidths=[100;100;100;100;100]
-TableHeader="Data Sampling Setup", SortCol="Expression", SortOrder="ASCENDING", VisibleCols=["Expression";"Type";"Value";"Min";"Max";"Average";"# Changes";"Min. Change";"Max. Change"], ColWidths=[159;100;110;118;100;110;102;118;144]
+TableHeader="Data Sampling Setup", SortCol="Expression", SortOrder="ASCENDING", VisibleCols=["Expression";"Type";"Value";"Min";"Max";"Average";"# Changes";"Min. Change";"Max. Change"], ColWidths=[159;100;110;126;100;110;102;118;136]
 TableHeader="Power Sampling", SortCol="Index", SortOrder="ASCENDING", VisibleCols=["Index";"Time";"Ch 0"], ColWidths=[100;100;100]
 TableHeader="Registers 1", SortCol="Name", SortOrder="ASCENDING", VisibleCols=["Name";"Value";"Description"], ColWidths=[100;105;294]
 TableHeader="Watched Data 1", SortCol="Expression", SortOrder="ASCENDING", VisibleCols=["Expression";"Value";"Location";"Refresh"], ColWidths=[171;135;100;124]
 TableHeader="RegisterSelectionDialog", SortCol="None", SortOrder="ASCENDING", VisibleCols=[], ColWidths=[]
+TableHeader="Call Graph", SortCol="Name", SortOrder="ASCENDING", VisibleCols=["Name";"Stack Total";"Stack Local";"Code Total";"Code Local";"Depth";"Called From"], ColWidths=[384;100;100;100;100;100;118]
 TableHeader="TargetExceptionDialog", SortCol="Name", SortOrder="ASCENDING", VisibleCols=["Name";"Value";"Address";"Description"], ColWidths=[27;27;27;38]
 WatchedExpression="INS", RefreshRate=2, Window=Watched Data 1
 WatchedExpression="gyroDiff", RefreshRate=2, Window=Watched Data 1
@@ -76,11 +77,12 @@ WatchedExpression="error", Window=Watched Data 1
 WatchedExpression="BMI088_NO_SENSOR", RefreshRate=2, Window=Watched Data 1
 WatchedExpression="xhat_data", Window=Watched Data 1
 WatchedExpression="QEKF_INS.IMU_QuaternionEKF", RefreshRate=1, Window=Watched Data 1
-WatchedExpression="(QEKF_INS).Pitch", Window=Watched Data 1
-WatchedExpression="(QEKF_INS).Roll", Window=Watched Data 1
-WatchedExpression="(QEKF_INS).Yaw", Window=Watched Data 1
+WatchedExpression="(QEKF_INS).Pitch", RefreshRate=2, Window=Watched Data 1
+WatchedExpression="(QEKF_INS).Roll", RefreshRate=2, Window=Watched Data 1
+WatchedExpression="(QEKF_INS).Yaw", RefreshRate=2, Window=Watched Data 1
 WatchedExpression="measure", Window=Watched Data 1
 WatchedExpression="CPU_FREQ_Hz", Window=Watched Data 1
 WatchedExpression="hfdcan1", Window=Watched Data 1
 WatchedExpression="hfdcan2", RefreshRate=2, Window=Watched Data 1
 WatchedExpression="hfdcan3", Window=Watched Data 1
+WatchedExpression="RobotMode", RefreshRate=2, Window=Watched Data 1
